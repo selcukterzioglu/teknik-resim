@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<!--
+MIT Lisansı
+
+Telif hakkı (c) 2026 Selçuk Terzioğlu
+
+İşbu belgeyle, bu yazılımın ve ilgili belge dosyalarının ("Yazılım") bir kopyasını edinen herkese, Yazılımı hiçbir kısıtlama olmaksızın kullanma izni ücretsiz olarak verilir. Bu izin; Yazılımın kopyalarını kullanma, kopyalama, değiştirme, birleştirme, yayımlama, dağıtma, alt lisanslama ve/veya satma haklarını ve Yazılımın sağlandığı kişilerin de bunları yapmasına izin verme hakkını, sınırlama olmaksızın, aşağıdaki koşullara bağlı olarak kapsar:
+
+Yukarıdaki telif hakkı bildirimi ve bu izin bildirimi, Yazılımın tüm kopyalarına veya önemli bölümlerine eklenmelidir.
+
+YAZILIM "OLDUĞU GİBİ" SUNULMAKTADIR; SATILABİLİRLİK, BELİRLİ BİR AMACA UYGUNLUK VE HAK İHLALİ BULUNMAMASI GARANTİLERİ DÂHİL ANCAK BUNLARLA SINIRLI OLMAKSIZIN, AÇIK VEYA ZIMNİ HİÇBİR GARANTİ VERİLMEZ. YAZARLAR VEYA TELİF HAKKI SAHİPLERİ; SÖZLEŞME, HAKSIZ FİİL VEYA BAŞKA BİR NEDENLE AÇILAN DAVALARDA, YAZILIMDAN, YAZILIMIN KULLANIMINDAN VEYA YAZILIMLA İLGİLİ DİĞER İŞLEMLERDEN DOĞAN HİÇBİR TALEP, ZARAR VEYA DİĞER YÜKÜMLÜLÜKTEN SORUMLU TUTULAMAZ.
+
+İstisna: Logo ve ad MIT lisansı kapsamı dışındadır.
+
+----------
+
+MIT License
+
+Copyright (c) 2026 Selçuk Terzioğlu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Exception: The logo and name are not covered by the MIT License.
+-->
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teknik Resim</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjQgMjQiPgogIDxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjUiIGZpbGw9IiMxNzU3YzIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzIDMpIHNjYWxlKC43NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTMgMjFWNGwxNyAxN0gzWiIvPjxwYXRoIGQ9Ik03IDE3di00bDQgNEg3WiIvPgogIDwvZz4KPC9zdmc+Cg==">
+<style>
+  :root{
+    --chrome:#e7eaee; --panel:#f6f7f9; --field:#ffffff; --viewport:#c6ccd4; --line:#cdd3dc; --hover:#e3e8f0;
+    --text:#1b2330; --muted:#566173; --accent:#1757c2; --accent-soft:rgba(23,87,194,.12); --on-accent:#fff;
+    --snap:#a86200; --ok:#17704a; --danger:#b3261e; --cross:rgba(23,87,194,.55); color-scheme:light;
+    --logo-bg:#ffffff; --logo-border:#cdd3dc; --logo-name:#1b2330; --logo-title:#1b5c63;
+  }
+  :root[data-theme=dark]{
+    --chrome:#232830; --panel:#2a303a; --field:#1c2027; --viewport:#161a20; --line:#3a4250; --hover:#353d4a;
+    --text:#e6e9ef; --muted:#9aa4b5; --accent:#5aa2ff; --accent-soft:rgba(90,162,255,.16); --on-accent:#0d1726;
+    --snap:#f2a93b; --ok:#4cc38a; --danger:#ff7b72; --cross:rgba(23,87,194,.55); color-scheme:dark;
+    --logo-bg:var(--panel); --logo-border:rgba(255,255,255,.12); --logo-name:#ffffff; --logo-title:#5ac8d2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:12px/1.4 system-ui,'Segoe UI',sans-serif;background:var(--chrome);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;user-select:none}
+  .din,.brand,.box-title,.section-title,.tab-btn,.modal-header,#stepCounter,.status-val,.cmd-prompt,.cmd-coords{font-family:Bahnschrift,'DIN Alternate','Barlow Semi Condensed',system-ui,sans-serif}
+  svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+  .btn{height:28px;min-width:28px;background:transparent;color:var(--text);border:1px solid transparent;border-radius:4px;padding:0 8px;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+  .btn:hover{background:var(--hover)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+  .btn.warn-active{border-color:var(--snap);color:var(--snap);font-weight:600}
+  .btn.primary,.dialog-buttons .btn.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+  .btn.danger:hover{color:var(--danger)}
+  .btn.outline,.panel-content .btn:not(.active):not(.primary),.compass-box .btn:not(.active),.lesson-player .btn:not(.primary),.dialog-buttons .btn:not(.active){border-color:var(--line)}
+  .btn.wide{width:100%}
+  select,input[type=text],input[type=number]{height:28px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:0 6px;font:inherit;min-width:0}
+  input[type=range],input[type=checkbox]{accent-color:var(--accent);cursor:pointer}
+
+  header,.optionbar{display:flex;align-items:center;gap:4px;padding:0 8px;border-bottom:1px solid var(--line);flex-shrink:0;overflow-x:auto}
+  header{height:44px;background:var(--chrome)}
+  .optionbar{height:40px;background:var(--panel)}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;white-space:nowrap;margin-right:16px}
+  .brand svg{color:var(--accent);width:22px;height:22px}
+  .workspace-switch{display:inline-flex;align-self:stretch;gap:2px}
+  .workspace-switch .btn{height:auto;border:0;border-radius:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:0 12px}
+  .workspace-switch .btn.active{border-bottom-color:var(--accent);color:var(--text)}
+  .spacer{flex:1}
+  .toolbar-group{display:flex;align-items:center;gap:4px;flex-shrink:0}
+  .toolbar-group+.toolbar-group,.sep{border-left:1px solid var(--line);padding-left:8px;margin-left:4px}
+  .optionbar label{color:var(--muted)}
+  #stdPaperGroup[style*=none]+.toolbar-group{border-left:0;margin:0;padding-left:0}
+
+  .workspace{flex:1;display:flex;overflow:hidden;min-height:0}
+  .toolrail{width:132px;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;flex-shrink:0;padding:4px}
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px 0}
+  .tool-grid+.tool-grid{border-top:1px solid var(--line)}
+  .tool-btn{height:50px;background:none;border:1px solid transparent;border-radius:4px;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:10.5px system-ui,sans-serif}
+  .tool-btn svg.ic{width:20px;height:20px}
+  .tool-btn:hover{background:var(--hover)}
+  .tool-btn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+  main.center-stage{flex:1;display:flex;overflow:hidden;background:var(--viewport);min-width:0}
+  .canvas-area{flex:1;position:relative;background:#c6ccd4;overflow:hidden}
+  canvas#drawingCanvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+  /* Tuval görünümü uygulama temasından bağımsızdır; yalnızca ekranı etkiler, PNG beyaz kalır */
+  :root[data-paper=dark] canvas#drawingCanvas{filter:invert(.89) hue-rotate(180deg)}
+  /* Renk kutuları, rengin koyu tuvalde görüneceği hâlini gösterir */
+  :root[data-paper=dark] .ink i{filter:invert(.89) hue-rotate(180deg)}
+  :root[data-paper=dark] .canvas-area{background:#101319}
+  :root[data-paper=dark] section.stl-pane,:root[data-paper=dark] .stl-canvas-wrap{background:#1d1d1d}
+  :root[data-paper=dark] .cross{background:rgba(154,190,255,.45)}
+  .cross{position:absolute;pointer-events:none;background:var(--cross);display:none}
+  .cross.x{left:0;right:0;height:1px}
+  .cross.y{top:0;bottom:0;width:1px}
+
+  aside.right-panel{width:292px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0}
+  aside.right-panel.hidden{display:none}
+  .tabs{display:flex;border-bottom:1px solid var(--line);background:var(--chrome);flex-shrink:0}
+  .tab-btn{flex:1;height:34px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font-size:13px;cursor:pointer}
+  .tab-btn:hover{color:var(--text)}
+  .tab-btn.active{color:var(--text);background:var(--panel);border-bottom-color:var(--accent)}
+  .inspector-body{flex:1;overflow-y:auto}
+  .panel-content{padding:12px}
+  .about{flex-shrink:0;border-top:1px solid var(--line);padding:10px 12px;text-align:center}
+  .about strong{display:block;font-size:13px}
+  .about button{background:none;border:0;color:var(--muted);font:11px system-ui,sans-serif;cursor:pointer;padding:2px 4px}
+  .about button:hover{color:var(--accent);text-decoration:underline}
+  .guide-link{display:block;width:fit-content;margin-top:12px;color:var(--accent);font-weight:600}
+  .check-row{display:flex;align-items:center;gap:6px;margin-top:14px;cursor:pointer}
+  .license{margin-top:12px}
+  .license summary{cursor:pointer}
+  .license p{margin-top:8px;font-size:11px;line-height:1.5;color:var(--muted);user-select:text}
+  .author-logo{display:block;width:100%;max-width:260px;height:auto;margin:8px auto 0}
+  .section-title{font-size:13px;font-weight:700;margin:16px 0 8px}
+  .section-title:first-child{margin-top:0}
+  .compass-box,.lesson-player{margin:12px 12px 0;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:10px}
+  .lesson-player{margin:0 0 12px}
+  .box-title{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .prop-row{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:8px;margin-bottom:6px}
+  .prop-row>label{color:var(--muted)}
+  .prop-row>select,.prop-row>input[type=text],.prop-row>input[type=number]{width:100%}
+  .prop-row>input[type=checkbox]{justify-self:start}
+  #calcResult{color:var(--accent);font-weight:700}
+  .line-style-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .line-opt{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 10px;cursor:pointer;background:var(--field)}
+  .line-opt+.line-opt{border-top:1px solid var(--line)}
+  .line-opt:hover{background:var(--hover)}
+  .line-opt.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .line-preview{width:96px;height:10px;stroke:currentColor}
+  .thickness-box{margin-top:8px}
+  .ink-row{display:flex;flex-wrap:wrap;gap:6px}
+  .ink{width:30px;height:30px;border-radius:4px;border:1px solid var(--line);cursor:pointer;background:var(--field);padding:3px}
+  .ink i{display:block;width:100%;height:100%;border-radius:2px;border:1px solid rgba(128,128,128,.6)}
+  .ink.active{border:2px solid var(--accent);padding:2px}
+  .ink.add{color:var(--text);font-size:18px;line-height:1}
+  #inkPicker{width:0;height:0;border:0;padding:0;opacity:0;position:absolute}
+  #lineWidthVal{min-width:54px;text-align:right;font-weight:600}
+  .lesson-step-text{margin:8px 0;min-height:48px}
+  .player-controls{display:flex;gap:6px;justify-content:space-between;align-items:center}
+  .lesson-card{border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin-bottom:6px;cursor:pointer;background:var(--field)}
+  .lesson-card:hover,.lesson-card.active{border-color:var(--accent)}
+  .lesson-card h4{font-size:12.5px}
+  .lesson-card p,.lesson-empty{color:var(--muted)}
+  .lesson-card-row{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+  .symbol-group{border-bottom:1px solid var(--line)}
+  .symbol-group summary{cursor:pointer;padding:9px 2px;font-weight:600}
+  .symbol-group[open] summary{color:var(--accent)}
+  .symbol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 0 10px}
+  .symbol-card{border:1px solid var(--line);border-radius:4px;background:var(--field);padding:6px 2px;text-align:center;cursor:pointer}
+  .symbol-card:hover{border-color:var(--accent)}
+  .symbol-card.active{border-color:var(--accent);background:var(--accent-soft)}
+  .symbol-card svg{width:42px;height:34px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .symbol-card svg text{fill:currentColor;stroke:none}
+  .symbol-card div{font-size:10px;line-height:1.25;color:var(--muted)}
+
+  section.stl-pane{width:43%;min-width:300px;display:none;flex-direction:column;border-right:1px solid var(--line);background:#fff}
+  section.stl-pane.visible{display:flex}
+  .stl-toolbar{background:var(--panel);color:var(--text);border-bottom:1px solid var(--line);padding:4px 6px;display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+  .color-swatch{width:18px;height:18px;margin:0 2px;border-radius:50%;border:2px solid var(--panel);cursor:pointer}
+  .color-swatch.active{box-shadow:0 0 0 2px var(--accent)}
+  .stl-canvas-wrap{flex:1;position:relative;background:#fff;overflow:hidden}
+  canvas#stlCanvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+  canvas#stlCanvas.measure-cursor{cursor:crosshair}
+  .stl-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(27,35,48,.86);color:#fff;padding:4px 10px;border-radius:4px;font-size:11px;pointer-events:none;white-space:nowrap}
+
+  .commandline{height:32px;display:flex;align-items:center;gap:10px;padding:0 10px;background:var(--field);border-top:1px solid var(--line);flex-shrink:0}
+  .cmd-prompt{color:var(--accent);font-weight:700;font-size:13px}
+  #hintBar{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cmd-coords{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  footer.statusbar{height:32px;background:var(--chrome);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 8px;color:var(--muted);flex-shrink:0;white-space:nowrap;overflow:hidden}
+  footer .btn{height:24px;font-size:11px}
+  .status-val{color:var(--text);font-variant-numeric:tabular-nums}
+
+  .modal-backdrop{position:fixed;inset:0;background:rgba(8,11,16,.55);display:none;align-items:center;justify-content:center;z-index:100}
+  .modal-backdrop.open{display:flex}
+  .modal{background:var(--panel);border:1px solid var(--line);border-radius:6px;width:620px;max-width:92vw;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .modal-header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+  .modal-body{padding:16px;overflow-y:auto;font-size:13px;line-height:1.6}
+  #dialog{z-index:200}
+  #dialog .modal{width:420px}
+  #dialog .modal-body{white-space:pre-line}
+  #dialogInput{width:100%;margin-top:10px;height:34px}
+  .dialog-buttons{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+  .dialog-buttons .btn{height:32px;padding:0 14px}
+  @media (max-width:1200px){ aside.right-panel{width:248px} .toolrail{width:72px} .tool-grid{grid-template-columns:1fr} footer .opt{display:none} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V4l17 17H3Z"/><path d="M7 17v-4l4 4H7Z"/></svg><span>Teknik Resim</span></div>
+  <div class="workspace-switch">
+    <button class="btn active" id="wsStandardBtn">Standart Çizim</button>
+    <button class="btn" id="wsProjectionBtn">Görünüş Çıkarma (3D)</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="toolbar-group">
+    <button class="btn" id="loadJsonBtn" title="Aç"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5h6l2 2h10v12H3V7Z"/></svg>Aç</button>
+    <button class="btn" id="saveJsonBtn" title="Kaydet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13l3 3v13H4V4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Kaydet</button>
+    <input type="file" id="loadFileInput" accept=".json" style="display:none">
+    <button class="btn" id="exportPngBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 17l6-6 5 5 3-3 4 4"/></svg>PNG</button>
+    <button class="btn" id="exportCombinedBtn" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 17l6-6 5 5 3-3 4 4"/></svg>Birleşik PNG</button>
+  </div>
+  <div class="toolbar-group">
+    <button class="btn" id="undoBtn" title="Geri Al (Ctrl+Z)" aria-label="Geri al"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 8"/></svg></button>
+    <button class="btn" id="redoBtn" title="Yinele (Ctrl+Y)" aria-label="Yinele"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H9a5 5 0 0 0 0 8"/></svg></button>
+    <button class="btn danger" id="clearCanvasBtn" title="Temizle" aria-label="Temizle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+  </div>
+  <div class="toolbar-group">
+    <button class="btn" id="infoModalBtn" title="Teknik resim standartları" aria-label="Standartlar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg></button>
+    <button class="btn outline" id="themeBtn" title="Uygulama görünümünü değiştir"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" style="fill:currentColor"/></svg><span id="themeLabel">Uygulama: Açık</span></button>
+    <button class="btn outline" id="paperBtn" title="Çizim tuvalinin görünümünü değiştir (PNG çıktısı beyaz kalır)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" style="fill:currentColor"/></svg><span id="paperLabel">Tuval: Açık</span></button>
+    <button class="btn active" id="toggleRightPanelBtn" title="Denetçiyi gizle / göster" aria-label="Denetçi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M15 4v16"/></svg></button>
+  </div>
+</header>
+<div class="optionbar">
+  <div class="toolbar-group" id="stdPaperGroup">
+    <select id="paperSelect">
+      <option value="A4H">A4 Yatay (297×210 mm)</option>
+      <option value="A4V">A4 Dikey (210×297 mm)</option>
+      <option value="A3H">A3 Yatay (420×297 mm)</option>
+    </select>
+    <select id="gridOverlay">
+      <option value="std">Standart Izgara</option>
+      <option value="epur">Epür Düzlemi</option>
+      <option value="iso">İzometrik (30°)</option>
+      <option value="none">Temiz Kâğıt</option>
+    </select>
+    <button class="btn active" id="toggleAntetBtn">Antet</button>
+  </div>
+  <div class="toolbar-group">
+    <span style="font-size:11px;color:var(--muted)">Izgara</span>
+    <input type="number" id="gridSizeInput" value="5" min="1" max="50" step="1" style="width:48px">
+    <span style="font-size:11px;color:var(--muted)">mm</span>
+    <button class="btn" id="toggleTSquareBtn" title="T Cetveli">T cetveli</button>
+    <button class="btn" id="toggleG45Btn" title="45° Gönye">45° gönye</button>
+    <button class="btn" id="toggleG60Btn" title="60° Gönye">60° gönye</button>
+    <button class="btn" id="toggleProtractorBtn" title="Açıölçer">Açıölçer</button>
+  </div>
+</div>
+
+<div class="workspace">
+  <nav class="toolrail" aria-label="Çizim araçları"><div class="tool-grid"><button class="tool-btn" data-tool="select" title="Seç / Taşı (V)" aria-label="Seç / Taşı"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 10-6 .8-3 6.2L6 3Z"/></svg><span>Seç</span></button><button class="tool-btn" id="deleteSelectedBtn" title="Seçiliyi Sil (Delete)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Sil</span></button></div><div class="tool-grid"><button class="tool-btn active" data-tool="line" title="Doğru Çizgi (L)" aria-label="Doğru Çizgi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5"/><circle cx="4.5" cy="19.500" r="1.800"/><circle cx="19.5" cy="4.500" r="1.800"/></svg><span>Çizgi</span></button><button class="tool-btn" data-tool="rect" title="Dikdörtgen (B)" aria-label="Dikdörtgen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12"/></svg><span>Dörtgen</span></button><button class="tool-btn" data-tool="circle" title="Tam Daire (C)" aria-label="Tam Daire"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M11 12h2M12 11v2"/></svg><span>Daire</span></button><button class="tool-btn" data-tool="compass" title="Pergel (Yay) (A)" aria-label="Pergel (Yay)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M11 7L6 20M13 7l5 13M8 15q4 2.500 8 0"/></svg><span>Pergel</span></button><button class="tool-btn" data-tool="freehand" title="Pistole / Serbest (F)" aria-label="Pistole / Serbest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c3-9 7-9 9-4s6 5 9-5"/></svg><span>Serbest</span></button><button class="tool-btn" data-tool="point" title="Nokta Koy (P)" aria-label="Nokta Koy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.500"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg><span>Nokta</span></button></div><div class="tool-grid"><button class="tool-btn" data-tool="tangent" title="Teğet Çiz (T)" aria-label="Teğet Çiz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="6"/><path d="M3 6.500L21 9"/></svg><span>Teğet</span></button><button class="tool-btn" data-tool="axisTool" title="Daire Ekseni (E)" aria-label="Daire Ekseni"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M2 12h6m2 0h4m2 0h6M12 2v6m0 2v4m0 2v6"/></svg><span>D. ekseni</span></button><button class="tool-btn" data-tool="coord" title="Koordinat Sistemi Ekle (O)" aria-label="Koordinat Sistemi Ekle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v16h16"/><path d="M5 19l8-8"/></svg><span>Koordinat</span></button></div><div class="tool-grid"><button class="tool-btn" data-tool="dim" title="Ölçülendirme (D)" aria-label="Ölçülendirme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v12M20 4v12M4 12h16M7 10l-3 2 3 2M17 10l3 2-3 2"/></svg><span>Ölçü</span></button><button class="tool-btn" data-tool="text" title="Norm Yazı (Y)" aria-label="Norm Yazı"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Yazı</span></button></div></nav>
+  <main class="center-stage">
+    <section class="stl-pane" id="stlPane">
+      <div class="stl-toolbar">
+        <button class="btn active" id="loadStlBtn">STL Yükle</button>
+        <input type="file" id="stlFileInput" accept=".stl" style="display:none">
+        <button class="btn" id="resetSampleStlBtn">Örnek Parça</button>
+        <button class="btn" id="stlIsoBtn">İzo</button>
+        <button class="btn" id="stlFrontBtn">Ön</button>
+        <button class="btn" id="stlSideBtn">Yan</button>
+        <button class="btn" id="stlTopBtn">Üst</button>
+        <button class="btn active" id="stlArrowsBtn">Oklar</button>
+        <button class="btn" id="stlRotateAxisBtn" title="Parçayı X ekseninde 90° çevirir (Z yukarı STL dosyaları için)">Eksen</button>
+      </div>
+      <div class="stl-toolbar">
+        <button class="btn active" id="stlModePaintBtn" title="Yüzeye tıklayarak boya">Boya</button>
+        <button class="btn" id="stlModeMeasureBtn" title="3D kenara tıklayarak ölçüsünü gör">Ölçüm</button>
+        <button class="btn" id="stlClearMeasuresBtn" title="Sabitlenen 3D ölçüleri temizle">Ölçüleri sil</button>
+        <span style="width:1px;height:18px;background:var(--line);margin:0 2px"></span>
+        <div class="color-swatch active" data-col="#0ea5e9" style="background:#0ea5e9" title="Mavi"></div>
+        <div class="color-swatch" data-col="#facc15" style="background:#facc15" title="Sarı"></div>
+        <div class="color-swatch" data-col="#cbd5e1" style="background:#cbd5e1" title="Gri"></div>
+        <div class="color-swatch" data-col="#ef4444" style="background:#ef4444" title="Kırmızı"></div>
+        <div class="color-swatch" data-col="#10b981" style="background:#10b981" title="Yeşil"></div>
+        <input type="color" id="stlCustomColor" value="#0ea5e9" style="width:22px;height:21px;border:none;background:none;cursor:pointer">
+        <button class="btn" id="stlAutoColorBtn" style="padding:4px 6px" title="Ön=Mavi, Yan=Sarı, Üst=Gri">Standart Renkleri Kullan</button>
+        <span id="stlFileLabel" style="margin-left:auto;font-size:10px;color:var(--muted)">Örnek</span>
+      </div>
+      <div class="stl-canvas-wrap">
+        <canvas id="stlCanvas"></canvas>
+        <div class="stl-hint" id="stlHint">Döndür: Sürükle • Yakınlaştır: Tekerlek • Yüzey Boya: Yüzeye Tıkla</div>
+      </div>
+    </section>
+
+    <div class="canvas-area">
+      <canvas id="drawingCanvas"></canvas>
+      <div class="cross x" id="crossX"></div><div class="cross y" id="crossY"></div>
+    </div>
+  </main>
+
+  <aside class="right-panel" id="rightPanel">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-props">Özellikler</button>
+      <button class="tab-btn" data-tab="rtab-symbols">Semboller</button>
+      <button class="tab-btn" data-tab="tab-lessons">Ders</button>
+      <button class="tab-btn" data-tab="rtab-antet">Antet</button>
+    </div>
+    <div class="inspector-body">
+      <div class="compass-box" id="symbolPanel" style="display:none">
+        <div class="box-title"><span id="symbolPanelTitle">Sembol Ayarları</span></div>
+        <div class="prop-row"><label>Boyut (− / +):</label><span style="display:flex;align-items:center;gap:6px"><button class="btn" id="symbolSmallerBtn">−</button><span id="symbolScaleVal" style="min-width:38px;text-align:center">100%</span><button class="btn" id="symbolBiggerBtn">+</button></span></div>
+        <div class="prop-row" id="shapePercentRow"><label for="shapePercentInput">Yüzde ile:</label><span><input type="number" id="shapePercentInput" min="10" max="1000" step="10" placeholder="200" style="width:64px"> <button class="btn" id="shapePercentBtn">Uygula</button></span></div>
+        <button class="btn" id="symbolRotateBtn" style="width:100%;justify-content:center">90° Döndür (R)</button>
+      </div>
+
+      <div class="compass-box" id="tangentPanel" style="display:none">
+        <div class="box-title"><span>Teğet ayarları</span></div>
+        <div class="prop-row"><label>Ortak Mod:</label><select id="tangentCommonMode" style="width:110px"><option value="auto">Otomatik</option><option value="ext">Dıştan Ortak</option><option value="int">İçten Ortak</option></select></div>
+        <div class="prop-row" style="margin-bottom:5px"><label for="tangentMarkPts">Değme Noktası (T):</label><input type="checkbox" id="tangentMarkPts" checked></div>
+        <div class="prop-row" style="margin-bottom:2px"><label for="tangentBothWays">Çift Yönlü Uzat:</label><input type="checkbox" id="tangentBothWays" checked></div>
+      </div>
+
+      <div class="compass-box" id="pointPanel" style="display:none">
+        <div class="box-title"><span>Nokta ve kesişim</span></div>
+        <div class="prop-row"><label>Etiket:</label><input type="text" id="pointLabelInput" value="A" placeholder="Etiketsiz" style="width:90px"></div>
+        <div class="prop-row" style="margin-bottom:8px"><label for="pointAutoLabel">Otomatik Harf:</label><input type="checkbox" id="pointAutoLabel" checked></div>
+        <button class="btn active" id="markAllIntersectionsBtn" style="width:100%;justify-content:center">Tüm Kesişimleri İşaretle</button>
+      </div>
+
+      <div class="compass-box" id="compassPanel" style="display:none">
+        <div class="box-title"><span>Pergel</span><span id="compassLockBadge" style="font-size:10px;color:var(--muted)">Serbest</span></div>
+        <div class="prop-row"><label>Açıklık (R mm):</label><input type="number" id="compassRadiusInput" value="30" min="1" max="300" step="0.5" style="width:72px"></div>
+        <button class="btn" id="lockCompassBtn" style="width:100%;justify-content:center">Açıklığı Kilitle (K)</button>
+      </div>
+
+    <div class="panel-content" id="tab-props">
+      <div class="section-title">Çizgi rengi</div>
+      <div class="ink-row" id="inkPalette" role="group" aria-label="Çizgi rengi"></div>
+      <input type="color" id="inkPicker" value="#7c3aed" tabindex="-1" aria-hidden="true">
+      <button class="btn" id="removeInkBtn" style="display:none;margin-top:6px">Bu rengi listeden kaldır</button>
+      <div class="section-title">Çizgi türü (TS 88-20)</div>
+      <div class="line-style-list" id="lineStyleList">
+        <div class="line-opt active" data-style="thick" data-default-w="0.5"><span>Kalın Sürekli</span><svg class="line-preview"><line x1="0" y1="5" x2="70" y2="5" stroke-width="3"/></svg></div>
+        <div class="line-opt" data-style="thin" data-default-w="0.25"><span>İnce Sürekli</span><svg class="line-preview"><line x1="0" y1="5" x2="70" y2="5" stroke-width="1.2"/></svg></div>
+        <div class="line-opt" data-style="dashed" data-default-w="0.35"><span>Orta Kesik</span><svg class="line-preview"><line x1="0" y1="5" x2="70" y2="5" stroke-width="1.8" stroke-dasharray="6,4"/></svg></div>
+        <div class="line-opt" data-style="axis" data-default-w="0.25"><span>Eksen Çizgisi</span><svg class="line-preview"><line x1="0" y1="5" x2="70" y2="5" stroke-width="1.2" stroke-dasharray="10,3,2,3"/></svg></div>
+      </div>
+
+      <div class="thickness-box">
+        <div class="prop-row" style="margin-bottom:6px">
+          <label>Çizgi Kalınlığı:</label>
+          <select id="lineWidthSelect" style="width:92px">
+            <option value="0.18">0.18 mm</option><option value="0.25">0.25 mm</option><option value="0.35">0.35 mm</option>
+            <option value="0.5" selected>0.50 mm</option><option value="0.7">0.70 mm</option><option value="1">1.00 mm</option>
+            <option value="1.4">1.40 mm</option><option value="2">2.00 mm</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input type="range" id="lineWidthRange" min="0.15" max="3.0" step="0.05" value="0.5" style="flex:1">
+          <span id="lineWidthVal" >0.50 mm</span>
+        </div>
+      </div>
+
+      <div class="section-title">Yazı</div>
+      <div class="prop-row"><label>Yazı Tipi:</label><select id="normTextAngle"><option value="90">Dik (90°)</option><option value="75">Eğik (75°)</option></select></div>
+      <div class="prop-row"><label>Yazı Boyutu:</label><input type="number" id="normTextSize" value="5" min="2.5" max="20" step="0.5" style="width:70px"></div>
+        </div>
+    <div class="panel-content" id="rtab-symbols">
+      <div id="symbolGroups"></div>
+    </div>
+    <div class="panel-content" id="tab-lessons" style="display:none">
+      <div class="lesson-player" id="lessonPlayer" style="display:none">
+        <div class="box-title">
+          <strong id="playerTitle" >Konu</strong>
+          <button class="btn" id="closeLessonBtn" >Kapat</button>
+        </div>
+        <div class="lesson-step-text" id="lessonStepText"></div>
+        <div class="player-controls">
+          <button class="btn" id="prevStepBtn">Geri</button>
+          <span id="stepCounter" >0/0</span>
+          <button class="btn active" id="nextStepBtn">İleri</button>
+        </div>
+        <button class="btn" id="editStepBtn" style="width:100%;justify-content:center;margin-top:8px">Adım Açıklamasını Yaz</button>
+        <button class="btn" id="stampLessonBtn" style="width:100%;justify-content:center;margin-top:6px">Kâğıda Kopyala</button>
+      </div>
+      <button class="btn primary" id="makeLessonBtn" style="width:100%;justify-content:center;margin-bottom:10px">Çizimi Ders Sunumuna Çevir</button>
+      <div class="section-title">Ders sunumlarım</div>
+      <div id="lessonList"></div>
+    </div>
+    <div class="panel-content" id="rtab-antet" style="display:none">
+      <div class="section-title">Antet bilgileri</div>
+      <div class="prop-row"><label>Çizen:</label><input type="text" id="antetAuthor" value="Öğrenci Adı"></div>
+      <div class="prop-row"><label>Sınıf/No:</label><input type="text" id="antetClass" value="10-A / 101"></div>
+      <div class="prop-row"><label>Tarih:</label><input type="text" id="antetDate" value=""></div>
+      <div class="prop-row"><label>Kontrol:</label><input type="text" id="antetTeacher" value="Teknik Öğretmen"></div>
+      <div class="prop-row"><label>Ölçek:</label><select id="antetScale"><option value="1:1">1:1</option><option value="2:1">2:1</option><option value="5:1">5:1</option><option value="1:2">1:2</option><option value="1:5">1:5</option><option value="1:10">1:10</option><option value="1:50">1:50</option></select></div>
+      <div class="prop-row"><label>Konu:</label><input type="text" id="antetTopic" value="TEMEL GEOMETRİK ÇİZİMLER"></div>
+      <div class="prop-row"><label>Okul:</label><input type="text" id="antetSchool" value="M.T.A.L. YENİLENEBİLİR ENERJİ"></div>
+      <div class="prop-row"><label>Resim No:</label><input type="text" id="antetNo" value="UYG-01"></div>
+      <div class="section-title">Ölçek hesaplayıcı</div>
+      <div class="prop-row"><label>Gerçek (mm):</label><input type="number" id="calcReal" value="100" style="width:90px"></div>
+      <div class="prop-row"><label>Çizim Boyu:</label><span id="calcResult" >100.0 mm</span></div>
+    </div>
+    </div>
+    <div class="about">
+      <strong class="din">Teknik Resim</strong>
+      <button id="aboutBtn" title="Hakkında">Sürüm 1.0.0, 25.12.2026</button>
+      <svg class="author-logo" viewBox="0 0 340 84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Selçuk Terzioğlu — Elektronik Öğretmeni">
+        <defs>
+          <linearGradient id="stTealGrad" x1="12" y1="8" x2="96" y2="76" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2d9aa4" />
+            <stop offset="100%" stop-color="#1b5c63" />
+          </linearGradient>
+        </defs>
+
+        <!-- Arka plan hap kapsülü (isteğe bağlı koyu kart çerçevesi) -->
+        <rect x="1" y="1" width="338" height="82" rx="20" style="fill:var(--logo-bg);stroke:var(--logo-border)" stroke-width="1.5" />
+
+        <!-- Eğik yuvarlatılmış paralelkenar rozet -->
+        <g transform="translate(26, 12) skewX(-14)">
+          <rect x="0" y="0" width="72" height="60" rx="16" ry="16" fill="url(#stTealGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+        </g>
+
+        <!-- ST Monogram -->
+        <path d="M48 26H37C31.8 26 28 29.4 28 33.9C28 38.1 31.4 40.3 36.4 41.6L40.1 42.6C42.9 43.4 44 44.7 44 46.8C44 49.3 41.9 51 38.5 51H28.5V57.5H39C46.3 57.5 51 53.3 51 46.8C51 41.2 47.3 38.4 41.4 36.7L38 35.7C35.6 35 34.8 34 34.8 32.7C34.8 31.2 36.2 30.4 38.5 30.4H48V26Z" fill="#FFFFFF" />
+        <path d="M54.5 26H83V32.8H72.3V57.5H65V32.8H54.5V26Z" fill="#FFFFFF" />
+
+        <!-- Metin Alanı -->
+        <text x="114" y="39" style="fill:var(--logo-name)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif" font-size="16" font-weight="700" letter-spacing="1.6">SELÇUK TERZİOĞLU</text>
+        <text x="114" y="59" style="fill:var(--logo-title)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="0.2">Elektronik Öğretmeni</text>
+      </svg>
+    </div>
+  </aside>
+</div>
+
+<div class="commandline">
+  <span class="cmd-prompt">Komut</span>
+  <span id="hintBar" aria-live="polite">Doğru Çizgi: Başlangıç noktasına tıklayın.</span>
+  <span class="cmd-coords" id="statPos">X: 0.0, Y: 0.0 mm</span>
+</div>
+<footer class="statusbar">
+  <div class="toolbar-group">
+    <button class="btn active" id="snapGridBtn" title="Izgara ve nesne yakalama">Yakala</button>
+    <button class="btn" id="orthoBtn" title="Açıları sabitle">Dik</button>
+    <button class="btn" id="crossBtn" title="Tam ekran artı imleç">Artı imleç</button>
+  </div>
+  <span class="sep opt">Alan <span class="status-val" id="statWorkspace">Standart Çizim</span></span>
+  <span>Ölçü <span class="status-val" id="statMeasure">—</span></span>
+  <span class="opt">Izgara <span class="status-val" id="statGrid">5 mm</span></span>
+  <span>Yakınlık <span class="status-val" id="statZoom">100%</span></span>
+  <span class="opt">Çizgi <span class="status-val" id="statLine">Kalın Sürekli (0.50 mm)</span></span>
+  <span class="spacer"></span>
+</footer>
+
+<div class="modal-backdrop" id="infoModal">
+  <div class="modal">
+    <div class="modal-header"><span>Teknik Resim Standartları</span><button class="btn" id="closeModalBtn">Kapat</button></div>
+    <div class="modal-body">
+      <a class="guide-link" href="https://selcukterzioglu.github.io/teknik-resim/" target="_blank" rel="noopener">Resimli kullanma kılavuzunu aç</a><br><br>
+      <strong>1. Çalışma Alanları:</strong> Üst menüden <b>Standart Çizim</b> ve <b>Görünüş Çıkarma (3D/STL)</b> arasında bağımsız geçiş yapabilirsiniz. 3D alanda <b>Ölçüm</b> modunu seçip kenarlara tıklayarak gerçek mm ölçülerini görebilirsiniz.<br><br>
+      <strong>2. Kağıt Ölçüleri (Tablo 1.1):</strong> A0 (841×1189), A1 (594×841), A2 (420×594), A3 (297×420), A4 (210×297), A5 (148×210 mm).<br><br>
+      <strong>3. TSE Çizgi Kalınlıkları:</strong> 0.18, 0.25, 0.35, 0.50, 0.70, 1.00, 1.40 ve 2.00 mm.<br><br>
+      <strong>4. Dinamik Teğet & Kesişim:</strong> <code>Seç/Taşı</code> ile çizgiyi çember üzerine sürükleyince teğet yakalar ve <code>T</code> noktası oluşur; uzaklaştırınca <code>T</code> silinir.
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="modal">
+    <div class="modal-header"><span id="dialogTitle"></span></div>
+    <div class="modal-body"><div id="dialogMessage"></div><input type="text" id="dialogInput"></div>
+    <div class="dialog-buttons" id="dialogButtons"></div>
+  </div>
+</div>
+
+<script>
+/* Çok eski tarayıcıda (ör. Internet Explorer) bozuk sayfa yerine açıklama. Eski yazımla yazılmalı. */
+if (!Array.prototype.findLast) {
+  document.addEventListener('DOMContentLoaded', function () {
+    document.body.innerHTML = '<div style="font:16px sans-serif;padding:40px;color:#1b2330;background:#fff">' +
+      '<h1>Bu tarayıcı çok eski</h1><p>Teknik Resim için Chrome ya da Edge 109 veya daha yenisi gerekir.</p></div>';
+  });
+}
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const canvas = $('drawingCanvas'), ctx = canvas.getContext('2d');
+  const stlCanvas = $('stlCanvas'), stlCtx = stlCanvas.getContext('2d');
+  const PX_MM = 3.5;
+  const PAPERS = { A4H:{w:297,h:210}, A4V:{w:210,h:297}, A3H:{w:420,h:297}, PROJ:{w:220,h:210} };
+
+  let activeWorkspace = 'standard';
+  const mkSnap = ws => ({paper:ws==='projection'?'PROJ':'A4H',overlay:'std',gridSize:5,showAntet:ws==='standard',zoom:1,panX:0,panY:0,shapes:[],history:['[]'],historyIndex:0,fileSnapshot:'[]'});
+  const savedWorkspaces = { standard: null, projection: mkSnap('projection') };
+
+  let state = {
+    paper:'A4H', overlay:'std', gridSize:5, showAntet:true, showRightPanel:true, showProtractor:false,
+    protractor:{x:148,y:105,r:45}, tSquare:{visible:false,y:135},
+    g45:{visible:false,x:75,y:135,rot:0,flip:false,localPts:[[0,0],[85,0],[0,-85]],label:'45°',color:'rgba(56,189,248,.16)',stroke:'#0284c7'},
+    g60:{visible:false,x:170,y:135,rot:0,flip:false,localPts:[[0,0],[103.92,0],[0,-60]],label:'60°',color:'rgba(16,185,129,.16)',stroke:'#059669'},
+    tool:'line', lineStyle:'thick', lineStyleLabel:'Kalın Sürekli', lineWidth:0.5, color:'#111827',
+    snapGrid:true, ortho:false, zoom:1, panX:0, panY:0, shapes:[], history:[], historyIndex:-1, activeSymbol:null, fileSnapshot:'[]'
+  };
+
+  let cachedIntersections = [], activeInstrument = null, hoveredEdge = null;
+  let compass = {phase:'idle',cx:0,cy:0,r:30,locked:false,lockedR:30,startAngle:0,sweepAngle:0,lastAngle:0,downScreen:null};
+  let tangentTool = {step:'idle',p0:null,circle1:null,ptOnCircle1:null};
+  let isPanning = false, panStart = {x:0,y:0}, tempPoints = [], mouseWorld = {x:0,y:0}, freehandPts = [];
+  let draggingShape = false, dragStartWorld = null, dragOrigShapes = [], pendingTangentSnap = null;
+  // Seçim şekil nesnelerini tutar; geri al vb. sonrasında eski nesneler kendiliğinden seçimden düşer
+  let selection = new Set(), marquee = null, scaleMode = null, handleDrag = null, dragLinks = [];
+  const selected = () => state.shapes.filter(sh=>selection.has(sh));
+  const clearSelection = () => { selection.clear(); scaleMode=null; };
+  let activeLesson = null, lessonStep = 0;
+  let symbolRot = 0; // yerleştirilecek sembolün dönüşü (90° adımı)
+  let symbolScale = 1; // yerleştirilecek sembolün boyutu
+  let coordLen = 50; // yerleştirilecek koordinat sisteminin eksen boyu (mm)
+  const clampLen = v => Math.max(10, Math.min(200, v));
+
+  // ==================== ÖZEL DİYALOG ====================
+  // Seçilen düğmenin değerini döndürür; input varsa onay düğmesi yazılan metni döndürür. Esc = null
+  let dialogQueue = Promise.resolve(), closeDialog = null;
+  const dialogOpen = () => closeDialog !== null;
+  function showDialog(opts) {
+    const run = () => new Promise(resolve => {
+      const {title, message='', extra=[], input=null, buttons=[{label:'Tamam',value:true,primary:true}]} = opts;
+      const box=$('dialog'), field=$('dialogInput'), bar=$('dialogButtons'), before=document.activeElement;
+      $('dialogTitle').textContent=title; $('dialogMessage').textContent=message; $('dialogMessage').append(...extra);
+      field.style.display = input===null ? 'none' : 'block'; field.value = input ?? '';
+      closeDialog = value => { box.classList.remove('open'); closeDialog=null; before?.focus?.(); resolve(value); };
+      const primary = buttons.find(b=>b.primary);
+      bar.replaceChildren(...buttons.map(b=>{
+        const el=document.createElement('button'); el.className='btn'+(b.primary?' active':'')+(b.danger?' danger':''); el.textContent=b.label;
+        el.onclick=()=>closeDialog(input!==null && b.primary ? field.value : b.value);
+        return el;
+      }));
+      box.classList.add('open');
+      if (input!==null) { field.focus(); field.select(); } else bar.children[Math.max(0,buttons.indexOf(primary))].focus();
+    });
+    return dialogQueue = dialogQueue.then(run);
+  }
+  const notify = (title, message) => showDialog({title, message});
+  const askConfirm = (title, message, okLabel) => showDialog({title, message, buttons:[{label:'Vazgeç',value:false},{label:okLabel,value:true,primary:true}]});
+  const askText = (title, value='') => showDialog({title, input:value, buttons:[{label:'Vazgeç',value:null},{label:'Tamam',value:true,primary:true}]});
+  $('dialog').addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key==='Escape') { e.preventDefault(); closeDialog?.(null); }
+    else if (e.key==='Enter' && e.target===$('dialogInput')) { e.preventDefault(); $('dialogButtons').lastElementChild.click(); }
+  });
+
+  // ==================== 3D STL + ÖLÇÜM MOTORU ====================
+  let stlState = {
+    mesh:null, rotMatrix:[1,0,0,0,1,0,0,0,1], zoom:1, paintColor:'#0ea5e9',
+    mode:'paint', // 'paint' | 'measure'
+    showArrows:true, dragging:false, movedPx:0, lastMouse:{x:0,y:0},
+    renderedTris:[], visibleEdges:[], hoverEdgeIdx:-1, measuredEdges:new Set()
+  };
+  const mulMat3 = (A,B) => {
+    const o = new Array(9);
+    for(let r=0;r<3;r++) for(let c=0;c<3;c++) o[r*3+c] = A[r*3]*B[c] + A[r*3+1]*B[3+c] + A[r*3+2]*B[6+c];
+    return o;
+  };
+  const rotXMat = a => { const c=Math.cos(a),s=Math.sin(a); return [1,0,0,0,c,-s,0,s,c]; };
+  const rotYMat = a => { const c=Math.cos(a),s=Math.sin(a); return [c,0,s,0,1,0,-s,0,c]; };
+  const applyMat3 = (M,v) => [M[0]*v[0]+M[1]*v[1]+M[2]*v[2], M[3]*v[0]+M[4]*v[1]+M[5]*v[2], M[6]*v[0]+M[7]*v[1]+M[8]*v[2]];
+
+  function setStlPreset(p) {
+    if (p==='iso') stlState.rotMatrix = mulMat3(rotXMat(26*Math.PI/180), rotYMat(36*Math.PI/180));
+    else if (p==='front') stlState.rotMatrix = [1,0,0,0,1,0,0,0,1];
+    else if (p==='side') stlState.rotMatrix = rotYMat(Math.PI/2);
+    else if (p==='top') stlState.rotMatrix = rotXMat(Math.PI/2);
+    renderSTL();
+  }
+
+  function buildTextbookPart() {
+    const boxes = [[0,40,0,18,0,40],[0,40,18,28,0,22],[12,40,28,36,0,22],[22,40,18,36,22,40]];
+    const xs=[0,12,22,40], ys=[0,18,28,36], zs=[0,22,40];
+    const filled = (ix,iy,iz) => {
+      if (ix<0||ix>=3||iy<0||iy>=3||iz<0||iz>=2) return false;
+      const cx=(xs[ix]+xs[ix+1])/2, cy=(ys[iy]+ys[iy+1])/2, cz=(zs[iz]+zs[iz+1])/2;
+      return boxes.some(b => cx>=b[0]&&cx<=b[1]&&cy>=b[2]&&cy<=b[3]&&cz>=b[4]&&cz<=b[5]);
+    };
+    const rawTris = [], addQ = (a,b,c,d) => { rawTris.push([a,b,c],[a,c,d]); };
+    for(let ix=0;ix<3;ix++) for(let iy=0;iy<3;iy++) for(let iz=0;iz<2;iz++){
+      if(!filled(ix,iy,iz)) continue;
+      const x0=xs[ix],x1=xs[ix+1],y0=ys[iy],y1=ys[iy+1],z0=zs[iz],z1=zs[iz+1];
+      if(!filled(ix,iy,iz+1)) addQ([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]);
+      if(!filled(ix,iy,iz-1)) addQ([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]);
+      if(!filled(ix-1,iy,iz)) addQ([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]);
+      if(!filled(ix+1,iy,iz)) addQ([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]);
+      if(!filled(ix,iy+1,iz)) addQ([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]);
+      if(!filled(ix,iy-1,iz)) addQ([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]);
+    }
+    stlState.mesh = buildMeshFromTriangles(rawTris);
+    stlState.measuredEdges.clear(); stlState.hoverEdgeIdx = -1;
+    autoColorSTLByDirection();
+    $('stlFileLabel').textContent = 'Örnek (40×36×40)';
+    setStlPreset('iso');
+  }
+
+  function parseSTL(buf) {
+    const view = new DataView(buf), rawTris = [];
+    let isBin = buf.byteLength >= 84 && (84 + view.getUint32(80, true) * 50 === buf.byteLength);
+    if (isBin) {
+      const cnt = view.getUint32(80, true);
+      for (let i=0;i<cnt;i++) {
+        const o = 84 + i*50;
+        rawTris.push([
+          [view.getFloat32(o+12,true),view.getFloat32(o+16,true),view.getFloat32(o+20,true)],
+          [view.getFloat32(o+24,true),view.getFloat32(o+28,true),view.getFloat32(o+32,true)],
+          [view.getFloat32(o+36,true),view.getFloat32(o+40,true),view.getFloat32(o+44,true)]
+        ]);
+      }
+    } else {
+      const txt = new TextDecoder().decode(buf), rx = /vertex\s+([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)\s+([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)\s+([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)/g;
+      const verts = []; let m;
+      while ((m = rx.exec(txt)) !== null) {
+        verts.push([+m[1], +m[2], +m[3]]);
+        if (verts.length === 3) { rawTris.push([verts[0], verts[1], verts[2]]); verts.length = 0; }
+      }
+    }
+    if (!rawTris.length) { notify('STL okunamadı','STL üçgen verisi okunamadı.'); return null; }
+    return buildMeshFromTriangles(rawTris);
+  }
+
+  function buildMeshFromTriangles(rawTris) {
+    let minX=1e9,minY=1e9,minZ=1e9,maxX=-1e9,maxY=-1e9,maxZ=-1e9;
+    for (const tri of rawTris) for (const v of tri) {
+      if(v[0]<minX)minX=v[0]; if(v[0]>maxX)maxX=v[0];
+      if(v[1]<minY)minY=v[1]; if(v[1]>maxY)maxY=v[1];
+      if(v[2]<minZ)minZ=v[2]; if(v[2]>maxZ)maxZ=v[2];
+    }
+    const cx=(minX+maxX)/2, cy=(minY+maxY)/2, cz=(minZ+maxZ)/2;
+    const sc = 2.0 / Math.max(maxX-minX, maxY-minY, maxZ-minZ, 1e-5);
+    const triangles = [], edgeMap = new Map();
+    const vKey = v => `${Math.round(v[0]*1e4)},${Math.round(v[1]*1e4)},${Math.round(v[2]*1e4)}`;
+
+    for (let i=0;i<rawTris.length;i++) {
+      const t = rawTris[i];
+      const v0=[(t[0][0]-cx)*sc,(t[0][1]-cy)*sc,(t[0][2]-cz)*sc];
+      const v1=[(t[1][0]-cx)*sc,(t[1][1]-cy)*sc,(t[1][2]-cz)*sc];
+      const v2=[(t[2][0]-cx)*sc,(t[2][1]-cy)*sc,(t[2][2]-cz)*sc];
+      const e1=[v1[0]-v0[0],v1[1]-v0[1],v1[2]-v0[2]], e2=[v2[0]-v0[0],v2[1]-v0[1],v2[2]-v0[2]];
+      let nx=e1[1]*e2[2]-e1[2]*e2[1], ny=e1[2]*e2[0]-e1[0]*e2[2], nz=e1[0]*e2[1]-e1[1]*e2[0];
+      const nl=Math.hypot(nx,ny,nz)||1; nx/=nl; ny/=nl; nz/=nl;
+      const idx = triangles.length;
+      triangles.push({v0,v1,v2,normal:[nx,ny,nz],surfaceId:-1,sharp:[true,true,true],color:'#cbd5e1'});
+      const vs=[v0,v1,v2], ks=vs.map(vKey);
+      for(let e=0;e<3;e++){
+        const ka=ks[e],kb=ks[(e+1)%3],ek=ka<kb?`${ka}|${kb}`:`${kb}|${ka}`;
+        if(!edgeMap.has(ek)) edgeMap.set(ek,[]);
+        edgeMap.get(ek).push({tri:idx,edge:e,a:vs[e],b:vs[(e+1)%3],ka,kb});
+      }
+    }
+    const adj = Array.from({length:triangles.length},()=>[]);
+    const cosSharp = Math.cos(20*Math.PI/180), cosSmooth = Math.cos(8*Math.PI/180);
+    const sharpEdges = [];
+
+    for (const list of edgeMap.values()) {
+      let isSharp = true;
+      const normals = list.map(item => triangles[item.tri].normal);
+      if (list.length === 2) {
+        const a=list[0],b=list[1],na=triangles[a.tri].normal,nb=triangles[b.tri].normal;
+        const dot = na[0]*nb[0]+na[1]*nb[1]+na[2]*nb[2];
+        if (dot > cosSharp) { triangles[a.tri].sharp[a.edge]=false; triangles[b.tri].sharp[b.edge]=false; isSharp=false; }
+        if (dot > cosSmooth) { adj[a.tri].push(b.tri); adj[b.tri].push(a.tri); }
+      }
+      if (isSharp) {
+        sharpEdges.push({a:[...list[0].a], b:[...list[0].b], ka:list[0].ka, kb:list[0].kb, normals, active:true});
+      }
+    }
+
+    // Eşdoğrusal keskin kenarları birleştir (ölçüm için gerçek tam kenar uzunluğu)
+    // Her köşe bir kez işlenir; birleşen kenarın diğer uçtaki kaydı güncellenir
+    const vEdges = new Map();
+    sharpEdges.forEach((ed, idx) => {
+      for (const k of [ed.ka, ed.kb]) {
+      if (!vEdges.has(k)) vEdges.set(k, []);
+      vEdges.get(k).push(idx);
+      }
+    });
+    for (const [vk, idxs] of vEdges) {
+      if (idxs.length !== 2 || idxs[0] === idxs[1]) continue;
+      const e1 = sharpEdges[idxs[0]], e2 = sharpEdges[idxs[1]];
+      if (!e1.active || !e2.active) continue;
+      // Ortak köşe vk dışında kalan iki uç noktayı bul
+      const p1 = e1.ka === vk ? e1.b : e1.a, k1 = e1.ka === vk ? e1.kb : e1.ka;
+      const p2 = e2.ka === vk ? e2.b : e2.a, k2 = e2.ka === vk ? e2.kb : e2.ka;
+      const pv = e1.ka === vk ? e1.a : e1.b;
+      const d1 = [pv[0]-p1[0], pv[1]-p1[1], pv[2]-p1[2]], d2 = [p2[0]-pv[0], p2[1]-pv[1], p2[2]-pv[2]];
+      const l1 = Math.hypot(...d1), l2 = Math.hypot(...d2);
+      if (l1 > 1e-6 && l2 > 1e-6) {
+        const dot = (d1[0]*d2[0]+d1[1]*d2[1]+d1[2]*d2[2]) / (l1*l2);
+        if (dot > 0.999) {
+          e1.a = p1; e1.b = p2; e1.ka = k1; e1.kb = k2;
+          e1.normals = e1.normals.concat(e2.normals);
+          e2.active = false;
+          const far = vEdges.get(k2), at = far.indexOf(idxs[1]);
+          if (at !== -1) far[at] = idxs[0];
+        }
+      }
+    }
+
+    const mergedEdges = sharpEdges.filter(e => e.active).map(e => ({
+      a: e.a, b: e.b, normals: e.normals,
+      lenMm: Math.hypot(e.b[0]-e.a[0], e.b[1]-e.a[1], e.b[2]-e.a[2]) / sc
+    }));
+
+    let sid = 0;
+    for (let i=0;i<triangles.length;i++) {
+      if (triangles[i].surfaceId !== -1) continue;
+      const curSid = sid++, q = [i]; triangles[i].surfaceId = curSid;
+      while (q.length) {
+        const u = q.shift();
+        for (const w of adj[u]) if (triangles[w].surfaceId === -1) { triangles[w].surfaceId = curSid; q.push(w); }
+      }
+    }
+    return { triangles, mergedEdges, scaleToWorld: sc, surfacesCount: sid };
+  }
+
+  function autoColorSTLByDirection() {
+    if (!stlState.mesh) return;
+    for (const tri of stlState.mesh.triangles) {
+      const [nx,ny,nz] = tri.normal, ax=Math.abs(nx), ay=Math.abs(ny), az=Math.abs(nz);
+      if (az >= ax && az >= ay) tri.color = nz > 0 ? '#0ea5e9' : '#0284c7';
+      else if (ax >= ay && ax >= az) tri.color = nx < 0 ? '#facc15' : '#eab308';
+      else tri.color = ny > 0 ? '#cbd5e1' : '#94a3b8';
+    }
+    renderSTL();
+  }
+
+  function shadeHex(hex, f) {
+    let c = hex.replace('#','');
+    if (c.length===3) c = c[0]+c[0]+c[1]+c[1]+c[2]+c[2];
+    const ch = i => Math.min(255,Math.max(0,Math.round(parseInt(c.slice(i,i+2),16)*f)));
+    return `rgb(${ch(0)},${ch(2)},${ch(4)})`;
+  }
+
+  function resizeSTLCanvas() {
+    const wrap = stlCanvas.parentElement;
+    if (!wrap || !wrap.clientWidth) return;
+    const dpr = window.devicePixelRatio || 1;
+    stlCanvas.width = wrap.clientWidth * dpr; stlCanvas.height = wrap.clientHeight * dpr;
+    stlCtx.setTransform(dpr,0,0,dpr,0,0);
+    renderSTL();
+  }
+
+  function interpTriZ(px, py, it) {
+    const [x0,y0]=it.p0, [x1,y1]=it.p1, [x2,y2]=it.p2;
+    const det = (y1-y2)*(x0-x2) + (x2-x1)*(y0-y2);
+    if (Math.abs(det) < 1e-6) return -1e9;
+    const w0 = ((y1-y2)*(px-x2) + (x2-x1)*(py-y2)) / det;
+    const w1 = ((y2-y0)*(px-x2) + (x0-x2)*(py-y2)) / det;
+    const w2 = 1 - w0 - w1;
+    return w0*it.z0 + w1*it.z1 + w2*it.z2;
+  }
+
+  function drawStlDimLabel(c, pa, pb, lenMm, cx, cy, isHover) {
+    const mx=(pa[0]+pb[0])/2, my=(pa[1]+pb[1])/2;
+    const dx=pb[0]-pa[0], dy=pb[1]-pa[1], d=Math.hypot(dx,dy)||1;
+    let nx=-dy/d, ny=dx/d;
+    if ((mx-cx)*nx + (my-cy)*ny < 0) { nx=-nx; ny=-ny; }
+    const lx=mx+nx*18, ly=my+ny*18;
+
+    c.save();
+    // Vurgulu kenar
+    c.strokeStyle = isHover ? '#f59e0b' : '#dc2626';
+    c.lineWidth = isHover ? 3.6 : 2.8;
+    c.lineCap = 'round';
+    c.beginPath(); c.moveTo(pa[0],pa[1]); c.lineTo(pb[0],pb[1]); c.stroke();
+
+    // Kılavuz çizgisi
+    c.strokeStyle = isHover ? '#f59e0b' : '#dc2626';
+    c.lineWidth = 1.1; c.setLineDash([2,2]);
+    c.beginPath(); c.moveTo(mx,my); c.lineTo(lx,ly); c.stroke();
+    c.setLineDash([]);
+
+    // Ölçü kutusu
+    const txt = lenMm.toFixed(1).replace('.0','') + ' mm';
+    c.font = 'bold 11.5px sans-serif';
+    const tw = c.measureText(txt).width + 12;
+    c.fillStyle = isHover ? '#b45309' : '#0f172a';
+    c.strokeStyle = isHover ? '#fbbf24' : '#ef4444';
+    c.lineWidth = 1.3;
+    c.fillRect(lx-tw/2, ly-10, tw, 20);
+    c.strokeRect(lx-tw/2, ly-10, tw, 20);
+    c.fillStyle = '#fff'; c.textAlign='center'; c.textBaseline='middle';
+    c.fillText(txt, lx, ly);
+    c.restore();
+  }
+
+  function renderSTLToCtx(c, w, h, dark=false) { // dark yalnızca ekran içindir; çıktı beyaz kalır
+    c.clearRect(0,0,w,h);
+    c.fillStyle = dark ? '#1d1d1d' : '#ffffff'; c.fillRect(0,0,w,h);
+    if (!stlState.mesh) return {vis:[], visEdges:[]};
+    const scale = Math.min(w,h)*0.30*stlState.zoom, cx=w/2, cy=h/2, R=stlState.rotMatrix;
+    const vis = [];
+    for (let i=0;i<stlState.mesh.triangles.length;i++) {
+      const tri = stlState.mesh.triangles[i], tn = applyMat3(R, tri.normal);
+      if (tn[2] <= 0.001) continue;
+      const tv0=applyMat3(R,tri.v0), tv1=applyMat3(R,tri.v1), tv2=applyMat3(R,tri.v2);
+      vis.push({
+        surfaceId:tri.surfaceId, color:tri.color, sharp:tri.sharp, tn,
+        z0:tv0[2], z1:tv1[2], z2:tv2[2], zAvg:(tv0[2]+tv1[2]+tv2[2])/3,
+        p0:[cx+tv0[0]*scale, cy-tv0[1]*scale], p1:[cx+tv1[0]*scale, cy-tv1[1]*scale], p2:[cx+tv2[0]*scale, cy-tv2[1]*scale]
+      });
+    }
+    vis.sort((a,b) => a.zAvg - b.zAvg);
+    const l = [0.25,0.55,0.8], lLen = Math.hypot(...l);
+    if (dark) { // açık renkli dış hat: yüzeyler üstüne çizilince yalnızca parçanın dışında kalan kısmı görünür
+      c.strokeStyle='#e6e9ef'; c.lineWidth=5; c.lineJoin='round';
+      for (const it of vis) { c.beginPath(); c.moveTo(...it.p0); c.lineTo(...it.p1); c.lineTo(...it.p2); c.closePath(); c.stroke(); }
+    }
+    for (const it of vis) {
+      const dot = Math.max(0,(it.tn[0]*l[0]+it.tn[1]*l[1]+it.tn[2]*l[2])/lLen);
+      const fc = shadeHex(it.color, 0.86 + 0.14*dot);
+      c.beginPath(); c.moveTo(it.p0[0],it.p0[1]); c.lineTo(it.p1[0],it.p1[1]); c.lineTo(it.p2[0],it.p2[1]); c.closePath();
+      c.fillStyle = fc; c.fill(); c.strokeStyle = fc; c.lineWidth = 0.8; c.stroke();
+      const pts = [it.p0, it.p1, it.p2];
+      c.strokeStyle = '#111827'; c.lineWidth = 1.6; c.lineCap = 'round';
+      for (let e=0;e<3;e++) if (it.sharp[e]) {
+        const a=pts[e],b=pts[(e+1)%3]; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.stroke();
+      }
+    }
+
+    // Görünür Kenarları Hesapla (Ölçüm modu ve sabitlenen ölçüler için)
+    const visEdges = [];
+    for (let ei=0; ei<stlState.mesh.mergedEdges.length; ei++) {
+      const me = stlState.mesh.mergedEdges[ei];
+      if (!me.normals.some(n => applyMat3(R, n)[2] > 0.001)) continue;
+      const ta=applyMat3(R,me.a), tb=applyMat3(R,me.b);
+      const pa=[cx+ta[0]*scale, cy-ta[1]*scale], pb=[cx+tb[0]*scale, cy-tb[1]*scale];
+      if (Math.hypot(pb[0]-pa[0], pb[1]-pa[1]) < 4) continue;
+      const mx=(pa[0]+pb[0])/2, my=(pa[1]+pb[1])/2, mz=(ta[2]+tb[2])/2;
+      let occluded = false;
+      for (let j=vis.length-1; j>=0; j--) {
+        const it = vis[j];
+        if (ptIn2DTri(mx,my,it.p0,it.p1,it.p2)) {
+          if (interpTriZ(mx,my,it) > mz + 0.03) occluded = true;
+          break;
+        }
+      }
+      if (!occluded) visEdges.push({edgeIdx:ei, pa, pb, lenMm:me.lenMm});
+    }
+
+    // Sabitlenmiş ve hovered kenar ölçülerini çiz
+    for (const ve of visEdges) {
+      if (stlState.measuredEdges.has(ve.edgeIdx)) drawStlDimLabel(c, ve.pa, ve.pb, ve.lenMm, cx, cy, false);
+    }
+    if (stlState.mode==='measure' && stlState.hoverEdgeIdx!==-1) {
+      const hv = visEdges.find(v => v.edgeIdx === stlState.hoverEdgeIdx);
+      if (hv) drawStlDimLabel(c, hv.pa, hv.pb, hv.lenMm, cx, cy, true);
+    }
+
+    if (stlState.showArrows) {
+      draw3DArrow(c,[0,1.38,0],[0,-0.35,0],'#94a3b8','Üst',R,cx,cy,scale);
+      draw3DArrow(c,[-1.45,-0.3,0],[0.35,0,0],'#f59e0b','Yan',R,cx,cy,scale);
+      draw3DArrow(c,[0,-0.3,1.45],[0,0,-0.35],'#0ea5e9','Ön',R,cx,cy,scale);
+    }
+    return {vis, visEdges};
+  }
+
+  function renderSTL() {
+    if (activeWorkspace !== 'projection') return;
+    const wrap = stlCanvas.parentElement;
+    if (!wrap.clientWidth || !wrap.clientHeight) return;
+    const res = renderSTLToCtx(stlCtx, wrap.clientWidth, wrap.clientHeight, document.documentElement.dataset.paper==='dark');
+    stlState.renderedTris = res.vis;
+    stlState.visibleEdges = res.visEdges;
+  }
+
+  function draw3DArrow(c, o3, d3, col, lbl, R, cx, cy, sc) {
+    const o=applyMat3(R,o3), d=applyMat3(R,d3);
+    const x1=cx+o[0]*sc, y1=cy-o[1]*sc, x2=cx+(o[0]+d[0])*sc, y2=cy-(o[1]+d[1])*sc, ang=Math.atan2(y2-y1,x2-x1);
+    c.save(); c.strokeStyle=col; c.fillStyle=col; c.lineWidth=4;
+    c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2,y2); c.stroke();
+    c.beginPath(); c.moveTo(x2+6*Math.cos(ang),y2+6*Math.sin(ang));
+    c.lineTo(x2-6*Math.cos(ang-0.55),y2-6*Math.sin(ang-0.55));
+    c.lineTo(x2-6*Math.cos(ang+0.55),y2-6*Math.sin(ang+0.55)); c.closePath(); c.fill();
+    c.font='italic bold 13px sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+    c.fillText(lbl, x1-14*Math.cos(ang), y1-14*Math.sin(ang)); c.restore();
+  }
+
+  const ptIn2DTri = (px,py,a,b,c) => {
+    const s = (p1,p2,p3) => (p1[0]-p3[0])*(p2[1]-p3[1])-(p2[0]-p3[0])*(p1[1]-p3[1]);
+    const p=[px,py], d1=s(p,a,b), d2=s(p,b,c), d3=s(p,c,a);
+    return !((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0));
+  };
+
+  function findClosestVisibleEdge2D(px, py, maxDist=9) {
+    let best = null, minD = maxDist;
+    for (const ve of stlState.visibleEdges) {
+      const d = closestPtOnSeg({x:px,y:py},{x:ve.pa[0],y:ve.pa[1]},{x:ve.pb[0],y:ve.pb[1]}).dist;
+      if (d < minD) { minD = d; best = ve; }
+    }
+    return best;
+  }
+
+  stlCanvas.addEventListener('pointerdown', e => { if(!e.isPrimary) return; stlState.dragging=true; stlState.movedPx=0; stlState.lastMouse={x:e.clientX,y:e.clientY}; });
+  window.addEventListener('pointermove', e => {
+    if (!e.isPrimary) return;
+    if (stlState.dragging) {
+      const dx=e.clientX-stlState.lastMouse.x, dy=e.clientY-stlState.lastMouse.y;
+      stlState.movedPx += Math.hypot(dx,dy); stlState.lastMouse={x:e.clientX,y:e.clientY};
+      stlState.rotMatrix = mulMat3(rotXMat(dy*0.01), mulMat3(rotYMat(dx*0.01), stlState.rotMatrix));
+      renderSTL(); return;
+    }
+    if (activeWorkspace==='projection' && stlState.mode==='measure' && e.target===stlCanvas) {
+      const r=stlCanvas.getBoundingClientRect(), hit=findClosestVisibleEdge2D(e.clientX-r.left, e.clientY-r.top, 9);
+      const newIdx = hit ? hit.edgeIdx : -1;
+      if (hit) $('statMeasure').textContent = `3D Kenar: ${hit.lenMm.toFixed(1).replace('.0','')} mm`;
+      if (newIdx !== stlState.hoverEdgeIdx) { stlState.hoverEdgeIdx = newIdx; renderSTL(); }
+    }
+  });
+  window.addEventListener('pointercancel', () => { stlState.dragging = false; });
+  window.addEventListener('pointerup', e => {
+    if (!e.isPrimary || !stlState.dragging) return;
+    stlState.dragging = false;
+    if (stlState.movedPx < 5 && stlState.mesh) {
+      const r = stlCanvas.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
+      if (px>=0 && py>=0 && px<=r.width && py<=r.height) {
+        if (stlState.mode === 'measure') {
+          const hit = findClosestVisibleEdge2D(px, py, 10);
+          if (hit) {
+            if (stlState.measuredEdges.has(hit.edgeIdx)) stlState.measuredEdges.delete(hit.edgeIdx);
+            else stlState.measuredEdges.add(hit.edgeIdx);
+            $('statMeasure').textContent = `3D Kenar: ${hit.lenMm.toFixed(1).replace('.0','')} mm`;
+            renderSTL();
+          }
+        } else {
+          for (let i=stlState.renderedTris.length-1; i>=0; i--) {
+            const it = stlState.renderedTris[i];
+            if (ptIn2DTri(px,py,it.p0,it.p1,it.p2)) {
+              for (const tri of stlState.mesh.triangles) if (tri.surfaceId === it.surfaceId) tri.color = stlState.paintColor;
+              renderSTL(); break;
+            }
+          }
+        }
+      }
+    }
+  });
+  stlCanvas.addEventListener('wheel', e => {
+    e.preventDefault(); stlState.zoom = Math.max(0.35, Math.min(3.5, stlState.zoom*(e.deltaY<0?1.1:0.91))); renderSTL();
+  }, {passive:false});
+
+  function setStlMode(m) {
+    stlState.mode = m; stlState.hoverEdgeIdx = -1;
+    $('stlModePaintBtn').classList.toggle('active', m==='paint');
+    $('stlModeMeasureBtn').classList.toggle('active', m==='measure');
+    stlCanvas.classList.toggle('measure-cursor', m==='measure');
+    $('stlHint').textContent = m==='measure'
+      ? 'Döndür: Sürükle • Ölçüm: Kenara gelin, sabitlemek/kaldırmak için tıklayın'
+      : 'Döndür: Sürükle • Yakınlaştır: Tekerlek • Yüzey Boya: Yüzeye Tıkla';
+    renderSTL();
+  }
+  $('stlModePaintBtn').onclick = () => setStlMode('paint');
+  $('stlModeMeasureBtn').onclick = () => setStlMode('measure');
+  $('stlClearMeasuresBtn').onclick = () => { stlState.measuredEdges.clear(); renderSTL(); };
+
+  $('loadStlBtn').onclick = () => $('stlFileInput').click();
+  $('stlFileInput').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = ev => {
+      const m = parseSTL(ev.target.result);
+      if (m) { stlState.mesh=m; stlState.measuredEdges.clear(); stlState.hoverEdgeIdx=-1; autoColorSTLByDirection(); $('stlFileLabel').textContent=f.name.slice(0,18); setStlPreset('iso'); }
+    };
+    rd.readAsArrayBuffer(f); e.target.value='';
+  };
+  $('resetSampleStlBtn').onclick = buildTextbookPart;
+  $('stlAutoColorBtn').onclick = autoColorSTLByDirection;
+  $('stlIsoBtn').onclick = () => setStlPreset('iso');
+  $('stlFrontBtn').onclick = () => setStlPreset('front');
+  $('stlSideBtn').onclick = () => setStlPreset('side');
+  $('stlTopBtn').onclick = () => setStlPreset('top');
+  $('stlRotateAxisBtn').onclick = () => {
+    if (!stlState.mesh) return;
+    const turn = v => [v[0], v[2], -v[1]];
+    for (const t of stlState.mesh.triangles) { t.v0=turn(t.v0); t.v1=turn(t.v1); t.v2=turn(t.v2); t.normal=turn(t.normal); }
+    for (const me of stlState.mesh.mergedEdges) { me.a=turn(me.a); me.b=turn(me.b); me.normals=me.normals.map(turn); }
+    autoColorSTLByDirection();
+  };
+  $('stlArrowsBtn').onclick = function() { stlState.showArrows=!stlState.showArrows; this.classList.toggle('active',stlState.showArrows); renderSTL(); };
+  document.querySelectorAll('.color-swatch').forEach(sw => sw.onclick = () => {
+    document.querySelectorAll('.color-swatch').forEach(x=>x.classList.remove('active'));
+    sw.classList.add('active'); stlState.paintColor=sw.dataset.col; $('stlCustomColor').value=sw.dataset.col;
+    setStlMode('paint');
+  });
+  $('stlCustomColor').oninput = e => { document.querySelectorAll('.color-swatch').forEach(x=>x.classList.remove('active')); stlState.paintColor=e.target.value; setStlMode('paint'); };
+
+  // ==================== ÇALIŞMA ALANI GEÇİŞİ ====================
+  function switchWorkspace(target) {
+    if (target === activeWorkspace) return;
+    closeLesson(); tempPoints=[]; freehandPts=[]; compass.phase='idle'; compass.moving=false; tangentTool.step='idle';
+    savedWorkspaces[activeWorkspace] = {
+      paper:state.paper, overlay:state.overlay, gridSize:state.gridSize, showAntet:state.showAntet,
+      zoom:state.zoom, panX:state.panX, panY:state.panY, shapes:JSON.parse(JSON.stringify(state.shapes)),
+      history:[...state.history], historyIndex:state.historyIndex, fileSnapshot:state.fileSnapshot
+    };
+    activeWorkspace = target;
+    const isProj = target === 'projection';
+    $('wsStandardBtn').classList.toggle('active', !isProj);
+    $('wsProjectionBtn').classList.toggle('active', isProj);
+    $('stlPane').classList.toggle('visible', isProj);
+    $('stdPaperGroup').style.display = isProj ? 'none' : 'flex';
+    $('exportCombinedBtn').style.display = isProj ? 'inline-flex' : 'none';
+    $('statWorkspace').textContent = isProj ? 'Görünüş Çıkarma' : 'Standart Çizim';
+
+    const s = savedWorkspaces[activeWorkspace];
+    Object.assign(state, {
+      paper:s.paper, overlay:s.overlay, gridSize:s.gridSize, showAntet:s.showAntet,
+      zoom:s.zoom, panX:s.panX, panY:s.panY, shapes:JSON.parse(JSON.stringify(s.shapes)),
+      history:[...s.history], historyIndex:s.historyIndex, fileSnapshot:s.fileSnapshot
+    });
+    $('gridSizeInput').value = state.gridSize;
+    $('statGrid').textContent = state.gridSize + ' mm';
+    if (!isProj) { $('paperSelect').value=state.paper; $('gridOverlay').value=state.overlay; $('toggleAntetBtn').classList.toggle('active',state.showAntet); }
+    recomputeIntersections();
+    if (isProj && !stlState.mesh) buildTextbookPart();
+    requestAnimationFrame(() => { resizeCanvas(); if(state.panX===0&&state.panY===0)centerPaper(); if(isProj)resizeSTLCanvas(); $('statZoom').textContent=Math.round(state.zoom*100)+'%'; render(); });
+  }
+  const hasUnsavedDrawing = () => state.shapes.length>0 && JSON.stringify(state.shapes)!==state.fileSnapshot;
+  async function requestWorkspace(target) {
+    if (target === activeWorkspace || dialogOpen()) return;
+    if (hasUnsavedDrawing()) {
+      const choice = await showDialog({
+        title:'Kaydedilmemiş çizim',
+        message:'Bu alandaki çizim dosyaya kaydedilmedi.\nKaydetmeden geçerseniz çizim bu alanda durmaya devam eder.',
+        buttons:[{label:'Vazgeç',value:null},{label:'Kaydetmeden Geç',value:'skip'},{label:'Kaydet ve Geç',value:'save',primary:true}]
+      });
+      if (!choice) return;
+      if (choice==='save') saveProject();
+    }
+    switchWorkspace(target);
+  }
+  $('wsStandardBtn').onclick = () => requestWorkspace('standard');
+  $('wsProjectionBtn').onclick = () => requestWorkspace('projection');
+
+  // ==================== 2D KOORDİNAT & SNAP ====================
+  function resizeCanvas() {
+    const r = canvas.parentElement.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = r.width*dpr; canvas.height = r.height*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if (state.panX===0 && state.panY===0) centerPaper();
+    render();
+  }
+  let autoView=''; // ortalamadan sonraki görünüm; elle kaydırılmadıysa boyut değişince yeniden ortalanır
+  const viewKey = () => [state.zoom,state.panX,state.panY].join();
+  function centerPaper() {
+    const r = canvas.parentElement.getBoundingClientRect(), p = PAPERS[state.paper];
+    state.zoom = Math.min((r.width-50)/(p.w*PX_MM), (r.height-50)/(p.h*PX_MM), 1.3);
+    state.panX = (r.width - p.w*PX_MM*state.zoom)/2;
+    state.panY = (r.height - p.h*PX_MM*state.zoom)/2;
+    $('statZoom').textContent = Math.round(state.zoom*100)+'%';
+    autoView = viewKey();
+  }
+  const screenToWorld = (sx,sy) => ({x:(sx-state.panX)/(PX_MM*state.zoom), y:(sy-state.panY)/(PX_MM*state.zoom)});
+  const worldToScreen = (wx,wy) => ({x:wx*PX_MM*state.zoom+state.panX, y:wy*PX_MM*state.zoom+state.panY});
+
+  const normAngle = a => { const r = a%(2*Math.PI); return r<0?r+2*Math.PI:r; };
+  function isAngleOnArc(ang, arc) {
+    const a=normAngle(ang), s=normAngle(arc.start), e=normAngle(arc.end), eps=0.025;
+    if (!arc.ccw) { const sp=normAngle(e-s), df=normAngle(a-s); return df<=sp+eps || df>=2*Math.PI-eps; }
+    const sp=normAngle(s-e), df=normAngle(s-a); return df<=sp+eps || df>=2*Math.PI-eps;
+  }
+
+  function closestPtOnSeg(p, a, b) {
+    const dx=b.x-a.x, dy=b.y-a.y, l2=dx*dx+dy*dy;
+    if (l2===0) return {x:a.x,y:a.y,dist:Math.hypot(p.x-a.x,p.y-a.y)};
+    const t = Math.max(0, Math.min(1, ((p.x-a.x)*dx+(p.y-a.y)*dy)/l2));
+    const px=a.x+t*dx, py=a.y+t*dy;
+    return {x:px,y:py,dist:Math.hypot(p.x-px,p.y-py)};
+  }
+
+  function recomputeIntersections() {
+    const prims = [];
+    for (const sh of state.shapes) {
+      if (sh.type==='line') prims.push({k:'s',x1:sh.x1,y1:sh.y1,x2:sh.x2,y2:sh.y2});
+      else if (sh.type==='coord') prims.push({k:'s',x1:sh.x-sh.len,y1:sh.y,x2:sh.x+sh.len,y2:sh.y},{k:'s',x1:sh.x,y1:sh.y-sh.len,x2:sh.x,y2:sh.y+sh.len});
+      else if (sh.type==='rect') {
+        const x1=sh.x,y1=sh.y,x2=sh.x+sh.w,y2=sh.y+sh.h;
+        prims.push({k:'s',x1,y1,x2,y2:y1},{k:'s',x1:x2,y1,x2,y2},{k:'s',x1:x2,y1:y2,x2:x1,y2},{k:'s',x1,y1:y2,x2:x1,y2:y1});
+      } else if (sh.type==='circle') prims.push({k:'c',cx:sh.cx,cy:sh.cy,r:sh.r,arc:false});
+      else if (sh.type==='arc') prims.push({k:'c',cx:sh.cx,cy:sh.cy,r:sh.r,arc:true,start:sh.start,end:sh.end,ccw:!!sh.ccw});
+    }
+    const pts = [];
+    for (let i=0;i<prims.length;i++) for (let j=i+1;j<prims.length;j++) {
+      const a=prims[i], b=prims[j]; let f=[];
+      if (a.k==='s'&&b.k==='s') {
+        const d=(a.x1-a.x2)*(b.y1-b.y2)-(a.y1-a.y2)*(b.x1-b.x2);
+        if (Math.abs(d)>1e-6) {
+          const t=((a.x1-b.x1)*(b.y1-b.y2)-(a.y1-b.y1)*(b.x1-b.x2))/d, u=-((a.x1-a.x2)*(a.y1-b.y1)-(a.y1-a.y2)*(a.x1-b.x1))/d;
+          if (t>=-1e-4&&t<=1+1e-4&&u>=-1e-4&&u<=1+1e-4) f=[{x:a.x1+t*(a.x2-a.x1),y:a.y1+t*(a.y2-a.y1)}];
+        }
+      } else if ((a.k==='s'&&b.k==='c')||(a.k==='c'&&b.k==='s')) {
+        const s=a.k==='s'?a:b, c=a.k==='c'?a:b, dx=s.x2-s.x1, dy=s.y2-s.y1, fx=s.x1-c.cx, fy=s.y1-c.cy, A=dx*dx+dy*dy;
+        if (A>1e-8) {
+          const B=2*(fx*dx+fy*dy), K=fx*fx+fy*fy-c.r*c.r, disc=B*B-4*A*K;
+          if (disc>=-1e-6) {
+            const sd=Math.sqrt(Math.max(0,disc)), ts=disc<1e-6?[-B/(2*A)]:[(-B-sd)/(2*A),(-B+sd)/(2*A)];
+            for(const t of ts) if(t>=-1e-4&&t<=1+1e-4){
+              const px=s.x1+t*dx, py=s.y1+t*dy;
+              if(!c.arc||isAngleOnArc(Math.atan2(py-c.cy,px-c.cx),c)) f.push({x:px,y:py});
+            }
+          }
+        }
+      } else if (a.k==='c'&&b.k==='c') {
+        const dx=b.cx-a.cx, dy=b.cy-a.cy, d=Math.hypot(dx,dy);
+        if (d>1e-6 && d<=a.r+b.r+1e-4 && d>=Math.abs(a.r-b.r)-1e-4) {
+          const m=(a.r*a.r-b.r*b.r+d*d)/(2*d), h=Math.sqrt(Math.max(0,a.r*a.r-m*m)), px=a.cx+m*dx/d, py=a.cy+m*dy/d, nx=-dy/d, ny=dx/d;
+          const cands = h<1e-4 ? [{x:px,y:py}] : [{x:px+h*nx,y:py+h*ny},{x:px-h*nx,y:py-h*ny}];
+          for(const pt of cands) {
+            if((!a.arc||isAngleOnArc(Math.atan2(pt.y-a.cy,pt.x-a.cx),a)) && (!b.arc||isAngleOnArc(Math.atan2(pt.y-b.cy,pt.x-b.cx),b))) f.push(pt);
+          }
+        }
+      }
+      for (const p of f) if (!pts.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<0.3)) pts.push(p);
+    }
+    cachedIntersections = pts;
+  }
+
+  // --- TEĞET VE DİNAMİK TEĞET ---
+  function findCircleAt(pt, tol=5.5) {
+    for (let i=state.shapes.length-1; i>=0; i--) {
+      const sh = state.shapes[i];
+      if (sh.type!=='circle'&&sh.type!=='arc') continue;
+      if (Math.abs(Math.hypot(pt.x-sh.cx,pt.y-sh.cy)-sh.r) <= tol) {
+        const ang = Math.atan2(pt.y-sh.cy, pt.x-sh.cx);
+        if (sh.type==='circle'||isAngleOnArc(ang,sh)) return {shape:sh,pointOnCircle:{x:sh.cx+sh.r*Math.cos(ang),y:sh.cy+sh.r*Math.sin(ang)}};
+      }
+    }
+    return null;
+  }
+  function getPtToCircleTangents(p0, c) {
+    const d = Math.hypot(p0.x-c.cx, p0.y-c.cy); if (d <= c.r+0.05) return [];
+    const al = Math.atan2(p0.y-c.cy, p0.x-c.cx), th = Math.acos(c.r/d), out = [];
+    for (const a of [al+th, al-th]) if (c.type==='circle'||isAngleOnArc(a,c)) out.push({x:c.cx+c.r*Math.cos(a),y:c.cy+c.r*Math.sin(a)});
+    return out;
+  }
+  function getCommonTangents(c1, c2, mode='auto') {
+    const dx=c2.cx-c1.cx, dy=c2.cy-c1.cy, d=Math.hypot(dx,dy); if (d<1e-4) return [];
+    const al = Math.atan2(dy,dx), res = [];
+    if ((mode==='auto'||mode==='ext') && d>Math.abs(c1.r-c2.r)+0.05) {
+      const b = Math.acos(Math.max(-1,Math.min(1,(c1.r-c2.r)/d)));
+      for(const th of [al+b,al-b]) res.push({kind:'Dıştan Ortak',t1:{x:c1.cx+c1.r*Math.cos(th),y:c1.cy+c1.r*Math.sin(th)},t2:{x:c2.cx+c2.r*Math.cos(th),y:c2.cy+c2.r*Math.sin(th)}});
+    }
+    if ((mode==='auto'||mode==='int') && d>c1.r+c2.r+0.05) {
+      const g = Math.acos(Math.max(-1,Math.min(1,(c1.r+c2.r)/d)));
+      for(const th of [al+g,al-g]) res.push({kind:'İçten Ortak',t1:{x:c1.cx+c1.r*Math.cos(th),y:c1.cy+c1.r*Math.sin(th)},t2:{x:c2.cx-c2.r*Math.cos(th),y:c2.cy-c2.r*Math.sin(th)}});
+    }
+    return res;
+  }
+  function isPointStillTangent(pt) {
+    const circles=state.shapes.filter(s=>s.type==='circle'||s.type==='arc'), lines=state.shapes.filter(s=>s.type==='line');
+    for (const c of circles) {
+      if (Math.abs(Math.hypot(pt.x-c.cx,pt.y-c.cy)-c.r)>0.45) continue;
+      if (c.type==='arc'&&!isAngleOnArc(Math.atan2(pt.y-c.cy,pt.x-c.cx),c)) continue;
+      const rx=(pt.x-c.cx)/(c.r||1), ry=(pt.y-c.cy)/(c.r||1);
+      for (const l of lines) {
+        const dx=l.x2-l.x1, dy=l.y2-l.y1, len=Math.hypot(dx,dy); if (len<0.1) continue;
+        if (closestPtOnSeg(pt,{x:l.x1,y:l.y1},{x:l.x2,y:l.y2}).dist<=0.45 && Math.abs((dx/len)*rx+(dy/len)*ry)<0.035) return true;
+      }
+    }
+    return false;
+  }
+  function pruneBrokenTangentPoints() {
+    for (let i=state.shapes.length-1; i>=0; i--) {
+      if (state.shapes[i].type==='point' && state.shapes[i].isTangentPoint && !isPointStillTangent(state.shapes[i])) state.shapes.splice(i,1);
+    }
+  }
+  function addTangentPt(pt) {
+    if (state.shapes.some(sh=>sh.type==='point'&&Math.hypot(sh.x-pt.x,sh.y-pt.y)<0.5)) return;
+    const used = new Set(state.shapes.filter(s=>s.type==='point'&&s.label).map(s=>s.label));
+    let lbl = 'T'; if (used.has('T')) { for(let k=1;k<100;k++) if(!used.has('T'+k)){lbl='T'+k;break;} }
+    state.shapes.push({type:'point',x:pt.x,y:pt.y,label:lbl,isTangentPoint:true,size:4.5,width:0.4,color:'#0284c7'});
+  }
+  function findTangentSnapForLine(l) {
+    const dx=l.x2-l.x1, dy=l.y2-l.y1, len=Math.hypot(dx,dy); if (len<0.5) return null;
+    const ux=dx/len, uy=dy/len, nx=-uy, ny=ux;
+    let best=null, minD=4.5;
+    for (const c of state.shapes) {
+      if (c.type!=='circle'&&c.type!=='arc') continue;
+      const sD = (l.x1-c.cx)*nx + (l.y1-c.cy)*ny;
+      for (const side of [1,-1]) {
+        const dl = side*c.r - sD;
+        if (Math.abs(dl)<minD) {
+          const sx=dl*nx, sy=dl*ny, tx=c.cx+side*c.r*nx, ty=c.cy+side*c.r*ny;
+          if (c.type==='arc'&&!isAngleOnArc(Math.atan2(ty-c.cy,tx-c.cx),c)) continue;
+          const proj = (tx-(l.x1+sx))*ux + (ty-(l.y1+sy))*uy;
+          if (proj>=-2 && proj<=len+2) { minD=Math.abs(dl); best={shiftX:sx,shiftY:sy,t:{x:tx,y:ty},circle:c}; }
+        }
+      }
+    }
+    return best;
+  }
+  function findTangentSnapForCircle(c) {
+    let best=null, minD=4.5;
+    for (const l of state.shapes) {
+      if (l.type!=='line') continue;
+      const dx=l.x2-l.x1, dy=l.y2-l.y1, len=Math.hypot(dx,dy); if (len<0.5) continue;
+      const ux=dx/len, uy=dy/len, nx=-uy, ny=ux, sD=(l.x1-c.cx)*nx+(l.y1-c.cy)*ny;
+      for (const side of [1,-1]) {
+        const dl = side*c.r - sD;
+        if (Math.abs(dl)<minD) {
+          const ncx=c.cx-dl*nx, ncy=c.cy-dl*ny, tx=ncx+side*c.r*nx, ty=ncy+side*c.r*ny;
+          if (c.type==='arc'&&!isAngleOnArc(Math.atan2(ty-ncy,tx-ncx),c)) continue;
+          const proj = (tx-l.x1)*ux + (ty-l.y1)*uy;
+          if (proj>=-2 && proj<=len+2) { minD=Math.abs(dl); best={shiftX:-dl*nx,shiftY:-dl*ny,t:{x:tx,y:ty},circle:{cx:ncx,cy:ncy}}; }
+        }
+      }
+    }
+    return best;
+  }
+
+  // --- GÖNYE & SNAP ---
+  const getTriVerts = sq => {
+    const c=Math.cos(sq.rot), s=Math.sin(sq.rot), fx=sq.flip?-1:1;
+    return sq.localPts.map(([lx,ly])=>({x:sq.x+(lx*fx*c-ly*s), y:sq.y+(lx*fx*s+ly*c)}));
+  };
+  const getTriCtrls = sq => {
+    const v=getTriVerts(sq), cx=(v[0].x+v[1].x+v[2].x)/3, cy=(v[0].y+v[1].y+v[2].y)/3;
+    return {v, center:{x:cx,y:cy}, rotHandle:{x:cx+13*Math.sin(sq.rot),y:cy-13*Math.cos(sq.rot)}, flipHandle:{x:cx+11*Math.cos(sq.rot),y:cy+11*Math.sin(sq.rot)}};
+  };
+  function getStraightEdges() {
+    const ed=[], p=PAPERS[state.paper];
+    if (activeWorkspace==='projection') {
+      const cx=p.w/2, cy=p.h/2;
+      ed.push({x1:15,y1:cy,x2:p.w-15,y2:cy},{x1:cx,y1:15,x2:cx,y2:p.h-15},{x1:cx+4,y1:cy+4,x2:cx+88,y2:cy+88});
+    }
+    if (state.tSquare.visible) ed.push({x1:2,y1:state.tSquare.y,x2:p.w-4,y2:state.tSquare.y},{x1:2,y1:state.tSquare.y+13,x2:p.w-4,y2:state.tSquare.y+13});
+    [state.g45, state.g60].forEach(sq => {
+      if (!sq.visible) return; const v=getTriVerts(sq);
+      ed.push({x1:v[0].x,y1:v[0].y,x2:v[1].x,y2:v[1].y},{x1:v[1].x,y1:v[1].y,x2:v[2].x,y2:v[2].y},{x1:v[2].x,y1:v[2].y,x2:v[0].x,y2:v[0].y});
+    });
+    return ed;
+  }
+
+  function getSnapPoints(sh) {
+    if (sh.type==='line'||sh.type==='dim') return [{x:sh.x1,y:sh.y1},{x:sh.x2,y:sh.y2},{x:(sh.x1+sh.x2)/2,y:(sh.y1+sh.y2)/2}];
+    if (sh.type==='rect') return [{x:sh.x,y:sh.y},{x:sh.x+sh.w,y:sh.y},{x:sh.x,y:sh.y+sh.h},{x:sh.x+sh.w,y:sh.y+sh.h}];
+    if (sh.type==='circle') return [{x:sh.cx,y:sh.cy}];
+    if (sh.type==='arc') return [{x:sh.cx,y:sh.cy},{x:sh.cx+sh.r*Math.cos(sh.start),y:sh.cy+sh.r*Math.sin(sh.start)},{x:sh.cx+sh.r*Math.cos(sh.end),y:sh.cy+sh.r*Math.sin(sh.end)}];
+    if (sh.type==='freehand'&&sh.points?.length) return sh.points.length===1?[sh.points[0]]:[sh.points[0],sh.points[sh.points.length-1]];
+    if (sh.type==='symbol'||sh.type==='point') return [{x:sh.x,y:sh.y}];
+    if (sh.type==='coord') return [{x:sh.x,y:sh.y},{x:sh.x-sh.len,y:sh.y},{x:sh.x+sh.len,y:sh.y},{x:sh.x,y:sh.y-sh.len},{x:sh.x,y:sh.y+sh.len}];
+    return [];
+  }
+
+  function applySnapAndOrtho(pt, anchor=null) {
+    let x=pt.x, y=pt.y; hoveredEdge=null;
+    if (state.tool==='line') { // bağlantı çizgisi sembol ucuna, Snap ve Dik kapalı/açık fark etmeksizin oturur
+      const end=terminalAt(pt);
+      if (end) return {...end,snapped:true,isTerminal:true};
+    }
+    if (state.tool==='dim') return tempPoints.length===2 ? {x,y,snapped:false} : dimSnap(pt,anchor);
+    const g = Math.max(1, state.gridSize||5);
+    if (state.snapGrid) {
+      let bestI=null, minI=4.2;
+      for (const ip of cachedIntersections) { const d=Math.hypot(pt.x-ip.x,pt.y-ip.y); if(d<minI){minI=d;bestI=ip;} }
+      if (bestI) return {x:bestI.x,y:bestI.y,snapped:true,isIntersection:true};
+      for (const sh of state.shapes) for (const sp of getSnapPoints(sh)) if (Math.hypot(pt.x-sp.x,pt.y-sp.y)<3.5) return {x:sp.x,y:sp.y,snapped:true};
+      if (anchor && (state.tool==='line'||state.tool==='dim')) {
+        for (const sh of state.shapes) if (sh.type==='circle'||sh.type==='arc') {
+          for (const tp of getPtToCircleTangents(anchor,sh)) if (Math.hypot(pt.x-tp.x,pt.y-tp.y)<5) return {x:tp.x,y:tp.y,snapped:true,isTangent:true};
+        }
+      }
+      let bestE=null, bestP=null, minD=3.5;
+      for (const ed of getStraightEdges()) { const cp=closestPtOnSeg(pt,{x:ed.x1,y:ed.y1},{x:ed.x2,y:ed.y2}); if(cp.dist<minD){minD=cp.dist;bestP=cp;bestE=ed;} }
+      if (bestP) { hoveredEdge=bestE; return {x:bestP.x,y:bestP.y,snapped:true,onEdge:true}; }
+      x=Math.round(x/g)*g; y=Math.round(y/g)*g;
+    }
+    if (state.ortho && anchor) {
+      const dx=x-anchor.x, dy=y-anchor.y, len=Math.hypot(dx,dy);
+      if (len>0.5) {
+        const ang=Math.atan2(dy,dx), degs=[0,30,45,60,90,120,135,150,180,-30,-45,-60,-90,-120,-135,-150];
+        let bA=ang, mD=1e9; for(const d of degs){const r=d*Math.PI/180,df=Math.abs(ang-r);if(df<mD){mD=df;bA=r;}}
+        x=anchor.x+len*Math.cos(bA); y=anchor.y+len*Math.sin(bA);
+      }
+    }
+    return {x,y,snapped:false};
+  }
+
+  function pushHistory() {
+    const group = newId();
+    state.shapes.forEach(sh=>{ if(!sh.g) sh.g=group; });
+    const snapshot = JSON.stringify(state.shapes);
+    if (snapshot === state.history[state.historyIndex]) { recomputeIntersections(); return; }
+    state.history = state.history.slice(0, state.historyIndex+1);
+    state.history.push(snapshot);
+    state.historyIndex++;
+    recomputeIntersections();
+    autoSave();
+  }
+  const undo = () => { if(!activeLesson&&state.historyIndex>0){state.historyIndex--;state.shapes=JSON.parse(state.history[state.historyIndex]);clearSelection();recomputeIntersections();autoSave();render();} };
+  const redo = () => { if(!activeLesson&&state.historyIndex<state.history.length-1){state.historyIndex++;state.shapes=JSON.parse(state.history[state.historyIndex]);clearSelection();recomputeIntersections();autoSave();render();} };
+
+  const SYMBOLS = [
+    {id:'pv',name:'Güneş Pili (PV)',svg:'<rect x="10" y="3" width="22" height="28"/><polyline points="10,3 21,15 32,3"/>',draw:(c,s)=>{c.strokeRect(-7*s,-10*s,14*s,20*s);c.beginPath();c.moveTo(-7*s,-10*s);c.lineTo(0,-1*s);c.lineTo(7*s,-10*s);c.moveTo(0,-10*s);c.lineTo(0,-14*s);c.moveTo(0,10*s);c.lineTo(0,14*s);c.stroke();}},
+    {id:'inverter',name:'Evirici (İnverter)',svg:'<rect x="7" y="4" width="28" height="26"/><line x1="7" y1="30" x2="35" y2="4"/><line x1="11" y1="12" x2="19" y2="12"/><path d="M23 23 q3 -5 5 0 t5 0"/>',draw:(c,s)=>{c.strokeRect(-10*s,-10*s,20*s,20*s);c.beginPath();c.moveTo(-10*s,10*s);c.lineTo(10*s,-10*s);c.moveTo(-7*s,-4*s);c.lineTo(-1*s,-4*s);c.moveTo(-7*s,-1.5*s);c.lineTo(-1*s,-1.5*s);c.moveTo(1*s,5*s);c.quadraticCurveTo(3*s,1*s,5*s,5*s);c.quadraticCurveTo(7*s,9*s,9*s,5*s);c.moveTo(-14*s,0);c.lineTo(-10*s,0);c.moveTo(10*s,0);c.lineTo(14*s,0);c.stroke();}},
+    {id:'trafo',name:'Transformatör',svg:'<circle cx="21" cy="12" r="8"/><circle cx="21" cy="22" r="8"/>',draw:(c,s)=>{c.beginPath();c.arc(0,-4*s,6*s,0,Math.PI*2);c.stroke();c.beginPath();c.arc(0,4*s,6*s,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(0,-10*s);c.lineTo(0,-14*s);c.moveTo(0,10*s);c.lineTo(0,14*s);c.stroke();}},
+    {id:'battery',name:'Akümülatör',svg:'<line x1="8" y1="17" x2="17" y2="17"/><line x1="17" y1="9" x2="17" y2="25"/><line x1="23" y1="13" x2="23" y2="21" stroke-width="3"/><line x1="23" y1="17" x2="34" y2="17"/>',draw:(c,s)=>{c.beginPath();c.moveTo(-12*s,0);c.lineTo(-3*s,0);c.moveTo(-3*s,-7*s);c.lineTo(-3*s,7*s);c.moveTo(3*s,-3.5*s);c.lineTo(3*s,3.5*s);c.moveTo(3*s,0);c.lineTo(12*s,0);c.stroke();c.font=`bold ${4.5*s}px sans-serif`;c.fillStyle=c.strokeStyle;c.fillText('+',-7*s,-4*s);}},
+    {id:'ground',name:'Topraklama',svg:'<line x1="21" y1="4" x2="21" y2="16"/><line x1="11" y1="16" x2="31" y2="16"/><line x1="14" y1="21" x2="28" y2="21"/><line x1="18" y1="26" x2="24" y2="26"/>',draw:(c,s)=>{c.beginPath();c.moveTo(0,-10*s);c.lineTo(0,0);c.moveTo(-7*s,0);c.lineTo(7*s,0);c.moveTo(-4.5*s,3*s);c.lineTo(4.5*s,3*s);c.moveTo(-2*s,6*s);c.lineTo(2*s,6*s);c.stroke();}},
+    {id:'tmx',name:'Termik Şalter',svg:'<line x1="21" y1="3" x2="21" y2="11"/><line x1="21" y1="11" x2="14" y2="23"/><line x1="21" y1="23" x2="21" y2="31"/><rect x="16" y="13" width="4" height="5"/>',draw:(c,s)=>{c.beginPath();c.moveTo(0,-13*s);c.lineTo(0,-6*s);c.moveTo(0,5*s);c.lineTo(0,13*s);c.moveTo(0,5*s);c.lineTo(-5*s,-5*s);c.stroke();c.strokeRect(-2*s,-2*s,4*s,4*s);}},
+    {id:'meter',name:'Sayaç (kWh)',svg:'<rect x="8" y="6" width="26" height="22"/><text x="12" y="21" font-size="9" fill="currentColor" stroke="none">kWh</text>',draw:(c,s,turn=0)=>{c.strokeRect(-9*s,-7*s,18*s,14*s);c.beginPath();c.moveTo(-13*s,0);c.lineTo(-9*s,0);c.moveTo(9*s,0);c.lineTo(13*s,0);c.stroke();c.font=`bold ${4.5*s}px sans-serif`;c.fillStyle=c.strokeStyle;c.textAlign='center';c.textBaseline='middle';c.rotate(-turn);c.fillText('kWh',0,0);}},
+    {id:'parafudr',name:'Parafudr',svg:'<rect x="15" y="6" width="12" height="20"/><line x1="15" y1="6" x2="27" y2="26"/><line x1="27" y1="6" x2="15" y2="26"/>',draw:(c,s)=>{c.strokeRect(-4*s,-7*s,8*s,14*s);c.beginPath();c.moveTo(-4*s,-7*s);c.lineTo(4*s,7*s);c.moveTo(4*s,-7*s);c.lineTo(-4*s,7*s);c.moveTo(0,-12*s);c.lineTo(0,-7*s);c.moveTo(0,7*s);c.lineTo(0,12*s);c.stroke();}},
+    {id:'turbine',name:'Rüzgâr Türbini',svg:'<circle cx="21" cy="14" r="3"/><line x1="21" y1="11" x2="21" y2="3"/><line x1="18" y1="16" x2="11" y2="21"/><line x1="24" y1="16" x2="31" y2="21"/><line x1="21" y1="17" x2="21" y2="31"/>',draw:(c,s)=>{c.beginPath();c.arc(0,-3*s,2*s,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(0,-5*s);c.lineTo(0,-14*s);c.moveTo(-1.7*s,-2*s);c.lineTo(-9*s,3*s);c.moveTo(1.7*s,-2*s);c.lineTo(9*s,3*s);c.moveTo(0,-1*s);c.lineTo(0,13*s);c.moveTo(-5*s,13*s);c.lineTo(5*s,13*s);c.stroke();}},
+    {id:'diode',name:'Diyot',svg:'<line x1="6" y1="17" x2="36" y2="17"/><polygon points="15,10 15,24 27,17"/><line x1="27" y1="10" x2="27" y2="24"/>',draw:(c,s)=>{c.beginPath();c.moveTo(-12*s,0);c.lineTo(-4*s,0);c.moveTo(4*s,0);c.lineTo(12*s,0);c.moveTo(-4*s,-5*s);c.lineTo(-4*s,5*s);c.lineTo(4*s,0);c.closePath();c.moveTo(4*s,-5*s);c.lineTo(4*s,5*s);c.stroke();}},
+    {id:'resistor',name:'Direnç',svg:'<line x1="5" y1="17" x2="12" y2="17"/><rect x="12" y="12" width="18" height="10"/><line x1="30" y1="17" x2="37" y2="17"/>',draw:(c,s)=>{c.beginPath();c.moveTo(-13*s,0);c.lineTo(-7*s,0);c.moveTo(7*s,0);c.lineTo(13*s,0);c.stroke();c.strokeRect(-7*s,-3*s,14*s,6*s);}},
+    {id:'lamp',name:'Lamba',svg:'<circle cx="21" cy="17" r="9"/><line x1="15" y1="11" x2="27" y2="23"/><line x1="27" y1="11" x2="15" y2="23"/>',draw:(c,s)=>{c.beginPath();c.arc(0,0,7*s,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(-5*s,-5*s);c.lineTo(5*s,5*s);c.moveTo(5*s,-5*s);c.lineTo(-5*s,5*s);c.moveTo(-12*s,0);c.lineTo(-7*s,0);c.moveTo(7*s,0);c.lineTo(12*s,0);c.stroke();}}
+  ];
+
+  // Elektrik-elektronik sembolleri: tek tanımdan hem önizleme (SVG) hem tuval çizimi üretilir.
+  // Birim mm, merkez (0,0). d: çizgiler, f: dolu alanlar, t: [x,y,yazı,boy]
+  const ring = (x,y,r) => `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+  const lineSymbol = (id,name,d,{f='',t=[]}={}) => ({
+    id, name,
+    svg:`<g transform="translate(21 17) scale(1.4)" style="stroke-width:1.2"><path d="${d}"/>${f?`<path d="${f}" style="fill:currentColor"/>`:''}${t.map(([x,y,txt,h=5])=>`<text x="${x}" y="${y}" font-size="${h}" text-anchor="middle" dominant-baseline="central">${txt}</text>`).join('')}</g>`,
+    draw:(c,s,turn=0)=>{
+      c.save(); c.scale(s,s); c.lineWidth/=s; c.fillStyle=c.strokeStyle;
+      c.stroke(new Path2D(d)); if(f) c.fill(new Path2D(f));
+      c.textAlign='center'; c.textBaseline='middle';
+      for (const [x,y,txt,h=5] of t) { c.save(); c.translate(x,y); c.rotate(-turn); c.font=`${h}px sans-serif`; c.fillText(txt,0,0); c.restore(); }
+      c.restore();
+    }
+  });
+
+  const lead = 'M-13 0H-7M7 0H13';
+  const diodeBody = 'M-12 0H-4M4 0H12M-4 -5V5L4 0Z';
+  const arrowsOut = 'M0 -6L4 -11M4 -6L8 -11';
+  const meterBody = `M-12 0H-6M6 0H12${ring(0,0,6)}`;
+  const contact = 'M-12 0H-5M5 0H12';
+  const bjt = `${ring(1,0,8)}M-12 0H-3M-3 -5V5M-3 -2L5 -7V-12M-3 2L5 7V12`;
+  SYMBOLS.push(
+    lineSymbol('potentiometer','Potansiyometre',`${lead}M-7 -3H7V3H-7ZM0 -12V-3`,{f:'M0 -3L-1.8 -7H1.8Z'}),
+    lineSymbol('capacitor','Kondansatör','M-12 0H-2M-2 -6V6M2 -6V6M2 0H12'),
+    lineSymbol('capacitorPol','Kutuplu Kondansatör','M-12 0H-2M-2 -6V6M4 -6Q0 0 4 6M2 0H12',{t:[[-6,-5,'+']]}),
+    lineSymbol('inductor','Bobin','M-13 0H-9a3 3 0 0 1 6 0a3 3 0 0 1 6 0a3 3 0 0 1 6 0H13'),
+    lineSymbol('fuse','Sigorta',`${lead}M-7 -3H7V3H-7ZM-7 0H7`),
+    lineSymbol('led','LED',diodeBody+'M4 -5V5'+arrowsOut,{f:'M5 -12L2.3 -10.6L4 -9ZM9 -12L6.3 -10.6L8 -9Z'}),
+    lineSymbol('zener','Zener Diyot',diodeBody+'M6 -7L4 -5V5L2 7'),
+    lineSymbol('photodiode','Fotodiyot',diodeBody+'M4 -5V5M4 -11L0 -6M8 -11L4 -6',{f:'M0 -6L.9 -9L2.5 -7.6ZM4 -6L4.9 -9L6.5 -7.6Z'}),
+    lineSymbol('npn','NPN Transistör',bjt,{f:'M5 7L1.3 6.4L3 3.8Z'}),
+    lineSymbol('pnp','PNP Transistör',bjt,{f:'M-2 2.6L1.7 3.2L0 5.8Z'}),
+    lineSymbol('thyristor','Tristör',diodeBody+'M4 -5V5M4 3L9 8V11'),
+    lineSymbol('triac','Triyak','M-12 0H-4M4 0H12M-4 -8V8M4 -8V8M-4 -8L4 -4L-4 0ZM4 0L-4 4L4 8ZM4 5L9 10'),
+
+    lineSymbol('dcSource','DC Kaynak',meterBody,{t:[[-2.5,0,'+'],[2.5,0,'−']]}),
+    lineSymbol('acSource','AC Kaynak',meterBody+'M-3.5 0q1.75 -4 3.5 0t3.5 0'),
+    lineSymbol('voltmeter','Voltmetre',meterBody,{t:[[0,0,'V',7]]}),
+    lineSymbol('ammeter','Ampermetre',meterBody,{t:[[0,0,'A',7]]}),
+    lineSymbol('wattmeter','Wattmetre',meterBody,{t:[[0,0,'W',6]]}),
+    lineSymbol('motor','Motor',meterBody,{t:[[0,0,'M',7]]}),
+    lineSymbol('generator','Jeneratör',meterBody,{t:[[0,0,'G',7]]}),
+
+    lineSymbol('switch','Anahtar',`${contact}M-4 0L4 -6${ring(-4,0,1)}${ring(4,0,1)}`),
+    lineSymbol('commutator','Vaviyen Anahtar',`M-12 0H-5M5 -5H12M5 5H12M-4 0L4 -5${ring(-4,0,1)}${ring(4,-5,1)}${ring(4,5,1)}`),
+    lineSymbol('buttonNO','Buton (NO)',`${contact}M-5 -3H5M0 -3V-9M-3 -9H3${ring(-4,0,1)}${ring(4,0,1)}`),
+    lineSymbol('buttonNC','Buton (NC)',`${contact}M-5 1H5M0 1V-9M-3 -9H3${ring(-4,0,1)}${ring(4,0,1)}`),
+    lineSymbol('contactNO','Açık Kontak','M-12 0H-4L5 -6M4 0H12'),
+    lineSymbol('contactNC','Kapalı Kontak','M-12 0H-4L6 -5M4 -7V0H12'),
+    lineSymbol('relay','Röle Bobini','M0 -12V-5M0 5V12M-7 -5H7V5H-7Z'),
+    lineSymbol('socket','Priz','M0 11V3M-8 -5A8 8 0 0 0 8 -5'),
+    lineSymbol('socketEarth','Topraklı Priz','M0 11V3M-8 -5A8 8 0 0 0 8 -5M-7 3H7'),
+    lineSymbol('bell','Zil','M-8 3A8 8 0 0 1 8 3ZM-4 3V11M4 3V11'),
+
+    lineSymbol('gateAnd','VE (AND)','M-13 -4H-7M-13 4H-7M-7 -8H0A8 8 0 0 1 0 8H-7ZM8 0H13'),
+    lineSymbol('gateOr','VEYA (OR)','M-13 -4H-5.5M-13 4H-5.5M-7 -8Q-2 0 -7 8Q3 8 8 0Q3 -8 -7 -8M8 0H13'),
+    lineSymbol('gateNot','DEĞİL (NOT)',`M-13 0H-7M-7 -7L5 0L-7 7Z${ring(7,0,2)}M9 0H13`),
+    lineSymbol('gateNand','VE DEĞİL (NAND)',`M-13 -4H-7M-13 4H-7M-7 -8H-2A8 8 0 0 1 -2 8H-7Z${ring(8,0,2)}M10 0H13`),
+    lineSymbol('gateNor','VEYA DEĞİL (NOR)',`M-13 -4H-6.5M-13 4H-6.5M-8 -8Q-3 0 -8 8Q1 8 6 0Q1 -8 -8 -8${ring(8,0,2)}M10 0H13`),
+    lineSymbol('gateXor','ÖZEL VEYA (XOR)','M-13 -4H-7.7M-13 4H-7.7M-10 -8Q-5 0 -10 8M-7 -8Q-2 0 -7 8Q3 8 8 0Q3 -8 -7 -8M8 0H13')
+  );
+
+  const SYMBOL_GROUPS = [
+    ['Yenilenebilir Enerji', ['pv','turbine','inverter','battery','trafo','meter']],
+    ['Koruma ve Topraklama', ['fuse','tmx','parafudr','ground']],
+    ['Pasif Elemanlar', ['resistor','potentiometer','capacitor','capacitorPol','inductor']],
+    ['Yarı İletkenler', ['diode','led','zener','photodiode','npn','pnp','thyristor','triac']],
+    ['Kaynak, Ölçü ve Makineler', ['dcSource','acSource','voltmeter','ammeter','wattmeter','motor','generator']],
+    ['Anahtarlama ve Tesisat', ['switch','commutator','buttonNO','buttonNC','contactNO','contactNC','relay','lamp','socket','socketEarth','bell']],
+    ['Lojik Kapılar', ['gateAnd','gateOr','gateNot','gateNand','gateNor','gateXor']]
+  ];
+
+  // Ders sunumları kullanıcının kendi çizimlerinden oluşturulur
+  let lessons = [];
+  const newId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  // Aynı g değerini taşıyan şekiller tek adımda çizilmiş sayılır
+  const ensureIds = shapes => { shapes.forEach(sh=>{ if(!sh.g) sh.g=newId(); }); return shapes; };
+
+  // Sunum, oluşturulduğu kâğıttan farklı boyuttaki kâğıtta ortaya kaydırılır
+  function lessonShapes() {
+    if (!activeLesson) return [];
+    const p=PAPERS[state.paper], from=PAPERS[activeLesson.paper]||PAPERS.A4H, dx=(p.w-from.w)/2, dy=(p.h-from.h)/2;
+    return activeLesson.steps.slice(0,lessonStep+1).flatMap(st=>st.shapes).map(sh=>{
+      const o={...sh};
+      if (o.points) o.points=o.points.map(pt=>({x:pt.x+dx,y:pt.y+dy}));
+      for (const key of ['x','x1','x2','cx']) if (key in o) o[key]+=dx;
+      for (const key of ['y','y1','y2','cy']) if (key in o) o[key]+=dy;
+      return o;
+    });
+  }
+
+  // ==================== 2D RENDER ====================
+  function applyStyle(c, st, col, s, wMm) {
+    c.strokeStyle = col || '#111827'; c.setLineDash([]); c.lineCap='round'; c.lineJoin='round';
+    const w = wMm || (st==='thick'?0.5:st==='dashed'?0.35:0.25);
+    c.lineWidth = Math.max(0.65, w*s);
+    if (st==='dashed') c.setLineDash([3*s, 2*s]);
+    else if (st==='axis') c.setLineDash([6*s, 1.5*s, 1*s, 1.5*s]);
+  }
+
+  function render() {
+    updateSymbolPanel();
+    const r = canvas.parentElement.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    ctx.clearRect(0,0,r.width,r.height);
+    const p = PAPERS[state.paper], s = PX_MM*state.zoom;
+    ctx.save(); ctx.translate(state.panX, state.panY);
+    ctx.shadowColor=document.documentElement.dataset.paper==='dark'?'transparent':'rgba(0,0,0,.28)'; ctx.shadowBlur=18; ctx.fillStyle='#fff'; ctx.fillRect(0,0,p.w*s,p.h*s); ctx.shadowBlur=0;
+    ctx.strokeStyle='#1e293b'; ctx.lineWidth=Math.max(1,0.5*s); ctx.strokeRect(5*s,5*s,(p.w-10)*s,(p.h-10)*s);
+
+    drawOverlay(ctx,p,s);
+    if (activeWorkspace==='projection') drawProjAxes(ctx,p,s);
+    if (activeWorkspace==='standard' && state.showAntet) drawAntet(ctx,p,s);
+
+    if (!activeLesson) state.shapes.forEach(sh => drawShape(ctx,sh,s,selection.has(sh)));
+    lessonShapes().forEach(sh=>drawShape(ctx,sh,s,false,true));
+    if (state.tSquare.visible) drawTSquare(p,s);
+    if (state.g45.visible) drawSetSquare(state.g45,s);
+    if (state.g60.visible) drawSetSquare(state.g60,s);
+
+    if (hoveredEdge) {
+      ctx.save(); ctx.strokeStyle='#0ea5e9'; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(hoveredEdge.x1*s,hoveredEdge.y1*s); ctx.lineTo(hoveredEdge.x2*s,hoveredEdge.y2*s); ctx.stroke(); ctx.restore();
+    }
+    if (draggingShape && pendingTangentSnap) {
+      const tp=pendingTangentSnap.t, c=pendingTangentSnap.circle;
+      ctx.save(); ctx.strokeStyle='rgba(6,182,212,.6)'; ctx.setLineDash([3,3]); ctx.lineWidth=1.3;
+      ctx.beginPath(); ctx.moveTo(c.cx*s,c.cy*s); ctx.lineTo(tp.x*s,tp.y*s); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle='#06b6d4'; ctx.fillStyle='#06b6d4'; ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.arc(tp.x*s,tp.y*s,5.5,0,Math.PI*2); ctx.stroke();
+      ctx.font='bold 11px sans-serif'; ctx.fillText('⊙ Teğet',tp.x*s+7,tp.y*s-7); ctx.restore();
+    }
+    if (!activeLesson) { drawPreview(s); drawSelectionOverlay(s); }
+    if (state.showProtractor) drawProtractor(s);
+    ctx.restore();
+  }
+
+  function drawProjAxes(c, p, s) {
+    const cx=p.w/2, cy=p.h/2;
+    c.save(); c.strokeStyle='#334155'; c.lineWidth=Math.max(1.2,0.35*s);
+    c.beginPath(); c.moveTo(15*s,cy*s); c.lineTo((p.w-15)*s,cy*s); c.moveTo(cx*s,15*s); c.lineTo(cx*s,(p.h-15)*s); c.stroke();
+    c.strokeStyle='#94a3b8'; c.lineWidth=Math.max(0.8,0.22*s);
+    c.beginPath();
+    c.moveTo(15*s,(cy-4)*s); c.lineTo((p.w-15)*s,(cy-4)*s); c.moveTo(15*s,(cy+4)*s); c.lineTo((p.w-15)*s,(cy+4)*s);
+    c.moveTo((cx-4)*s,15*s); c.lineTo((cx-4)*s,(p.h-15)*s); c.moveTo((cx+4)*s,15*s); c.lineTo((cx+4)*s,(p.h-15)*s);
+    c.moveTo((cx+4)*s,(cy+4)*s); c.lineTo((cx+88)*s,(cy+88)*s); c.stroke(); c.restore();
+  }
+
+  function drawOverlay(c, p, s) {
+    if (state.overlay==='none') return;
+    const g = Math.max(1, state.gridSize||5);
+    c.save(); c.beginPath(); c.rect(5*s,5*s,(p.w-10)*s,(p.h-10)*s); c.clip();
+    if (state.overlay==='std') {
+      for (let x=Math.ceil(5/g)*g; x<p.w-5; x+=g) {
+        const maj=Math.round(x/g)%5===0; c.strokeStyle=maj?'rgba(100,116,139,.35)':'rgba(148,163,184,.2)'; c.lineWidth=maj?.9:.6;
+        c.beginPath(); c.moveTo(x*s,5*s); c.lineTo(x*s,(p.h-5)*s); c.stroke();
+      }
+      for (let y=Math.ceil(5/g)*g; y<p.h-5; y+=g) {
+        const maj=Math.round(y/g)%5===0; c.strokeStyle=maj?'rgba(100,116,139,.35)':'rgba(148,163,184,.2)'; c.lineWidth=maj?.9:.6;
+        c.beginPath(); c.moveTo(5*s,y*s); c.lineTo((p.w-5)*s,y*s); c.stroke();
+      }
+    } else if (state.overlay==='epur') {
+      const cx=p.w/2*s, cy=(p.h-(state.showAntet?20:0))/2*s;
+      c.strokeStyle='#64748b'; c.lineWidth=Math.max(1,.35*s);
+      c.beginPath(); c.moveTo(15*s,cy); c.lineTo((p.w-15)*s,cy); c.moveTo(cx,15*s); c.lineTo(cx,(p.h-30)*s); c.stroke();
+      c.fillStyle='rgba(100,116,139,.5)'; c.font=`bold ${4.5*s}px sans-serif`;
+      c.fillText('ALIN (ÖN)',20*s,22*s); c.fillText('PROFİL (SOL YAN)',cx+10*s,22*s); c.fillText('YATAY (ÜST)',20*s,cy+12*s);
+    } else if (state.overlay==='iso') {
+      c.strokeStyle='rgba(56,189,248,.25)'; c.lineWidth=.8;
+      const step=g*s, diag=Math.hypot(p.w*s,p.h*s);
+      for(let d=-diag;d<diag*2;d+=step){
+        c.beginPath();c.moveTo(0,d);c.lineTo(p.w*s,d-p.w*s*Math.tan(Math.PI/6));c.stroke();
+        c.beginPath();c.moveTo(0,d);c.lineTo(p.w*s,d+p.w*s*Math.tan(Math.PI/6));c.stroke();
+      }
+      for(let x=Math.ceil(5/g)*g;x<p.w-5;x+=g){c.beginPath();c.moveTo(x*s,5*s);c.lineTo(x*s,(p.h-5)*s);c.stroke();}
+    }
+    c.restore();
+  }
+
+  function drawAntet(c, p, s) {
+    const aw=180, ah=20, ax=p.w-5-aw, ay=p.h-5-ah;
+    c.save(); c.fillStyle='#f8fafc'; c.fillRect(ax*s,ay*s,aw*s,ah*s);
+    c.strokeStyle='#0f172a'; c.lineWidth=Math.max(1,.4*s); c.strokeRect(ax*s,ay*s,aw*s,ah*s);
+    c.lineWidth=Math.max(.7,.25*s);
+    for(let r=1;r<=3;r++){c.beginPath();c.moveTo(ax*s,(ay+r*5)*s);c.lineTo((ax+70)*s,(ay+r*5)*s);c.stroke();}
+    [20,55,70,135].forEach(dx=>{c.beginPath();c.moveTo((ax+dx)*s,ay*s);c.lineTo((ax+dx)*s,(ay+20)*s);c.stroke();});
+    c.beginPath();c.moveTo((ax+135)*s,(ay+15)*s);c.lineTo((ax+180)*s,(ay+15)*s);c.moveTo((ax+165)*s,(ay+15)*s);c.lineTo((ax+165)*s,(ay+20)*s);c.stroke();
+    c.fillStyle='#0f172a'; c.font=`${2.8*s}px sans-serif`; c.textBaseline='middle'; c.textAlign='left';
+    const vals=[$('antetAuthor').value,$('antetClass').value,$('antetDate').value,$('antetTeacher').value];
+    ['Çizen','Sınıf/No','Tarih','Kontrol'].forEach((l,i)=>{c.fillText(l,(ax+1.5)*s,(ay+i*5+2.6)*s);c.fillText(vals[i],(ax+21.5)*s,(ay+i*5+2.6)*s);});
+    c.textAlign='center'; c.fillText('Ölçek',(ax+62.5)*s,(ay+2.6)*s); c.font=`bold ${3.4*s}px sans-serif`; c.fillText($('antetScale').value,(ax+62.5)*s,(ay+12.5)*s);
+    c.textAlign='left'; c.font=`${2.7*s}px sans-serif`; c.fillText('Konu:',(ax+72)*s,(ay+3.5)*s);
+    c.font=`bold ${3.1*s}px sans-serif`; c.fillText($('antetTopic').value.slice(0,30),(ax+72)*s,(ay+11)*s);
+    c.font=`${2.6*s}px sans-serif`; c.fillText($('antetSchool').value.slice(0,26),(ax+136.5)*s,(ay+7.5)*s); c.fillText('Resim No',(ax+136.5)*s,(ay+17.5)*s);
+    c.font=`bold ${2.8*s}px sans-serif`; c.fillText($('antetNo').value,(ax+166.5)*s,(ay+17.5)*s);
+    c.restore();
+  }
+
+  function drawTSquare(p, s) {
+    const ty = state.tSquare.y; ctx.save();
+    ctx.fillStyle='rgba(30,41,59,.88)'; ctx.strokeStyle='#0f172a'; ctx.lineWidth=1.5;
+    ctx.fillRect(-10*s,(ty-14)*s,12*s,42*s); ctx.strokeRect(-10*s,(ty-14)*s,12*s,42*s);
+    ctx.fillStyle='rgba(226,232,240,.55)'; ctx.strokeStyle='#475569';
+    ctx.fillRect(2*s,ty*s,(p.w-6)*s,13*s); ctx.strokeRect(2*s,ty*s,(p.w-6)*s,13*s);
+    ctx.strokeStyle='#334155'; ctx.fillStyle='#1e293b'; ctx.font=`${2.4*s}px sans-serif`; ctx.textAlign='center';
+    for(let mm=10;mm<=p.w-10;mm+=2){
+      const cm=mm%10===0, th=cm?4.2:mm%5===0?2.8:1.6; ctx.lineWidth=cm?1:.6;
+      ctx.beginPath();ctx.moveTo(mm*s,ty*s);ctx.lineTo(mm*s,(ty+th)*s);ctx.stroke();
+      if(cm) ctx.fillText(String((mm-10)/10),mm*s,(ty+7.2)*s);
+    }
+    const gx=(p.w/2)*s, gy=(ty+9)*s;
+    ctx.fillStyle='rgba(15,23,42,.8)'; ctx.fillRect(gx-24,gy-8,48,16);
+    ctx.fillStyle='#f8fafc'; ctx.font='bold 10px sans-serif'; ctx.textBaseline='middle'; ctx.fillText('⠿ T-Cetveli',gx,gy);
+    ctx.restore();
+  }
+
+  function drawSetSquare(sq, s) {
+    const ctrl=getTriCtrls(sq), v=ctrl.v, cx=ctrl.center.x, cy=ctrl.center.y;
+    ctx.save(); ctx.fillStyle=sq.color; ctx.strokeStyle=sq.stroke; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(v[0].x*s,v[0].y*s); ctx.lineTo(v[1].x*s,v[1].y*s); ctx.lineTo(v[2].x*s,v[2].y*s); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.25)'; ctx.lineWidth=.8; ctx.beginPath();
+    v.forEach((pt,i)=>{const ix=cx+(pt.x-cx)*.56,iy=cy+(pt.y-cy)*.56;i===0?ctx.moveTo(ix*s,iy*s):ctx.lineTo(ix*s,iy*s);});
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    drawEdgeTicks(v[0],v[1],v[2],s,sq.stroke); drawEdgeTicks(v[0],v[2],v[1],s,sq.stroke);
+    const mx=cx*s, my=cy*s, deg=((sq.rot*180/Math.PI)%360+360)%360;
+    ctx.fillStyle='rgba(15,23,42,.82)'; ctx.fillRect(mx-24,my-9,48,18);
+    ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(`⠿ ${sq.label} (${Math.round(deg)}°)`,mx,my);
+    const rx=ctrl.rotHandle.x*s, ry=ctrl.rotHandle.y*s;
+    ctx.strokeStyle='#0ea5e9'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(mx,my-9); ctx.lineTo(rx,ry); ctx.stroke();
+    ctx.fillStyle='#0ea5e9'; ctx.beginPath(); ctx.arc(rx,ry,8,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold 11px sans-serif'; ctx.fillText('↻',rx,ry+.5);
+    const fx=ctrl.flipHandle.x*s, fy=ctrl.flipHandle.y*s;
+    ctx.fillStyle='#334155'; ctx.beginPath(); ctx.arc(fx,fy,7.5,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='#94a3b8'; ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.fillText('⇄',fx,fy+.5);
+    ctx.restore();
+  }
+
+  function drawEdgeTicks(a,b,ref,s,col) {
+    const dx=b.x-a.x, dy=b.y-a.y, len=Math.hypot(dx,dy), ux=dx/len, uy=dy/len;
+    let nx=-uy, ny=ux; if((ref.x-a.x)*nx+(ref.y-a.y)*ny<0){nx=-nx;ny=-ny;}
+    ctx.strokeStyle=col; ctx.fillStyle=col; ctx.font=`${2.2*s}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    for(let d=5;d<=len-5;d+=5){
+      const cm=d%10===0, th=cm?3.2:1.8, px=a.x+ux*d, py=a.y+uy*d;
+      ctx.lineWidth=cm?.9:.6; ctx.beginPath(); ctx.moveTo(px*s,py*s); ctx.lineTo((px+nx*th)*s,(py+ny*th)*s); ctx.stroke();
+      if(cm) ctx.fillText(String(d/10),(px+nx*5.2)*s,(py+ny*5.2)*s);
+    }
+  }
+
+  function drawShape(c, sh, s, sel, ghost=false) {
+    c.save();
+    const col = sel ? '#0ea5e9' : (sh.color || '#111827');
+    applyStyle(c, sh.style||'thick', col, s, sh.width);
+    if (ghost) c.globalAlpha = .92;
+    if (sh.type==='line') { c.beginPath(); c.moveTo(sh.x1*s,sh.y1*s); c.lineTo(sh.x2*s,sh.y2*s); c.stroke(); }
+    else if (sh.type==='rect') { c.strokeRect(sh.x*s,sh.y*s,sh.w*s,sh.h*s); }
+    else if (sh.type==='circle') { c.beginPath(); c.arc(sh.cx*s,sh.cy*s,sh.r*s,0,Math.PI*2); c.stroke(); }
+    else if (sh.type==='arc') { c.beginPath(); c.arc(sh.cx*s,sh.cy*s,sh.r*s,sh.start,sh.end,!!sh.ccw); c.stroke(); }
+    else if (sh.type==='freehand' && sh.points.length>1) {
+      c.beginPath(); c.moveTo(sh.points[0].x*s,sh.points[0].y*s);
+      for(let i=1;i<sh.points.length;i++) c.lineTo(sh.points[i].x*s,sh.points[i].y*s);
+      c.stroke();
+    } else if (sh.type==='coord') {
+      drawCoord(c,sh,s,col);
+    } else if (sh.type==='point') {
+      const r=Math.max(2.2,(sh.width||.5)*1.9*s); c.setLineDash([]); c.fillStyle=col;
+      c.beginPath(); c.arc(sh.x*s,sh.y*s,r,0,Math.PI*2); c.fill();
+      c.strokeStyle=col; c.lineWidth=Math.max(.8,.25*s); c.beginPath(); c.arc(sh.x*s,sh.y*s,r+1.8,0,Math.PI*2); c.stroke();
+      if (sh.label) { c.font=`bold ${(sh.size||4.8)*s}px sans-serif`; c.textAlign='left'; c.textBaseline='bottom'; c.fillText(sh.label,(sh.x+2)*s,(sh.y-1.5)*s); }
+    } else if (sh.type==='text') {
+      c.setLineDash([]); c.fillStyle=col; c.font=`${sh.angle===75?'italic ':''}${(sh.size||5)*s}px sans-serif`;
+      c.textAlign='left'; c.textBaseline='middle'; c.fillText(sh.text,sh.x*s,sh.y*s);
+    } else if (sh.type==='dim') {
+      drawDimension(c,sh,s,col);
+    } else if (sh.type==='symbol') {
+      const sym = SYMBOLS.find(x=>x.id===sh.symbolId);
+      if (sym) { c.save(); c.translate(sh.x*s,sh.y*s); c.setLineDash([]); c.lineWidth=Math.max(1,(sh.width||.4)*s); const turn=(sh.rot||0)*Math.PI/2; c.rotate(turn); sym.draw(c,s*(sh.scale||1),turn); c.restore(); }
+    }
+    if (sel) {
+      c.setLineDash([3,3]); c.strokeStyle='#0ea5e9'; c.lineWidth=1.2;
+      (sh.type==='coord'?[sh]:getSnapPoints(sh)).forEach(pt=>{c.beginPath();c.arc(pt.x*s,pt.y*s,4,0,Math.PI*2);c.stroke();});
+    }
+    c.restore();
+  }
+
+  const fmt = v => v.toFixed(1).replace('.0','');
+  // Ölçü yazısı gerçek boyu gösterir: çizim boyu / ölçek
+  function realLength(drawn) {
+    if (activeWorkspace!=='standard') return drawn;
+    const [a,b] = (activeLesson?.scale || $('antetScale').value).split(':').map(Number);
+    return drawn*b/a;
+  }
+  // Ölçü çizgisinin yeri: off, ölçülen noktalardan dik uzaklıktır (mm)
+  function dimLine(sh) {
+    const len=Math.hypot(sh.x2-sh.x1,sh.y2-sh.y1)||1, nx=-(sh.y2-sh.y1)/len, ny=(sh.x2-sh.x1)/len, off=sh.off||0;
+    return {x1:sh.x1+nx*off,y1:sh.y1+ny*off,x2:sh.x2+nx*off,y2:sh.y2+ny*off,nx,ny,off};
+  }
+  const dimOffset = (p0,p1,pt) => {
+    const len=Math.hypot(p1.x-p0.x,p1.y-p0.y)||1;
+    return (-(pt.x-p0.x)*(p1.y-p0.y)+(pt.y-p0.y)*(p1.x-p0.x))/len;
+  };
+
+  // Koordinat eksenleri: her yöne len mm, seçilen çizgi şekliyle
+  function drawCoord(c, sh, s, col) {
+    const {x,y,len}=sh;
+    c.beginPath();
+    c.moveTo((x-len)*s,y*s); c.lineTo((x+len)*s,y*s); c.moveTo(x*s,(y+len)*s); c.lineTo(x*s,(y-len)*s);
+    c.stroke();
+    c.fillStyle=col; c.font=`bold ${4*s}px sans-serif`;
+    c.textAlign='right'; c.textBaseline='top'; c.fillText('O',(x-1.5)*s,(y+1.5)*s);
+    c.textAlign='left'; c.textBaseline='middle'; c.fillText('X',(x+len+1.5)*s,y*s);
+    c.textAlign='center'; c.textBaseline='bottom'; c.fillText('Y',x*s,(y-len-1.5)*s);
+  }
+
+  function drawDimension(c, sh, s, col) {
+    applyStyle(c,'thin',col,s,sh.width||.25);
+    const len=Math.hypot(sh.x2-sh.x1,sh.y2-sh.y1); if(len<.1)return;
+    const d=dimLine(sh), ang=Math.atan2(sh.y2-sh.y1,sh.x2-sh.x1), nx=d.nx*3, ny=d.ny*3;
+    c.beginPath(); c.moveTo(d.x1*s,d.y1*s); c.lineTo(d.x2*s,d.y2*s);
+    if (Math.abs(d.off)>.5) { // uzatma çizgileri ölçü çizgisini 2 mm geçer
+      const k=d.off+2*Math.sign(d.off);
+      for (const [x,y] of [[sh.x1,sh.y1],[sh.x2,sh.y2]]) { c.moveTo(x*s,y*s); c.lineTo((x+d.nx*k)*s,(y+d.ny*k)*s); }
+    } else {
+      for (const [x,y] of [[d.x1,d.y1],[d.x2,d.y2]]) { c.moveTo((x-nx)*s,(y-ny)*s); c.lineTo((x+nx)*s,(y+ny)*s); }
+    }
+    c.stroke();
+    c.fillStyle=col;
+    [{x:d.x1,y:d.y1,a:ang},{x:d.x2,y:d.y2,a:ang+Math.PI}].forEach(pt=>{
+      c.beginPath(); c.moveTo(pt.x*s,pt.y*s);
+      c.lineTo((pt.x+2.8*Math.cos(pt.a+.3))*s,(pt.y+2.8*Math.sin(pt.a+.3))*s);
+      c.lineTo((pt.x+2.8*Math.cos(pt.a-.3))*s,(pt.y+2.8*Math.sin(pt.a-.3))*s); c.closePath(); c.fill();
+    });
+    c.save(); c.translate(((d.x1+d.x2)/2)*s,((d.y1+d.y2)/2)*s);
+    let ta=ang; if(ta>Math.PI/2||ta<-Math.PI/2)ta+=Math.PI; c.rotate(ta);
+    c.font=`${3.8*s}px sans-serif`; c.textAlign='center'; c.textBaseline='bottom';
+    c.fillText(realLength(len).toFixed(1).replace('.0',''),0,-1.5*s); c.restore();
+  }
+
+  function drawVirtualCompass(c, cx, cy, r, ang, s, swp, swpA) {
+    const px=(cx+r*Math.cos(ang))*s, py=(cy+r*Math.sin(ang))*s, nX=cx*s, nY=cy*s;
+    c.save();
+    if(r>.5){c.strokeStyle='rgba(14,165,233,.35)';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.arc(nX,nY,r*s,0,Math.PI*2);c.stroke();c.setLineDash([]);}
+    if(swp&&Math.abs(swpA)>.005){
+      applyStyle(c,state.lineStyle,state.color,s,state.lineWidth); c.beginPath();
+      if(Math.abs(swpA)>=2*Math.PI-.04) c.arc(nX,nY,r*s,0,Math.PI*2);
+      else c.arc(nX,nY,r*s,compass.startAngle,compass.startAngle+swpA,swpA<0);
+      c.stroke(); c.setLineDash([]);
+    }
+    c.strokeStyle='#0284c7';c.lineWidth=1;c.setLineDash([3,3]);c.beginPath();c.moveTo(nX,nY);c.lineTo(px,py);c.stroke();c.setLineDash([]);
+    const dist=Math.hypot(px-nX,py-nY), hx=(nX+px)/2, hy=Math.min(nY,py)-Math.max(42,Math.min(130,dist*.72));
+    c.strokeStyle='#475569';c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.moveTo(hx,hy);c.lineTo(nX,nY-6);c.stroke();
+    c.strokeStyle='#dc2626';c.lineWidth=1.6;c.beginPath();c.moveTo(nX,nY-6);c.lineTo(nX,nY);c.stroke();
+    c.fillStyle='#dc2626';c.beginPath();c.arc(nX,nY,3,0,Math.PI*2);c.fill();
+    c.strokeStyle='#0f172a';c.lineWidth=3.2;c.beginPath();c.moveTo(hx,hy);c.lineTo(px,py-5);c.stroke();
+    c.strokeStyle=state.color;c.lineWidth=2;c.beginPath();c.moveTo(px,py-5);c.lineTo(px,py);c.stroke();
+    c.fillStyle='#0ea5e9';c.beginPath();c.arc(px,py,3.2,0,Math.PI*2);c.fill();
+    c.strokeStyle='#334155';c.lineWidth=4;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx,hy-14);c.stroke();
+    c.fillStyle='#0ea5e9';c.beginPath();c.arc(hx,hy,5,0,Math.PI*2);c.fill();
+    const lbl=swp?`R=${r.toFixed(1)}mm | ∠${Math.abs(swpA*180/Math.PI).toFixed(1)}°`:`R=${r.toFixed(1)}mm${compass.locked?' 🔒':''}`;
+    c.font='bold 11px sans-serif';const tw=c.measureText(lbl).width+12;
+    c.fillStyle='rgba(15,23,42,.85)';c.fillRect(hx-tw/2,hy-34,tw,17);
+    c.fillStyle='#38bdf8';c.textAlign='center';c.textBaseline='middle';c.fillText(lbl,hx,hy-25.5);
+    c.restore();
+  }
+
+  function computeTangentPreview() {
+    if (tangentTool.step==='fromCircle') {
+      const c1=tangentTool.circle1, hit2=findCircleAt(mouseWorld,6);
+      if (hit2 && hit2.shape!==c1) {
+        const cands=getCommonTangents(c1,hit2.shape,$('tangentCommonMode').value);
+        let best=null, minD=1e9;
+        for(const cd of cands){const d=closestPtOnSeg(mouseWorld,cd.t1,cd.t2).dist;if(d<minD){minD=d;best=cd;}}
+        if (best) return {x1:best.t1.x,y1:best.t1.y,x2:best.t2.x,y2:best.t2.y,tPts:[best.t1,best.t2],kind:best.kind};
+      }
+      const m=tangentTool.ptOnCircle1, rx=m.x-c1.cx, ry=m.y-c1.cy, rl=Math.hypot(rx,ry)||1, tx=-ry/rl, ty=rx/rl;
+      const proj=(mouseWorld.x-m.x)*tx+(mouseWorld.y-m.y)*ty, bw=$('tangentBothWays').checked;
+      return {x1:bw?m.x-tx*proj:m.x,y1:bw?m.y-ty*proj:m.y,x2:m.x+tx*proj,y2:m.y+ty*proj,tPts:[m],kind:'Noktadan Teğet (90°)',rad:{x:c1.cx,y:c1.cy}};
+    } else if (tangentTool.step==='fromPoint') {
+      const p0=tangentTool.p0, hit=findCircleAt(mouseWorld,8);
+      if (hit) {
+        const tPts=getPtToCircleTangents(p0,hit.shape);
+        if (tPts.length) {
+          const b=(tPts.length>1&&Math.hypot(mouseWorld.x-tPts[1].x,mouseWorld.y-tPts[1].y)<Math.hypot(mouseWorld.x-tPts[0].x,mouseWorld.y-tPts[0].y))?tPts[1]:tPts[0];
+          return {x1:p0.x,y1:p0.y,x2:b.x,y2:b.y,tPts:[b],kind:'Dıştan Teğet',rad:{x:hit.shape.cx,y:hit.shape.cy}};
+        }
+      }
+      return {x1:p0.x,y1:p0.y,x2:mouseWorld.x,y2:mouseWorld.y,tPts:[],kind:'Daire kenarına yaklaşın...'};
+    }
+    return null;
+  }
+
+  function drawPreview(s) {
+    if (activeInstrument||draggingShape) return;
+    const anchor=state.tool==='compass'?(compass.phase!=='idle'?{x:compass.cx,y:compass.cy}:null):(tempPoints[0]||null);
+    const cur=applySnapAndOrtho(mouseWorld,anchor);
+
+    if (cur.snapped && state.tool!=='tangent' && state.tool!=='select') {
+      ctx.save();
+      if (cur.isIntersection) {
+        ctx.strokeStyle='#9333ea';ctx.lineWidth=2;const cx=cur.x*s,cy=cur.y*s;
+        ctx.beginPath();ctx.moveTo(cx-5,cy-5);ctx.lineTo(cx+5,cy+5);ctx.moveTo(cx+5,cy-5);ctx.lineTo(cx-5,cy+5);ctx.stroke();
+        ctx.beginPath();ctx.arc(cx,cy,7,0,Math.PI*2);ctx.stroke();
+        $('statMeasure').textContent=`Kesişim (${cur.x.toFixed(1)}, ${cur.y.toFixed(1)} mm)`;
+      } else if (cur.isTerminal) {
+        ctx.strokeStyle='#10b981';ctx.fillStyle='#10b981';ctx.lineWidth=2;const cx=cur.x*s,cy=cur.y*s;
+        ctx.beginPath();ctx.arc(cx,cy,7,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,2.5,0,Math.PI*2);ctx.fill();
+        $('statMeasure').textContent='Sembol ucu';
+      } else if (cur.isTangent) {
+        ctx.strokeStyle='#06b6d4';ctx.lineWidth=2.2;const cx=cur.x*s,cy=cur.y*s;
+        ctx.beginPath();ctx.arc(cx,cy,6,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,2,0,Math.PI*2);ctx.stroke();
+        $('statMeasure').textContent=`⊙ Teğet (${cur.x.toFixed(1)}, ${cur.y.toFixed(1)} mm)`;
+      } else if (cur.onEdge) {
+        ctx.strokeStyle='#0ea5e9';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(cur.x*s,cur.y*s,4.5,0,Math.PI*2);ctx.stroke();
+      } else {
+        ctx.strokeStyle='#f59e0b';ctx.lineWidth=1.8;ctx.strokeRect(cur.x*s-4.5,cur.y*s-4.5,9,9);
+      }
+      ctx.restore();
+    }
+
+    if (state.tool==='tangent') {
+      if (tangentTool.step==='idle') {
+        const h=findCircleAt(mouseWorld,5.5);
+        if(h){ctx.save();ctx.strokeStyle='#06b6d4';ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(h.pointOnCircle.x*s,h.pointOnCircle.y*s,5,0,Math.PI*2);ctx.stroke();ctx.restore();}
+      } else {
+        const pr=computeTangentPreview();
+        if(pr){
+          drawShape(ctx,{type:'line',x1:pr.x1,y1:pr.y1,x2:pr.x2,y2:pr.y2,style:state.lineStyle,width:state.lineWidth,color:pr.tPts.length?state.color:'#94a3b8'},s,false);
+          ctx.save();
+          if(pr.rad&&pr.tPts.length){ctx.strokeStyle='rgba(6,182,212,.5)';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(pr.rad.x*s,pr.rad.y*s);ctx.lineTo(pr.tPts[0].x*s,pr.tPts[0].y*s);ctx.stroke();ctx.setLineDash([]);}
+          ctx.strokeStyle='#06b6d4';ctx.fillStyle='#06b6d4';ctx.lineWidth=2;
+          pr.tPts.forEach((tp,i)=>{ctx.beginPath();ctx.arc(tp.x*s,tp.y*s,4.5,0,Math.PI*2);ctx.stroke();ctx.font='bold 11px sans-serif';ctx.fillText('T'+(pr.tPts.length>1?i+1:''),tp.x*s+6,tp.y*s-6);});
+          ctx.restore(); $('statMeasure').textContent=pr.kind;
+        }
+      }
+      return;
+    }
+    if (state.tool==='axisTool') {
+      const h=findCircleAt(mouseWorld,8);
+      if(h){const c=h.shape,e=c.r+5;drawShape(ctx,{type:'line',x1:c.cx-e,y1:c.cy,x2:c.cx+e,y2:c.cy,style:'axis',width:.25,color:'#0ea5e9'},s,false);drawShape(ctx,{type:'line',x1:c.cx,y1:c.cy-e,x2:c.cx,y2:c.cy+e,style:'axis',width:.25,color:'#0ea5e9'},s,false);}
+      return;
+    }
+    if (state.tool==='coord') { drawShape(ctx,{type:'coord',x:cur.x,y:cur.y,len:coordLen,style:state.lineStyle,width:state.lineWidth,color:'#0ea5e9'},s,false); return; }
+    if (state.tool==='point') { drawShape(ctx,{type:'point',x:cur.x,y:cur.y,label:$('pointLabelInput').value.trim(),size:4.8,width:state.lineWidth,color:'#0ea5e9'},s,false); return; }
+    if (state.tool==='compass') {
+      if(compass.phase==='idle' && compass.locked){ctx.save();ctx.strokeStyle='rgba(14,165,233,.45)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(cur.x*s,cur.y*s,compass.lockedR*s,0,Math.PI*2);ctx.stroke();ctx.restore();}
+      else if(compass.phase==='opening'){const r=Math.hypot(cur.x-compass.cx,cur.y-compass.cy);drawVirtualCompass(ctx,compass.cx,compass.cy,r,Math.atan2(cur.y-compass.cy,cur.x-compass.cx),s,false,0);$('statMeasure').textContent=`R=${r.toFixed(1)} mm`;}
+      else if(compass.phase==='readyToSweep'){drawVirtualCompass(ctx,compass.cx,compass.cy,compass.r,Math.atan2(cur.y-compass.cy,cur.x-compass.cx),s,false,0);}
+      else if(compass.phase==='sweeping'){drawVirtualCompass(ctx,compass.cx,compass.cy,compass.r,compass.startAngle+compass.sweepAngle,s,true,compass.sweepAngle);}
+      return;
+    }
+    if (state.tool==='symbol'&&state.activeSymbol){drawShape(ctx,{type:'symbol',symbolId:state.activeSymbol,x:cur.x,y:cur.y,rot:symbolRot,scale:symbolScale,width:state.lineWidth,color:'#0ea5e9'},s,false);return;}
+    if (state.tool==='freehand'&&freehandPts.length>1){drawShape(ctx,{type:'freehand',points:freehandPts,style:state.lineStyle,width:state.lineWidth,color:state.color},s,false);return;}
+    if (!tempPoints.length) return;
+    const p0=tempPoints[0];
+    if (state.tool==='dim' && tempPoints.length===2) {
+      const p1=tempPoints[1];
+      drawShape(ctx,{type:'dim',x1:p0.x,y1:p0.y,x2:p1.x,y2:p1.y,off:dimOffset(p0,p1,cur),style:state.lineStyle,width:state.lineWidth,color:state.color},s,false);
+      return;
+    }
+    if (state.tool==='line'||state.tool==='dim') {
+      drawShape(ctx,{type:state.tool,x1:p0.x,y1:p0.y,x2:cur.x,y2:cur.y,style:state.lineStyle,width:state.lineWidth,color:state.color},s,false);
+      const len=Math.hypot(cur.x-p0.x,cur.y-p0.y), d=Math.atan2(p0.y-cur.y,cur.x-p0.x)*180/Math.PI;
+      $('statMeasure').textContent=`${len.toFixed(1)} mm | ${(d<0?d+360:d).toFixed(1)}°`;
+    } else if (state.tool==='rect') {
+      drawShape(ctx,{type:'rect',x:p0.x,y:p0.y,w:cur.x-p0.x,h:cur.y-p0.y,style:state.lineStyle,width:state.lineWidth,color:state.color},s,false);
+      $('statMeasure').textContent=`${Math.abs(cur.x-p0.x).toFixed(1)} × ${Math.abs(cur.y-p0.y).toFixed(1)} mm`;
+    } else if (state.tool==='circle') {
+      const r=Math.hypot(cur.x-p0.x,cur.y-p0.y);
+      drawShape(ctx,{type:'circle',cx:p0.x,cy:p0.y,r,style:state.lineStyle,width:state.lineWidth,color:state.color},s,false);
+      $('statMeasure').textContent=`R=${r.toFixed(1)} mm`;
+    }
+  }
+
+  function drawProtractor(s) {
+    const pr=state.protractor; ctx.save(); ctx.translate(pr.x*s,pr.y*s);
+    ctx.fillStyle='rgba(56,189,248,.12)'; ctx.strokeStyle='#0284c7'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(0,0,pr.r*s,Math.PI,2*Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#0369a1'; ctx.font=`${2.5*s}px sans-serif`; ctx.textAlign='center';
+    for(let d=0;d<=180;d+=15){
+      const rad=-d*Math.PI/180, r1=(pr.r-(d%30===0?5:3))*s, r2=pr.r*s;
+      ctx.beginPath(); ctx.moveTo(r1*Math.cos(rad),r1*Math.sin(rad)); ctx.lineTo(r2*Math.cos(rad),r2*Math.sin(rad)); ctx.stroke();
+      if(d%30===0) ctx.fillText(d+'°',(pr.r-8)*s*Math.cos(rad),(pr.r-8)*s*Math.sin(rad));
+    }
+    ctx.beginPath(); ctx.arc(0,0,2*s,0,Math.PI*2); ctx.fill(); ctx.restore();
+  }
+
+  function moveCompass(rw) {
+    const pt=applySnapAndOrtho(rw);
+    compass.cx=pt.x; compass.cy=pt.y; mouseWorld=rw; render();
+  }
+
+  function commitCompassArc() {
+    if (Math.abs(compass.sweepAngle)>0.02 && compass.r>=0.5) {
+      if (Math.abs(compass.sweepAngle)>=2*Math.PI-0.04) state.shapes.push({type:'circle',cx:compass.cx,cy:compass.cy,r:compass.r,style:state.lineStyle,width:state.lineWidth,color:state.color});
+      else state.shapes.push({type:'arc',cx:compass.cx,cy:compass.cy,r:compass.r,start:compass.startAngle,end:compass.startAngle+compass.sweepAngle,ccw:compass.sweepAngle<0,style:state.lineStyle,width:state.lineWidth,color:state.color});
+      compass.lockedR=compass.r; $('compassRadiusInput').value=compass.r.toFixed(1); pushHistory();
+    }
+    compass.phase='readyToSweep'; compass.sweepAngle=0; render();
+  }
+
+  function checkInstrumentHit(rw) {
+    const p=PAPERS[state.paper], s=PX_MM*state.zoom, tol=12/s;
+    for (const k of ['g60','g45']) {
+      const sq=state[k]; if(!sq.visible)continue; const ctrl=getTriCtrls(sq);
+      if (Math.hypot(rw.x-ctrl.rotHandle.x,rw.y-ctrl.rotHandle.y)<tol+2) return {target:k,mode:'rotate',center:ctrl.center,startAngle:Math.atan2(rw.y-ctrl.center.y,rw.x-ctrl.center.x),origRot:sq.rot};
+      if (Math.hypot(rw.x-ctrl.flipHandle.x,rw.y-ctrl.flipHandle.y)<tol+2) { sq.flip=!sq.flip; render(); return {target:k,mode:'clicked'}; }
+      const nearC=Math.abs(rw.x-ctrl.center.x)<28/s && Math.abs(rw.y-ctrl.center.y)<13/s;
+      const inB=state.tool==='select' && (()=>{const a=ctrl.v[0],b=ctrl.v[1],c=ctrl.v[2],fn=(p1,p2,p3)=>(p1.x-p3.x)*(p2.y-p3.y)-(p2.x-p3.x)*(p1.y-p3.y);const d1=fn(rw,a,b),d2=fn(rw,b,c),d3=fn(rw,c,a);return !((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0));})();
+      if (nearC||inB) return {target:k,mode:'drag',lastX:rw.x,lastY:rw.y};
+    }
+    if (state.tSquare.visible) {
+      const ty=state.tSquare.y;
+      if ((rw.x>=-11&&rw.x<=4&&rw.y>=ty-14&&rw.y<=ty+28)||(Math.abs(rw.x-p.w/2)<28/s&&Math.abs(rw.y-(ty+9))<11/s)||(state.tool==='select'&&rw.x>=2&&rw.x<=p.w-4&&rw.y>=ty&&rw.y<=ty+13))
+        return {target:'tSquare',mode:'drag',lastY:rw.y};
+    }
+    if (state.showProtractor) {
+      const d=Math.hypot(rw.x-state.protractor.x,rw.y-state.protractor.y);
+      if (d<12 || (state.tool==='select'&&d<state.protractor.r&&rw.y<=state.protractor.y+3)) return {target:'protractor',mode:'drag',lastX:rw.x,lastY:rw.y};
+    }
+    return null;
+  }
+
+  // ==================== 2D FARE OLAYLARI ====================
+  canvas.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) return;
+    const r=canvas.getBoundingClientRect(), sx=e.clientX-r.left, sy=e.clientY-r.top, rw=screenToWorld(sx,sy);
+    mouseWorld = rw; // dokunmatikte basmadan önce hareket olayı gelmez
+    if (e.button===1||(e.button===0&&e.shiftKey)) { isPanning=true; panStart={x:e.clientX-state.panX,y:e.clientY-state.panY}; canvas.style.cursor='grabbing'; return; }
+    if (e.button===2 && state.tool==='compass' && compass.phase!=='idle' && !activeLesson) {
+      if (compass.phase==='sweeping') compass.phase='readyToSweep'; // yarım yay iptal
+      else if (compass.phase==='opening') return;
+      compass.sweepAngle=0; compass.moving=true; moveCompass(rw); return;
+    }
+    if (e.button===2 && state.tool==='coord') { setTool('select'); return; }
+    if (e.button===2) { tempPoints=[]; freehandPts=[]; compass.phase='idle'; tangentTool.step='idle'; if(state.tool==='symbol')setTool('select'); render(); return; }
+    const ih=checkInstrumentHit(rw); if(ih){ if(ih.mode!=='clicked')activeInstrument=ih; return; }
+    if (activeLesson) { isPanning=true; panStart={x:e.clientX-state.panX,y:e.clientY-state.panY}; canvas.style.cursor='grabbing'; return; }
+    const anchor=state.tool==='compass'&&compass.phase==='opening'?{x:compass.cx,y:compass.cy}:(tempPoints[0]||null);
+    const pt=applySnapAndOrtho(rw,anchor);
+
+    if (state.tool==='tangent') {
+      if (tangentTool.step==='idle') {
+        const h=findCircleAt(rw,5.5);
+        if(h){tangentTool.step='fromCircle';tangentTool.circle1=h.shape;tangentTool.ptOnCircle1=h.pointOnCircle;}
+        else{tangentTool.step='fromPoint';tangentTool.p0={x:pt.x,y:pt.y};}
+      } else {
+        const pr=computeTangentPreview();
+        if(pr&&pr.tPts.length&&Math.hypot(pr.x2-pr.x1,pr.y2-pr.y1)>.5){
+          state.shapes.push({type:'line',x1:pr.x1,y1:pr.y1,x2:pr.x2,y2:pr.y2,style:state.lineStyle,width:state.lineWidth,color:state.color});
+          if($('tangentMarkPts').checked) pr.tPts.forEach(addTangentPt);
+          pushHistory();
+        }
+        tangentTool.step='idle';
+      }
+      render(); return;
+    }
+    if (state.tool==='axisTool') {
+      const h=findCircleAt(rw,8);
+      if(h){const c=h.shape,ex=c.r+5;state.shapes.push({type:'line',x1:c.cx-ex,y1:c.cy,x2:c.cx+ex,y2:c.cy,style:'axis',width:.25,color:'#dc2626'},{type:'line',x1:c.cx,y1:c.cy-ex,x2:c.cx,y2:c.cy+ex,style:'axis',width:.25,color:'#dc2626'});pushHistory();render();}
+      return;
+    }
+    if (state.tool==='point') {
+      const inp=$('pointLabelInput'), lbl=inp.value.trim();
+      state.shapes.push({type:'point',x:pt.x,y:pt.y,label:lbl,size:+$('normTextSize').value||4.8,width:state.lineWidth,color:state.color});
+      if($('pointAutoLabel').checked&&lbl.length===1&&lbl>='A'&&lbl<='Z') inp.value=lbl==='Z'?'A':String.fromCharCode(lbl.charCodeAt(0)+1);
+      pushHistory(); render(); return;
+    }
+    if (state.tool==='compass') {
+      if (compass.phase==='idle') {
+        compass.cx=pt.x; compass.cy=pt.y; compass.downScreen={x:sx,y:sy};
+        if(compass.locked&&compass.lockedR>.5){compass.r=compass.lockedR;compass.phase='readyToSweep';}else{compass.r=0;compass.phase='opening';}
+      } else if (compass.phase==='opening') {
+        const rad=Math.hypot(pt.x-compass.cx,pt.y-compass.cy); if(rad<.5)return;
+        compass.r=rad; compass.lockedR=rad; $('compassRadiusInput').value=rad.toFixed(1);
+        compass.phase='readyToSweep';
+      } else if (compass.phase==='readyToSweep') {
+        compass.startAngle=Math.atan2(rw.y-compass.cy,rw.x-compass.cx); compass.lastAngle=compass.startAngle; compass.sweepAngle=0;
+        compass.downScreen={x:sx,y:sy}; compass.phase='sweeping';
+      } else if (compass.phase==='sweeping') commitCompassArc();
+      render(); return;
+    }
+    if (state.tool==='select') {
+      const handle = scaleHandleAt(rw);
+      if (handle) { const c={x:scaleMode.x,y:scaleMode.y}; dragLinks=linksFor([scaleMode]); handleDrag={c, dist:Math.hypot(rw.x-c.x,rw.y-c.y), scale:scaleMode.scale||1, len:scaleMode.len}; return; }
+      const sh = state.shapes[findShapeAt(rw)];
+      if (e.ctrlKey||e.metaKey) { // Ctrl + tık: seçime ekle / çıkar
+        scaleMode=null;
+        if (sh) selection.has(sh) ? selection.delete(sh) : selection.add(sh);
+        else marquee={x0:rw.x,y0:rw.y,x1:rw.x,y1:rw.y};
+      } else if (sh) {
+        if (!selection.has(sh)) { clearSelection(); selection.add(sh); }
+        draggingShape=true; dragStartWorld=rw; pendingTangentSnap=null;
+        dragOrigShapes=selected().map(item=>({item, orig:JSON.parse(JSON.stringify(item))}));
+        dragLinks=linksFor(selected());
+      } else { clearSelection(); marquee={x0:rw.x,y0:rw.y,x1:rw.x,y1:rw.y}; }
+      render(); return;
+    }
+    if (state.tool==='coord') {
+      if (state.shapes.some(sh=>sh.type==='coord'&&Math.hypot(rw.x-sh.x,rw.y-sh.y)<3)) return; // orijine tekrar tıklama: çift tık
+      state.shapes.push({type:'coord',x:pt.x,y:pt.y,len:coordLen,style:state.lineStyle,width:state.lineWidth,color:state.color}); pushHistory(); render(); return;
+    }
+    if (state.tool==='symbol'&&state.activeSymbol) {
+      if (symbolAt(rw)) return; // mevcut sembolün üstüne tıklama yeni sembol koymaz (çift tık: ölçekleme)
+      state.shapes.push({type:'symbol',symbolId:state.activeSymbol,x:pt.x,y:pt.y,rot:symbolRot,scale:symbolScale,width:state.lineWidth,color:state.color}); pushHistory(); render(); return;
+    }
+    if (state.tool==='text') {
+      e.preventDefault(); // tıklama diyalogdaki yazı kutusunun odağını almasın
+      askText('Teknik Resim Yazısı').then(t=>{
+        if(t&&t.trim()){state.shapes.push({type:'text',x:pt.x,y:pt.y,text:t.trim(),size:+$('normTextSize').value||5,angle:+$('normTextAngle').value,color:state.color});pushHistory();render();}
+      });
+      return;
+    }
+    if (state.tool==='freehand') { freehandPts=[rw]; return; }
+
+    if (state.tool==='dim' && tempPoints.length===2) {
+      const [p0,p1]=tempPoints;
+      state.shapes.push({type:'dim',x1:p0.x,y1:p0.y,x2:p1.x,y2:p1.y,off:dimOffset(p0,p1,pt),style:state.lineStyle,width:state.lineWidth,color:state.color});
+      tempPoints=[]; pushHistory(); render(); return;
+    }
+    tempPoints.push({x:pt.x,y:pt.y});
+    if (tempPoints.length===2 && state.tool!=='dim') {
+      const [p0,p1]=tempPoints;
+      if(state.tool==='line') state.shapes.push({type:state.tool,x1:p0.x,y1:p0.y,x2:p1.x,y2:p1.y,style:state.lineStyle,width:state.lineWidth,color:state.color});
+      else if(state.tool==='rect') state.shapes.push({type:'rect',x:p0.x,y:p0.y,w:p1.x-p0.x,h:p1.y-p0.y,style:state.lineStyle,width:state.lineWidth,color:state.color});
+      else if(state.tool==='circle') state.shapes.push({type:'circle',cx:p0.x,cy:p0.y,r:Math.hypot(p1.x-p0.x,p1.y-p0.y),style:state.lineStyle,width:state.lineWidth,color:state.color});
+      tempPoints=[]; pushHistory();
+    }
+    render();
+  });
+
+  canvas.addEventListener('dblclick', e => {
+    if (activeLesson) return;
+    const box=canvas.getBoundingClientRect(), at=screenToWorld(e.clientX-box.left,e.clientY-box.top), sym=symbolAt(at) || state.shapes[findShapeAt(at)];
+    if ((sym?.type==='symbol'||sym?.type==='coord') && ['select','symbol','coord'].includes(state.tool)) {
+      setTool('select'); clearSelection(); selection.add(sym); scaleMode=sym;
+      $('hintBar').textContent='Ölçekleme: Köşe tutamaçlarını sürükleyin veya + / − kullanın. Bitirmek için boş yere tıklayın ya da Esc.';
+      render(); return;
+    }
+    const r=canvas.getBoundingClientRect(), rw=screenToWorld(e.clientX-r.left,e.clientY-r.top), idx=findShapeAt(rw);
+    if(idx!==-1 && state.shapes[idx].type==='point'){
+      const point=state.shapes[idx];
+      askText('Nokta Etiketini Düzenleyin',point.label||'').then(nl=>{
+        if(nl!==null){point.label=nl.trim();pushHistory();render();}
+      });
+      return;
+    }
+    for(const k of ['g60','g45']){const sq=state[k];if(!sq.visible)continue;const v=getTriVerts(sq);const fn=(p1,p2,p3)=>(p1.x-p3.x)*(p2.y-p3.y)-(p2.x-p3.x)*(p1.y-p3.y);const d1=fn(rw,v[0],v[1]),d2=fn(rw,v[1],v[2]),d3=fn(rw,v[2],v[0]);if(!((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0))){sq.rot+=15*Math.PI/180;render();return;}}
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!e.isPrimary) return;
+    const r=canvas.getBoundingClientRect(), sx=e.clientX-r.left, sy=e.clientY-r.top;
+    if (isPanning) { state.panX=e.clientX-panStart.x; state.panY=e.clientY-panStart.y; render(); return; }
+    mouseWorld = screenToWorld(sx,sy);
+    if (compass.moving) { moveCompass(mouseWorld); return; }
+    const origin = state.shapes.findLast(sh=>sh.type==='coord'); // varsa konum orijine göre, Y yukarı
+    $('statPos').textContent = origin
+      ? `X: ${realLength(mouseWorld.x-origin.x).toFixed(1)}, Y: ${realLength(origin.y-mouseWorld.y).toFixed(1)} mm (O'ya göre)`
+      : `X: ${mouseWorld.x.toFixed(1)}, Y: ${mouseWorld.y.toFixed(1)} mm`;
+
+    if (activeInstrument) {
+      const p=PAPERS[state.paper];
+      if (activeInstrument.target==='tSquare') { state.tSquare.y=Math.max(10,Math.min(p.h-20,state.tSquare.y+(mouseWorld.y-activeInstrument.lastY))); activeInstrument.lastY=mouseWorld.y; }
+      else if (activeInstrument.target==='protractor') { state.protractor.x+=mouseWorld.x-activeInstrument.lastX; state.protractor.y+=mouseWorld.y-activeInstrument.lastY; activeInstrument.lastX=mouseWorld.x; activeInstrument.lastY=mouseWorld.y; }
+      else {
+        const sq=state[activeInstrument.target];
+        if (activeInstrument.mode==='drag') {
+          sq.x+=mouseWorld.x-activeInstrument.lastX; sq.y+=mouseWorld.y-activeInstrument.lastY;
+          activeInstrument.lastX=mouseWorld.x; activeInstrument.lastY=mouseWorld.y;
+          if(state.tSquare.visible){const v=getTriVerts(sq);for(const [a,b] of [[v[0],v[1]],[v[1],v[2]],[v[2],v[0]]])if(Math.abs(a.y-b.y)<.8&&Math.abs(a.y-state.tSquare.y)<4){sq.y+=(state.tSquare.y-a.y);break;}}
+        } else {
+          const curA=Math.atan2(mouseWorld.y-activeInstrument.center.y,mouseWorld.x-activeInstrument.center.x);
+          let nr=activeInstrument.origRot+(curA-activeInstrument.startAngle), s15=15*Math.PI/180, n15=Math.round(nr/s15)*s15;
+          if(state.ortho||Math.abs(nr-n15)<.035)nr=n15;
+          const oc=getTriCtrls(sq).center; sq.rot=nr; const nc=getTriCtrls(sq).center; sq.x+=oc.x-nc.x; sq.y+=oc.y-nc.y;
+        }
+      }
+      render(); return;
+    }
+    if (state.tool==='compass' && compass.phase==='sweeping') {
+      let ca=Math.atan2(mouseWorld.y-compass.cy,mouseWorld.x-compass.cx);
+      if(state.ortho){const s15=15*Math.PI/180;ca=Math.round(ca/s15)*s15;}
+      const dl=Math.atan2(Math.sin(ca-compass.lastAngle),Math.cos(ca-compass.lastAngle));
+      compass.sweepAngle=Math.max(-2*Math.PI,Math.min(2*Math.PI,compass.sweepAngle+dl)); compass.lastAngle=ca; render(); return;
+    }
+    if (handleDrag && scaleMode) {
+      const ratio = Math.hypot(mouseWorld.x-handleDrag.c.x,mouseWorld.y-handleDrag.c.y)/(handleDrag.dist||1);
+      if (scaleMode.type==='coord') scaleMode.len = clampLen(Math.round(handleDrag.len*ratio));
+      else scaleMode.scale = Math.max(.5,Math.min(3,Math.round(handleDrag.scale*ratio*20)/20));
+      relink(dragLinks); render(); return;
+    }
+    if (marquee) { marquee.x1=mouseWorld.x; marquee.y1=mouseWorld.y; render(); return; }
+    if (draggingShape && dragOrigShapes.length) {
+      const dx=mouseWorld.x-dragStartWorld.x, dy=mouseWorld.y-dragStartWorld.y;
+      for (const {item:sh, orig:o} of dragOrigShapes) {
+        if(sh.type==='line'||sh.type==='dim'){sh.x1=o.x1+dx;sh.y1=o.y1+dy;sh.x2=o.x2+dx;sh.y2=o.y2+dy;}
+        else if(sh.type==='rect'||sh.type==='symbol'||sh.type==='text'||sh.type==='point'||sh.type==='coord'){sh.x=o.x+dx;sh.y=o.y+dy;}
+        else if(sh.type==='circle'||sh.type==='arc'){sh.cx=o.cx+dx;sh.cy=o.cy+dy;}
+        else if(sh.type==='freehand')for(let i=0;i<sh.points.length;i++){sh.points[i].x=o.points[i].x+dx;sh.points[i].y=o.points[i].y+dy;}
+      }
+      relink(dragLinks);
+      pendingTangentSnap=null;
+      if (state.snapGrid && dragOrigShapes.length===1) {
+        const sh=dragOrigShapes[0].item;
+        if (sh.type==='line') { const sn=findTangentSnapForLine(sh); if(sn){sh.x1+=sn.shiftX;sh.y1+=sn.shiftY;sh.x2+=sn.shiftX;sh.y2+=sn.shiftY;pendingTangentSnap=sn;$('statMeasure').textContent='⊙ Çembere Teğet Yakalandı';} }
+        else if (sh.type==='circle'||sh.type==='arc') { const sn=findTangentSnapForCircle(sh); if(sn){sh.cx+=sn.shiftX;sh.cy+=sn.shiftY;pendingTangentSnap=sn;$('statMeasure').textContent='⊙ Çizgiye Teğet Yakalandı';} }
+      }
+      pruneBrokenTangentPoints(); render(); return;
+    }
+    if (state.tool==='freehand'&&freehandPts.length) freehandPts.push(mouseWorld);
+    render();
+  });
+
+  const endPointer = e => {
+    if (!e.isPrimary) return;
+    if (compass.moving) { compass.moving=false; return; }
+    if (isPanning) { isPanning=false; canvas.style.cursor='crosshair'; }
+    activeInstrument = null;
+    if (state.tool==='compass') {
+      const r=canvas.getBoundingClientRect(), sx=e.clientX-r.left, sy=e.clientY-r.top;
+      if (compass.phase==='opening'&&compass.downScreen&&Math.hypot(sx-compass.downScreen.x,sy-compass.downScreen.y)>8) {
+        const pt=applySnapAndOrtho(mouseWorld,{x:compass.cx,y:compass.cy}), rad=Math.hypot(pt.x-compass.cx,pt.y-compass.cy);
+        if(rad>=1){compass.r=rad;compass.lockedR=rad;$('compassRadiusInput').value=rad.toFixed(1);compass.phase='readyToSweep';render();}
+      } else if (compass.phase==='sweeping'&&e.pointerType!=='mouse'&&Math.abs(compass.sweepAngle)>.05) commitCompassArc();
+    }
+    if (handleDrag) { handleDrag=null; pushHistory(); render(); }
+    if (marquee) {
+      const m=marquee, x0=Math.min(m.x0,m.x1), x1=Math.max(m.x0,m.x1), y0=Math.min(m.y0,m.y1), y1=Math.max(m.y0,m.y1);
+      for (const sh of state.shapes) { const b=shapeBounds(sh); if(b.x0>=x0&&b.x1<=x1&&b.y0>=y0&&b.y1<=y1) selection.add(sh); }
+      marquee=null; render();
+    }
+    if (draggingShape) {
+      draggingShape=false; dragOrigShapes=[];
+      if(pendingTangentSnap){addTangentPt(pendingTangentSnap.t);pendingTangentSnap=null;}
+      pruneBrokenTangentPoints(); pushHistory(); render();
+    }
+    if (state.tool==='freehand') {
+      if(freehandPts.length>=2){state.shapes.push({type:'freehand',points:freehandPts,style:state.lineStyle,width:state.lineWidth,color:state.color});pushHistory();}
+      freehandPts=[]; render();
+    }
+  };
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
+
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r=canvas.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, b=screenToWorld(mx,my);
+    state.zoom=Math.max(.3,Math.min(5,state.zoom*(e.deltaY<0?1.12:.89)));
+    const a=worldToScreen(b.x,b.y); state.panX+=mx-a.x; state.panY+=my-a.y;
+    $('statZoom').textContent=Math.round(state.zoom*100)+'%'; render();
+  }, {passive:false});
+
+  // Sembolün tuvale çizilen izinden sınırları ve bağlantı uçları (mm, merkez 0,0) bir kez hesaplanır
+  const symbolGeomCache = new Map();
+  function symbolGeom(id) {
+    if (symbolGeomCache.has(id)) return symbolGeomCache.get(id);
+    const k=8, size=320, off=document.createElement('canvas'); off.width=off.height=size;
+    const c=off.getContext('2d',{willReadFrequently:true});
+    c.translate(size/2,size/2); c.lineWidth=1; c.strokeStyle=c.fillStyle='#000';
+    SYMBOLS.find(x=>x.id===id).draw(c,k,0);
+    const data=c.getImageData(0,0,size,size).data, ink=[];
+    for (let y=0;y<size;y++) for (let x=0;x<size;x++) if (data[(y*size+x)*4+3]>60) ink.push([(x+.5-size/2)/k,(y+.5-size/2)/k]);
+    const q=v=>Math.round(v*4)/4;
+    const xs=ink.map(p=>p[0]), ys=ink.map(p=>p[1]);
+    const x0=q(Math.min(...xs)), x1=q(Math.max(...xs)), y0=q(Math.min(...ys)), y1=q(Math.max(...ys));
+    const terminals=[];
+    // Her kenardaki uç noktalar: en dıştaki piksellerin bitişik kümelerinin ortası
+    for (const [axis,edge] of [[0,x0],[0,x1],[1,y0],[1,y1]]) {
+      const side=ink.filter(p=>Math.abs(p[axis]-edge)<.2).map(p=>p[1-axis]).sort((a,b)=>a-b);
+      let from=0;
+      for (let i=1;i<=side.length;i++) if (i===side.length||side[i]-side[i-1]>.5) {
+        if (side[i-1]-side[from]>1) { from=i; continue; } // geniş küme gövde kenarıdır, uç değil
+        const mid=q((side[from]+side[i-1])/2); terminals.push(axis===0?[edge,mid]:[mid,edge]); from=i;
+      }
+    }
+    const geom={x0,x1,y0,y1,ink,terminals};
+    symbolGeomCache.set(id,geom); return geom;
+  }
+  function symbolToWorld(sh,[x,y]) {
+    const k=sh.scale||1;
+    for (let i=0;i<(sh.rot||0);i++) [x,y]=[-y,x];
+    return {x:sh.x+x*k, y:sh.y+y*k};
+  }
+  function boundsOf(points) {
+    const xs=points.map(p=>p.x), ys=points.map(p=>p.y);
+    return {x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};
+  }
+  const inBounds = (p,b) => p.x>=b.x0 && p.x<=b.x1 && p.y>=b.y0 && p.y<=b.y1;
+  const arcPoint = (sh,a) => ({x:sh.cx+sh.r*Math.cos(a), y:sh.cy+sh.r*Math.sin(a)});
+  function shapeBounds(sh) {
+    if (sh.type==='line') return boundsOf([{x:sh.x1,y:sh.y1},{x:sh.x2,y:sh.y2}]);
+    if (sh.type==='dim') { const d=dimLine(sh); return boundsOf([{x:sh.x1,y:sh.y1},{x:sh.x2,y:sh.y2},{x:d.x1,y:d.y1},{x:d.x2,y:d.y2}]); }
+    if (sh.type==='rect') return boundsOf([{x:sh.x,y:sh.y},{x:sh.x+sh.w,y:sh.y+sh.h}]);
+    if (sh.type==='circle') return {x0:sh.cx-sh.r,x1:sh.cx+sh.r,y0:sh.cy-sh.r,y1:sh.cy+sh.r};
+    if (sh.type==='arc') return boundsOf([sh.start,sh.end,...[0,1,2,3].map(i=>i*Math.PI/2).filter(a=>isAngleOnArc(a,sh))].map(a=>arcPoint(sh,a)));
+    if (sh.type==='freehand') return boundsOf(sh.points);
+    if (sh.type==='coord') return {x0:sh.x-sh.len,x1:sh.x+sh.len,y0:sh.y-sh.len,y1:sh.y+sh.len};
+    if (sh.type==='symbol') { const g=symbolGeom(sh.symbolId); return boundsOf([[g.x0,g.y0],[g.x1,g.y0],[g.x1,g.y1],[g.x0,g.y1]].map(p=>symbolToWorld(sh,p))); }
+    if (sh.type==='text') { const size=sh.size||5; ctx.save(); ctx.font=`${size*10}px sans-serif`; const w=ctx.measureText(sh.text).width/10; ctx.restore(); return {x0:sh.x,x1:sh.x+w,y0:sh.y-size/2,y1:sh.y+size/2}; }
+    return {x0:sh.x,x1:sh.x,y0:sh.y,y1:sh.y};
+  }
+  const unionBounds = list => boundsOf(list.map(shapeBounds).flatMap(b=>[{x:b.x0,y:b.y0},{x:b.x1,y:b.y1}]));
+  function symbolAt(pt) {
+    for (let i=state.shapes.length-1;i>=0;i--) { const sh=state.shapes[i]; if(sh.type==='symbol'&&inBounds(pt,shapeBounds(sh))) return sh; }
+    return null;
+  }
+  const scaleModeActive = () => state.tool==='select' && scaleMode && selection.size===1 && selection.has(scaleMode) && state.shapes.includes(scaleMode);
+  const corners = b => [[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]];
+  function scaleHandleAt(pt) {
+    if (!scaleModeActive()) return false;
+    const tol=12/(PX_MM*state.zoom);
+    return corners(shapeBounds(scaleMode)).some(([x,y])=>Math.hypot(pt.x-x,pt.y-y)<=tol);
+  }
+  function drawSelectionOverlay(s) {
+    ctx.save(); ctx.strokeStyle='#0ea5e9'; ctx.lineWidth=1.2; ctx.setLineDash([5,4]);
+    const rect=b=>ctx.strokeRect(b.x0*s,b.y0*s,(b.x1-b.x0)*s,(b.y1-b.y0)*s);
+    if (marquee) rect(boundsOf([{x:marquee.x0,y:marquee.y0},{x:marquee.x1,y:marquee.y1}]));
+    const list=state.tool==='select'?selected():[];
+    if (list.length>1) rect(unionBounds(list));
+    if (scaleModeActive()) {
+      const b=shapeBounds(scaleMode); rect(b); ctx.setLineDash([]); ctx.fillStyle='#fff';
+      for (const [x,y] of corners(b)) { ctx.fillRect(x*s-6,y*s-6,12,12); ctx.strokeRect(x*s-6,y*s-6,12,12); }
+    }
+    ctx.restore();
+  }
+
+  // Ölçülendirme yakalaması ızgaraya bağlı değildir: kesişim → belirgin nokta → şeklin üzeri → serbest nokta
+  function dimSnap(pt, anchor) {
+    let best=null, min=3;
+    const offer = (p,extra) => { const d=Math.hypot(pt.x-p.x,pt.y-p.y); if(d<min){min=d;best={x:p.x,y:p.y,snapped:true,...extra};} };
+    cachedIntersections.forEach(p=>offer(p,{isIntersection:true}));
+    if (best) return best;
+    for (const sh of state.shapes) {
+      getSnapPoints(sh).forEach(p=>offer(p));
+      if (sh.type==='rect') { offer({x:sh.x+sh.w/2,y:sh.y}); offer({x:sh.x+sh.w/2,y:sh.y+sh.h}); offer({x:sh.x,y:sh.y+sh.h/2}); offer({x:sh.x+sh.w,y:sh.y+sh.h/2}); }
+      if (sh.type==='circle') [0,1,2,3].forEach(i=>offer(arcPoint(sh,i*Math.PI/2)));
+      if (sh.type==='symbol') symbolGeom(sh.symbolId).terminals.forEach(t=>offer(symbolToWorld(sh,t)));
+    }
+    if (best) return best;
+    min=2.5;
+    const onSeg = (a,b) => offer(closestPtOnSeg(pt,a,b),{onEdge:true});
+    for (const sh of state.shapes) {
+      if (sh.type==='line') onSeg({x:sh.x1,y:sh.y1},{x:sh.x2,y:sh.y2});
+      else if (sh.type==='coord') { onSeg({x:sh.x-sh.len,y:sh.y},{x:sh.x+sh.len,y:sh.y}); onSeg({x:sh.x,y:sh.y-sh.len},{x:sh.x,y:sh.y+sh.len}); }
+      else if (sh.type==='rect') { const c=corners(shapeBounds(sh)).map(([x,y])=>({x,y})); c.forEach((a,i)=>onSeg(a,c[(i+1)%4])); }
+      else if (sh.type==='circle'||sh.type==='arc') { const a=Math.atan2(pt.y-sh.cy,pt.x-sh.cx); if(sh.type==='circle'||isAngleOnArc(a,sh)) offer(arcPoint(sh,a),{onEdge:true}); }
+      else if (sh.type==='freehand') for(let j=1;j<sh.points.length;j++) onSeg(sh.points[j-1],sh.points[j]);
+      else if (sh.type==='symbol' && inBounds(pt,shapeBounds(sh))) symbolGeom(sh.symbolId).ink.forEach(p=>offer(symbolToWorld(sh,p),{onEdge:true}));
+    }
+    getStraightEdges().forEach(ed=>onSeg({x:ed.x1,y:ed.y1},{x:ed.x2,y:ed.y2}));
+    if (best) return best;
+    let {x,y}=pt;
+    const g=Math.max(1,state.gridSize||5), gx=Math.round(x/g)*g, gy=Math.round(y/g)*g;
+    if (state.snapGrid && Math.hypot(x-gx,y-gy)<1) return {x:gx,y:gy,snapped:true};
+    if (state.ortho && anchor) { const len=Math.hypot(x-anchor.x,y-anchor.y), a=Math.round(Math.atan2(y-anchor.y,x-anchor.x)/(Math.PI/4))*Math.PI/4; x=anchor.x+len*Math.cos(a); y=anchor.y+len*Math.sin(a); }
+    return {x,y,snapped:false};
+  }
+
+  function terminalAt(pt, tol=4) {
+    let best=null, min=tol;
+    for (const sh of state.shapes) if (sh.type==='symbol') for (const t of symbolGeom(sh.symbolId).terminals) {
+      const p=symbolToWorld(sh,t), d=Math.hypot(pt.x-p.x,pt.y-p.y);
+      if (d<min) { min=d; best=p; }
+    }
+    return best;
+  }
+
+  // Verilen sembollerin uçlarına bağlı olan (ve kendisi seçili olmayan) çizgi uçları.
+  // Sembol değiştirilmeden önce alınır, sonra relink ile uçlar yeni yerlerine taşınır.
+  function linksFor(list) {
+    const moving=new Set(list), links=[];
+    const ends=list.filter(sh=>sh.type==='symbol').flatMap(sym=>symbolGeom(sym.symbolId).terminals.map(t=>({sym,t,p:symbolToWorld(sym,t)})));
+    for (const line of state.shapes) {
+      if (line.type!=='line' || moving.has(line)) continue;
+      for (const [x,y] of [['x1','y1'],['x2','y2']]) {
+        const hit=ends.find(en=>Math.hypot(line[x]-en.p.x,line[y]-en.p.y)<.6);
+        if (hit) links.push({line,x,y,sym:hit.sym,t:hit.t});
+      }
+    }
+    return links;
+  }
+  function relink(links) {
+    for (const {line,x,y,sym,t} of links) { const p=symbolToWorld(sym,t); line[x]=p.x; line[y]=p.y; }
+  }
+
+  function findShapeAt(pt) {
+    for (let i=state.shapes.length-1;i>=0;i--) {
+      const sh=state.shapes[i];
+      if (sh.type==='line'||sh.type==='dim') { const l=sh.type==='dim'?dimLine(sh):sh; if(closestPtOnSeg(pt,{x:l.x1,y:l.y1},{x:l.x2,y:l.y2}).dist<4.5)return i; }
+      else if (sh.type==='rect') {
+        const x1=sh.x,y1=sh.y,x2=sh.x+sh.w,y2=sh.y+sh.h;
+        if([[{x:x1,y:y1},{x:x2,y:y1}],[{x:x2,y:y1},{x:x2,y:y2}],[{x:x2,y:y2},{x:x1,y:y2}],[{x:x1,y:y2},{x:x1,y:y1}]].some(([a,b])=>closestPtOnSeg(pt,a,b).dist<4.5))return i;
+      } else if (sh.type==='circle'||sh.type==='arc') {
+        if(Math.abs(Math.hypot(pt.x-sh.cx,pt.y-sh.cy)-sh.r)<4.5||Math.hypot(pt.x-sh.cx,pt.y-sh.cy)<4.5)return i;
+      } else if (sh.type==='freehand'&&sh.points?.length) {
+        if(sh.points.length===1){if(Math.hypot(pt.x-sh.points[0].x,pt.y-sh.points[0].y)<5)return i;}
+        else for(let j=0;j<sh.points.length-1;j++) if(closestPtOnSeg(pt,sh.points[j],sh.points[j+1]).dist<4.5)return i;
+      } else if (sh.type==='coord') {
+        if(inBounds(pt,shapeBounds(sh))&&(Math.abs(pt.x-sh.x)<3||Math.abs(pt.y-sh.y)<3))return i;
+      } else if (sh.type==='symbol') {
+        if(inBounds(pt,shapeBounds(sh)))return i;
+      } else if (sh.type==='text'||sh.type==='point') {
+        if(Math.hypot(pt.x-sh.x,pt.y-sh.y)<10||(sh.type==='text'&&inBounds(pt,shapeBounds(sh))))return i;
+      }
+    }
+    return -1;
+  }
+
+  // Şekilleri (ox,oy) çevresinde saat yönünde 90° döndürür; yazılar okunur (yatay) kalır
+  function rotateShapes(list, ox, oy) {
+    const turn = (x,y) => ({x:ox-(y-oy), y:oy+(x-ox)});
+    for (const sh of list) {
+      if (sh.type==='line'||sh.type==='dim') { const a=turn(sh.x1,sh.y1), b=turn(sh.x2,sh.y2); sh.x1=a.x; sh.y1=a.y; sh.x2=b.x; sh.y2=b.y; }
+      else if (sh.type==='rect') { const a=turn(sh.x,sh.y), b=turn(sh.x+sh.w,sh.y+sh.h); sh.x=Math.min(a.x,b.x); sh.y=Math.min(a.y,b.y); sh.w=Math.abs(a.x-b.x); sh.h=Math.abs(a.y-b.y); }
+      else if (sh.type==='circle'||sh.type==='arc') { const c=turn(sh.cx,sh.cy); sh.cx=c.x; sh.cy=c.y; if(sh.type==='arc'){sh.start+=Math.PI/2; sh.end+=Math.PI/2;} }
+      else if (sh.type==='freehand') sh.points=sh.points.map(p=>turn(p.x,p.y));
+      else if (sh.type==='text') { const b=shapeBounds(sh), half=(b.x1-b.x0)/2, c=turn(sh.x+half,sh.y); sh.x=c.x-half; sh.y=c.y; }
+      else { const c=turn(sh.x,sh.y); sh.x=c.x; sh.y=c.y; if(sh.type==='symbol') sh.rot=((sh.rot||0)+1)%4; }
+    }
+  }
+
+  // Seçimi ortak merkez çevresinde, sembol aracında ise yerleştirilecek sembolü döndürür
+  function rotateSymbol() {
+    if (activeLesson) return;
+    if (state.tool==='symbol') { symbolRot=(symbolRot+1)%4; render(); return; }
+    const list = state.tool==='select' ? selected() : [];
+    if (!list.length) return;
+    const b=unionBounds(list), one=list.length===1?list[0]:null;
+    const centered = one && (one.type==='circle'||one.type==='arc');
+    const links=linksFor(list);
+    rotateShapes(list, centered?one.cx:(b.x0+b.x1)/2, centered?one.cy:(b.y0+b.y1)/2);
+    relink(links); pruneBrokenTangentPoints(); pushHistory(); render();
+  }
+
+  const SCALABLE = { line:'Çizgi', rect:'Dikdörtgen', circle:'Daire', arc:'Yay', symbol:'Sembol', coord:'Koordinat sistemi' };
+  function sizeText(sh) {
+    if (sh.type==='line') return fmt(Math.hypot(sh.x2-sh.x1,sh.y2-sh.y1))+' mm';
+    if (sh.type==='rect') return `${fmt(Math.abs(sh.w))}×${fmt(Math.abs(sh.h))}`;
+    if (sh.type==='coord') return '±'+fmt(sh.len);
+    return 'R '+fmt(sh.r);
+  }
+  // Seçili şekilleri ortak merkeze göre k katı yapar; biri sınır dışına çıkacaksa hiçbiri değişmez
+  function scaleShapes(list, k) {
+    if (!(k>0) || !list.length) return;
+    const all=unionBounds(list), span=Math.max(all.x1-all.x0,all.y1-all.y0);
+    if (span*k>1000 || (span>0 && span*k<1) || list.some(sh=>sh.type==='symbol' && ((sh.scale||1)*k<.25 || (sh.scale||1)*k>6))) return;
+    // Tek yayda merkez sabit kalır
+    const one = list.length===1 ? list[0] : null;
+    const ox = one&&(one.type==='arc'||one.type==='circle') ? one.cx : (all.x0+all.x1)/2;
+    const oy = one&&(one.type==='arc'||one.type==='circle') ? one.cy : (all.y0+all.y1)/2;
+    const X=v=>ox+(v-ox)*k, Y=v=>oy+(v-oy)*k, links=linksFor(list);
+    for (const sh of list) {
+      if (sh.type==='line'||sh.type==='dim') { sh.x1=X(sh.x1); sh.y1=Y(sh.y1); sh.x2=X(sh.x2); sh.y2=Y(sh.y2); if(sh.off) sh.off*=k; }
+      else if (sh.type==='circle'||sh.type==='arc') { sh.cx=X(sh.cx); sh.cy=Y(sh.cy); sh.r*=k; }
+      else if (sh.type==='freehand') sh.points=sh.points.map(p=>({x:X(p.x),y:Y(p.y)}));
+      else {
+        sh.x=X(sh.x); sh.y=Y(sh.y);
+        if (sh.type==='rect') { sh.w*=k; sh.h*=k; }
+        else if (sh.type==='symbol') sh.scale=(sh.scale||1)*k;
+        else if (sh.type==='text') sh.size=(sh.size||5)*k;
+        else if (sh.type==='coord') sh.len*=k;
+      }
+    }
+    relink(links); pruneBrokenTangentPoints(); pushHistory(); render();
+  }
+  // + / −: tek sembolde %50–%300 arası %25'lik adım, diğerlerinde %10'luk büyütme/küçültme
+  function scaleSelected(dir) {
+    if (activeLesson) return;
+    const next = k => Math.max(.5, Math.min(3, k+dir*.25));
+    if (state.tool==='symbol') { symbolScale=next(symbolScale); render(); return; }
+    if (state.tool==='coord') { coordLen=clampLen(coordLen+dir*10); render(); return; }
+    if (state.tool!=='select') return;
+    const list=selected(), one=list.length===1?list[0]:null;
+    if (one?.type==='symbol') { const links=linksFor(list); one.scale=next(one.scale||1); relink(links); pushHistory(); render(); }
+    else if (one?.type==='coord') { one.len=clampLen(one.len+dir*10); pushHistory(); render(); }
+    else if (!one || SCALABLE[one.type]) scaleShapes(list, dir>0 ? 1.1 : 1/1.1);
+  }
+  function applyPercent() {
+    if (activeLesson || state.tool!=='select') return;
+    scaleShapes(selected(), +$('shapePercentInput').value/100); $('shapePercentInput').value='';
+  }
+  function updateSymbolPanel() {
+    const list=state.tool==='select'?selected():[], one=list.length===1?list[0]:null, many=list.length>1;
+    const placing=state.tool==='symbol'||state.tool==='coord', type = placing ? state.tool : one?.type, symbol = type==='symbol';
+    const visible = !activeLesson && (many || !!SCALABLE[type]);
+    $('symbolPanel').style.display = visible ? 'block' : 'none';
+    if (!visible) return;
+    $('symbolPanelTitle').textContent = many ? `${list.length} şekil seçili` : SCALABLE[type]+' ayarları';
+    $('symbolRotateBtn').style.display = type==='coord' ? 'none' : 'inline-flex';
+    $('shapePercentRow').style.display = placing ? 'none' : 'flex';
+    $('symbolScaleVal').textContent = many ? '±%10' : symbol ? Math.round((placing?symbolScale:one.scale||1)*100)+'%' : sizeText(placing?{type:'coord',len:coordLen}:one);
+  }
+  $('symbolSmallerBtn').onclick = () => scaleSelected(-1);
+  $('symbolBiggerBtn').onclick = () => scaleSelected(1);
+  $('shapePercentBtn').onclick = applyPercent;
+  $('shapePercentInput').onkeydown = e => { if(e.key==='Enter') applyPercent(); };
+  $('symbolRotateBtn').onclick = rotateSymbol;
+
+  function deleteSelected() {
+    if (activeLesson) return;
+    if (!selected().length) return;
+    state.shapes=state.shapes.filter(sh=>!selection.has(sh)); clearSelection(); pruneBrokenTangentPoints(); pushHistory(); render();
+  }
+  $('deleteSelectedBtn').onclick = deleteSelected;
+
+  // --- KONTROLLER & ARAÇLAR ---
+  function updateLineUI() {
+    $('lineWidthVal').textContent = state.lineWidth.toFixed(2)+' mm';
+    $('lineWidthRange').value = state.lineWidth;
+    const m = Array.from($('lineWidthSelect').options).find(o=>Math.abs(+o.value-state.lineWidth)<.01);
+    if(m) $('lineWidthSelect').value=m.value;
+    $('statLine').textContent = `${state.lineStyleLabel} (${state.lineWidth.toFixed(2)} mm)`;
+  }
+  const setLW = (v, commit=true) => {
+    state.lineWidth = Math.max(.15,Math.min(3,+v||.5)); updateLineUI();
+    if(selected().length){selected().forEach(sh=>sh.width=state.lineWidth);if(commit)pushHistory();render();}
+  };
+  $('lineWidthSelect').onchange = e => setLW(e.target.value);
+  $('lineWidthRange').oninput = e => setLW(e.target.value, false);
+  $('lineWidthRange').onchange = e => setLW(e.target.value);
+
+  function toggleCompassLock() {
+    compass.locked = !compass.locked;
+    if (compass.locked) { const v=+$('compassRadiusInput').value; if(v>0)compass.lockedR=v; }
+    $('lockCompassBtn').textContent = compass.locked ? `Kilidi Aç (${compass.lockedR.toFixed(1)} mm)` : 'Açıklığı Kilitle (K)';
+    $('lockCompassBtn').classList.toggle('warn-active', compass.locked);
+    $('compassLockBadge').textContent = compass.locked ? 'Kilitli' : 'Serbest';
+    $('compassLockBadge').style.color = compass.locked ? 'var(--snap)' : 'var(--muted)';
+    render();
+  }
+  $('lockCompassBtn').onclick = toggleCompassLock;
+  $('compassRadiusInput').oninput = e => { const v=+e.target.value; if(v>0){compass.lockedR=v;if(compass.phase==='readyToSweep')compass.r=v;render();} };
+
+  $('markAllIntersectionsBtn').onclick = () => {
+    if (activeLesson) return;
+    recomputeIntersections();
+    if (!cachedIntersections.length) { notify('Kesişim yok','Kesişen çizim bulunamadı.'); return; }
+    let added=0; const inp=$('pointLabelInput');
+    for (const ip of cachedIntersections) {
+      if (!state.shapes.some(sh=>sh.type==='point'&&Math.hypot(sh.x-ip.x,sh.y-ip.y)<.5)) {
+        const lbl=inp.value.trim();
+        state.shapes.push({type:'point',x:ip.x,y:ip.y,label:lbl,size:+$('normTextSize').value||4.8,width:state.lineWidth,color:state.color});
+        if($('pointAutoLabel').checked&&lbl.length===1&&lbl>='A'&&lbl<='Z') inp.value=lbl==='Z'?'A':String.fromCharCode(lbl.charCodeAt(0)+1);
+        added++;
+      }
+    }
+    if(added){pushHistory();render();}
+  };
+
+  const HINTS = {
+    select:'Seç: Tıkla veya kutu çiz (Ctrl+tık: ekle). Sürükle: taşı • + / −: ölçekle • Sembole çift tık: ölçekleme',
+    line:'Doğru Çizgi: Kesişim (✕), teğet (⊙), nokta ve cetvel kenarlarına otomatik yakalar.',
+    compass:'Pergel: Merkez → açıklık → tıkla, çiz, tıkla. Sağ tuşla sürükle: taşı • K: Kilitle • Esc: Çık',
+    tangent:'Teğet Çiz: Daire kenarına, dış noktaya veya 2 daireye sırayla tıklayın.',
+    point:'Nokta Koy: İstediğiniz yere veya mor ✕ kesişim noktalarına tıklayın.',
+    rect:'Dikdörtgen: İki karşı köşeye tıklayın.', circle:'Tam Daire: Merkeze ve yarıçapa tıklayın.',
+    dim:'Ölçülendirme: İki noktaya, sonra ölçü çizgisinin yerine tıklayın.', text:'Norm Yazı: Yazı konumuna tıklayın.',
+    freehand:'Pistole / Serbest: Sürükleyerek eğri çizin. Silmek için Seç / Taşı kullanın.',
+    coord:'Koordinat Sistemi: Orijine (O) tıklayın • + / −: eksen boyu • Çift tık: boyutlandır • Esc / sağ tık: çık',
+    axisTool:'Daire Ekseni: Daire veya yayın kenarına tıklayın.'
+  };
+
+  // Çizgi türünü yalnızca araç ayarı olarak seçer (seçili şekilleri değiştirmez)
+  function useLineStyle({lineStyle, lineStyleLabel, lineWidth}) {
+    Object.assign(state,{lineStyle,lineStyleLabel,lineWidth});
+    document.querySelectorAll('.line-opt').forEach(x=>x.classList.toggle('active',x.dataset.style===lineStyle));
+    updateLineUI();
+  }
+  let styleBeforeCoord = null;
+
+  function setTool(t) {
+    // Koordinat sistemi varsayılan olarak eksen çizgisiyle çizilir; araçtan çıkınca önceki çizgi geri gelir
+    if (t==='coord' && state.tool!=='coord') {
+      styleBeforeCoord={lineStyle:state.lineStyle,lineStyleLabel:state.lineStyleLabel,lineWidth:state.lineWidth};
+      useLineStyle({lineStyle:'axis',lineStyleLabel:'Eksen Çizgisi',lineWidth:.25});
+    } else if (t!=='coord' && state.tool==='coord' && styleBeforeCoord) useLineStyle(styleBeforeCoord);
+    state.tool=t; tempPoints=[]; compass.phase='idle'; tangentTool.step='idle';
+    document.querySelectorAll('.tool-btn[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));
+    $('compassPanel').style.display=t==='compass'?'block':'none';
+    $('pointPanel').style.display=t==='point'?'block':'none';
+    $('tangentPanel').style.display=t==='tangent'?'block':'none';
+    if(t!=='symbol'){state.activeSymbol=null;document.querySelectorAll('.symbol-card').forEach(c=>c.classList.remove('active'));}
+    $('hintBar').textContent = HINTS[t] || 'Sembol: Yerleştirmek istediğiniz noktaya tıklayın. R: döndür, + / −: boyut.';
+    render();
+  }
+  document.querySelectorAll('.tool-btn[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+
+  document.querySelectorAll('.line-opt').forEach(o=>o.onclick=()=>{
+    state.lineStyle=o.dataset.style; state.lineStyleLabel=o.querySelector('span').textContent;
+    if(o.dataset.defaultW) state.lineWidth=+o.dataset.defaultW;
+    document.querySelectorAll('.line-opt').forEach(x=>x.classList.toggle('active',x===o));
+    updateLineUI();
+    if(selected().length){selected().forEach(sh=>{sh.style=state.lineStyle;sh.width=state.lineWidth;});pushHistory();render();}
+  });
+
+  // ---- Çizgi rengi: standart renkler + kullanıcının eklediği renkler
+  const STD_INKS=[['#111827','Varsayılan: açık tuvalde siyah, koyu tuvalde beyaz'],['#6b7280','Gri'],['#2563eb','Mavi'],['#dc2626','Kırmızı'],['#ea580c','Turuncu'],['#16a34a','Yeşil']];
+  const INK_KEY='teknikResim.renkler';
+  let customInks=[];
+  try { customInks=(JSON.parse(localStorage.getItem(INK_KEY))||[]).filter(c=>/^#[0-9a-f]{6}$/i.test(c)); } catch {}
+  function renderInks() {
+    const swatch=(color,name)=>{
+      const el=document.createElement('button'); el.className='ink'+(color===state.color?' active':'');
+      el.title=name; el.setAttribute('aria-label',name); el.setAttribute('aria-pressed',color===state.color); el.dataset.color=color;
+      const dot=document.createElement('i'); dot.style.background=color; el.append(dot); el.onclick=()=>setInk(color);
+      return el;
+    };
+    const add=document.createElement('button'); add.className='ink add'; add.textContent='+'; add.title='Renk ekle'; add.setAttribute('aria-label','Renk ekle');
+    add.onclick=()=>$('inkPicker').click();
+    $('inkPalette').replaceChildren(...STD_INKS.map(([c,n])=>swatch(c,n)), ...customInks.map(c=>swatch(c,'Özel renk '+c)), add);
+    $('removeInkBtn').style.display=customInks.includes(state.color)?'inline-flex':'none';
+  }
+  // Seçilen renk yeni çizimlere ve varsa seçili şekillere uygulanır
+  function setInk(color) {
+    state.color=color; renderInks();
+    if (!activeLesson && selected().length) { selected().forEach(sh=>sh.color=color); pushHistory(); }
+    render();
+  }
+  function saveInks() { try { localStorage.setItem(INK_KEY,JSON.stringify(customInks)); } catch {} }
+  $('inkPicker').onchange = e => {
+    const color=e.target.value.toLowerCase();
+    if (!customInks.includes(color) && !STD_INKS.some(([c])=>c===color)) { customInks.push(color); saveInks(); }
+    setInk(color);
+  };
+  $('removeInkBtn').onclick = () => { customInks=customInks.filter(c=>c!==state.color); saveInks(); state.color=STD_INKS[0][0]; renderInks(); render(); };
+  renderInks();
+  $('paperSelect').onchange = e => { state.paper=e.target.value; centerPaper(); autoSave(); render(); };
+  $('gridOverlay').onchange = e => { state.overlay=e.target.value; autoSave(); render(); };
+  $('gridSizeInput').oninput = e => { const v=Math.max(1,Math.min(50,+e.target.value||5)); state.gridSize=v; $('statGrid').textContent=v+' mm'; autoSave(); render(); };
+  $('toggleAntetBtn').onclick = function(){ state.showAntet=!state.showAntet; this.classList.toggle('active',state.showAntet); autoSave(); render(); };
+  $('toggleTSquareBtn').onclick = function(){ state.tSquare.visible=!state.tSquare.visible; this.classList.toggle('active',state.tSquare.visible); render(); };
+  $('toggleG45Btn').onclick = function(){ state.g45.visible=!state.g45.visible; this.classList.toggle('active',state.g45.visible); render(); };
+  $('toggleG60Btn').onclick = function(){ state.g60.visible=!state.g60.visible; this.classList.toggle('active',state.g60.visible); render(); };
+  $('toggleProtractorBtn').onclick = function(){ state.showProtractor=!state.showProtractor; this.classList.toggle('active',state.showProtractor); render(); };
+  $('snapGridBtn').onclick = function(){ state.snapGrid=!state.snapGrid; this.classList.toggle('active',state.snapGrid); };
+  $('orthoBtn').onclick = function(){ state.ortho=!state.ortho; this.classList.toggle('active',state.ortho); };
+  $('undoBtn').onclick = undo; $('redoBtn').onclick = redo;
+  $('clearCanvasBtn').onclick = async () => {
+    if (activeLesson) return;
+    if (await askConfirm('Çalışma alanını temizle','Aktif çalışma alanı temizlensin mi?','Temizle')) { state.shapes=[];compass.phase='idle';tangentTool.step='idle';clearSelection();pushHistory();render(); }
+  };
+
+  function toggleRightPanel(force) {
+    state.showRightPanel = typeof force==='boolean' ? force : !state.showRightPanel;
+    $('rightPanel').classList.toggle('hidden', !state.showRightPanel);
+    $('toggleRightPanelBtn').classList.toggle('active', state.showRightPanel);
+    resizeCanvas();
+  }
+  $('toggleRightPanelBtn').onclick = () => toggleRightPanel();
+  document.querySelectorAll('.tab-btn').forEach(tb=>tb.onclick=()=>{
+    document.querySelectorAll('.tab-btn').forEach(x=>{ x.classList.toggle('active',x===tb); $(x.dataset.tab).style.display=x===tb?'block':'none'; });
+  });
+  for (const id of ['rtab-symbols','tab-lessons','rtab-antet']) $(id).style.display='none';
+
+  // ---- Görünüm: tema, koyu kâğıt, artı imleç
+  const VIEW_KEY='teknikResim.gorunum';
+  let view={};
+  try { view=JSON.parse(localStorage.getItem(VIEW_KEY))||{}; } catch {}
+  function applyView() {
+    const theme=view.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    const cross=view.cross ?? true, paper=view.paper==='dark'?'dark':'light';
+    const root=document.documentElement;
+    root.dataset.theme=theme; root.dataset.paper=paper;
+    $('themeLabel').textContent='Uygulama: '+(theme==='dark'?'Koyu':'Açık');
+    $('paperLabel').textContent='Tuval: '+(paper==='dark'?'Koyu':'Açık');
+    $('crossBtn').classList.toggle('active',cross);
+    return {theme,paper,cross};
+  }
+  function setView(change) { Object.assign(view,change); localStorage.setItem(VIEW_KEY,JSON.stringify(view)); applyView(); render(); renderSTL(); }
+  $('themeBtn').onclick=()=>setView({theme:applyView().theme==='dark'?'light':'dark'});
+  $('paperBtn').onclick=()=>setView({paper:applyView().paper==='dark'?'light':'dark'});
+  $('crossBtn').onclick=()=>setView({cross:!applyView().cross});
+  const showCross = on => { $('crossX').style.display=$('crossY').style.display=on?'block':'none'; };
+  canvas.addEventListener('pointermove', e => {
+    if (!applyView().cross) return showCross(false);
+    const r=canvas.getBoundingClientRect(); showCross(true);
+    $('crossX').style.top=(e.clientY-r.top)+'px'; $('crossY').style.left=(e.clientX-r.left)+'px';
+  });
+  canvas.addEventListener('pointerleave', () => showCross(false));
+  applyView();
+
+  ['antetAuthor','antetClass','antetDate','antetTeacher','antetScale','antetTopic','antetSchool','antetNo'].forEach(id=>$(id).oninput=()=>{updateScaleCalc();autoSave();render();});
+  $('calcReal').oninput = updateScaleCalc;
+  function updateScaleCalc() { const sc=$('antetScale').value.split(':').map(Number); $('calcResult').textContent=((+$('calcReal').value||0)*(sc[0]/sc[1])).toFixed(1)+' mm'; }
+
+  SYMBOL_GROUPS.forEach(([title,ids],n) => {
+    const group=document.createElement('details'); group.className='symbol-group'; group.open = n===0;
+    const summary=document.createElement('summary'); summary.textContent=title;
+    const grid=document.createElement('div'); grid.className='symbol-grid';
+    ids.forEach(id => {
+      const sym=SYMBOLS.find(x=>x.id===id);
+      const c=document.createElement('div'); c.className='symbol-card';
+      c.innerHTML=`<svg viewBox="0 0 42 34">${sym.svg}</svg><div>${sym.name}</div>`;
+      c.onclick=()=>{document.querySelectorAll('.symbol-card').forEach(x=>x.classList.remove('active'));c.classList.add('active');state.activeSymbol=sym.id;setTool('symbol');};
+      grid.appendChild(c);
+    });
+    group.append(summary,grid); $('symbolGroups').appendChild(group);
+  });
+
+  function addLessons(list) {
+    if (!Array.isArray(list)) return;
+    for (const les of list) {
+      const valid = les && les.id && Array.isArray(les.steps) && les.steps.length && les.steps.every(st=>Array.isArray(st.shapes));
+      if (valid && !lessons.some(x=>x.id===les.id)) lessons.push(les);
+    }
+    renderLessonList();
+  }
+  function renderLessonList() {
+    const list=$('lessonList');
+    if (!lessons.length) {
+      const empty=document.createElement('p'); empty.className='lesson-empty';
+      empty.textContent='Henüz ders sunumu yok. Çiziminizi yapın, ardından yukarıdaki düğmeyle sunuma çevirin.';
+      list.replaceChildren(empty); return;
+    }
+    list.replaceChildren(...lessons.map(les=>{
+      const card=document.createElement('div'); card.className='lesson-card'+(les===activeLesson?' active':'');
+      const row=document.createElement('div'); row.className='lesson-card-row';
+      const title=document.createElement('h4'); title.textContent=les.title;
+      const del=document.createElement('button'); del.className='btn'; del.textContent='🗑'; del.title='Sunumu sil';
+      del.onclick=async e=>{
+        e.stopPropagation();
+        if (!await askConfirm('Sunumu sil',`"${les.title}" sunumu silinsin mi?`,'Sil')) return;
+        if (activeLesson===les) closeLesson();
+        lessons=lessons.filter(x=>x!==les); autoSave(); renderLessonList();
+      };
+      const info=document.createElement('p'); info.textContent=`${les.steps.length} adım`;
+      row.append(title,del); card.append(row,info); card.onclick=()=>openLesson(les);
+      return card;
+    }));
+  }
+  function openLesson(les) {
+    activeLesson=les; lessonStep=0; tempPoints=[]; freehandPts=[]; compass.phase='idle'; tangentTool.step='idle'; clearSelection(); hoveredEdge=null;
+    $('lessonPlayer').style.display='block'; $('playerTitle').textContent=les.title;
+    $('hintBar').textContent='Sunum modu: ← → oklarıyla adımlar arasında gezinin. Çizime dönmek için Kapat.';
+    renderLessonList(); updateLessonUI();
+  }
+  function closeLesson() {
+    if (!activeLesson) return;
+    activeLesson=null; $('lessonPlayer').style.display='none';
+    renderLessonList(); setTool(state.tool);
+  }
+  function updateLessonUI() {
+    if(!activeLesson)return;
+    $('lessonStepText').textContent=activeLesson.steps[lessonStep].text || `${lessonStep+1}. adım`;
+    $('stepCounter').textContent=`${lessonStep+1} / ${activeLesson.steps.length}`;
+    $('prevStepBtn').disabled = lessonStep===0;
+    $('nextStepBtn').disabled = lessonStep===activeLesson.steps.length-1;
+    render();
+  }
+  function goStep(d) {
+    if (!activeLesson) return;
+    lessonStep=Math.max(0,Math.min(activeLesson.steps.length-1,lessonStep+d)); updateLessonUI();
+  }
+  $('prevStepBtn').onclick=()=>goStep(-1);
+  $('nextStepBtn').onclick=()=>goStep(1);
+  $('closeLessonBtn').onclick=closeLesson;
+  $('editStepBtn').onclick=async()=>{
+    if (!activeLesson) return;
+    const step=activeLesson.steps[lessonStep], text=await askText(`${lessonStep+1}. adımın açıklaması`, step.text);
+    if (text!==null) { step.text=text.trim(); autoSave(); updateLessonUI(); }
+  };
+  $('makeLessonBtn').onclick=async()=>{
+    closeLesson();
+    if (!state.shapes.length) { notify('Çizim yok','Sunuma çevirmek için önce bir çizim yapın.'); return; }
+    const title=await askText('Sunumun adı', `Ders ${lessons.length+1}`);
+    if (title===null) return;
+    const groups=new Map();
+    for (const sh of JSON.parse(JSON.stringify(ensureIds(state.shapes)))) {
+      if (!groups.has(sh.g)) groups.set(sh.g,[]);
+      groups.get(sh.g).push(sh);
+    }
+    const les={id:newId(),title:title.trim()||`Ders ${lessons.length+1}`,paper:state.paper,scale:activeWorkspace==='standard'?$('antetScale').value:'1:1',steps:[...groups.values()].map(shapes=>({text:'',shapes}))};
+    lessons.push(les); autoSave(); openLesson(les);
+  };
+  $('stampLessonBtn').onclick=()=>{
+    if(!activeLesson)return;
+    const onPaper=new Set(state.shapes.map(sh=>JSON.stringify(sh)));
+    state.shapes.push(...lessonShapes().filter(sh=>!onPaper.has(JSON.stringify(sh))));
+    closeLesson(); pushHistory(); render();
+  };
+
+  // --- DIŞA AKTARIM ---
+  const EXPORT_SCALE = 12; // px/mm ≈ 300 dpi
+  function render2DToOffscreen(scale) {
+    const p=PAPERS[state.paper], off=document.createElement('canvas');
+    off.width=p.w*scale; off.height=p.h*scale; const oc=off.getContext('2d');
+    oc.fillStyle='#fff'; oc.fillRect(0,0,off.width,off.height);
+    oc.strokeStyle='#1e293b'; oc.lineWidth=0.5*scale; oc.strokeRect(5*scale,5*scale,(p.w-10)*scale,(p.h-10)*scale);
+    if(state.overlay==='epur') drawOverlay(oc,p,scale);
+    if(activeWorkspace==='projection') drawProjAxes(oc,p,scale);
+    if(activeWorkspace==='standard'&&state.showAntet) drawAntet(oc,p,scale);
+    if(!activeLesson) state.shapes.forEach(sh=>drawShape(oc,sh,scale,false));
+    lessonShapes().forEach(sh=>drawShape(oc,sh,scale,false));
+    return off;
+  }
+
+  $('exportPngBtn').onclick = () => {
+    const off=render2DToOffscreen(EXPORT_SCALE), a=document.createElement('a');
+    a.download=`Teknik_Resim_${activeWorkspace==='projection'?'Gorunus':($('antetNo').value||'Cizim')}.png`;
+    a.href=off.toDataURL('image/png'); a.click();
+  };
+
+  $('exportCombinedBtn').onclick = () => {
+    const rightOff=render2DToOffscreen(EXPORT_SCALE), k=EXPORT_SCALE/4, leftW=640*k, comb=document.createElement('canvas');
+    comb.width=leftW+rightOff.width; comb.height=rightOff.height;
+    const cc=comb.getContext('2d');
+    cc.fillStyle='#fff'; cc.fillRect(0,0,comb.width,comb.height);
+    cc.save(); cc.scale(k,k); renderSTLToCtx(cc, 640, comb.height/k); cc.restore();
+    cc.drawImage(rightOff, leftW, 0);
+    const a=document.createElement('a'); a.download='Gorunus_Cikarma_3D_2D.png'; a.href=comb.toDataURL('image/png'); a.click();
+  };
+
+  const ANTET_IDS = ['antetAuthor','antetClass','antetDate','antetTeacher','antetScale','antetTopic','antetSchool','antetNo'];
+  const AUTOSAVE_KEY = 'teknikResim.otomatikKayit';
+  const getAntet = () => Object.fromEntries(ANTET_IDS.map(id=>[id,$(id).value]));
+  function setAntet(a) {
+    if (!a) return;
+    ANTET_IDS.forEach(id=>{ if (typeof a[id]==='string') $(id).value=a[id]; });
+    updateScaleCalc();
+  }
+  const projectData = () => ({workspace:activeWorkspace,paper:state.paper,overlay:state.overlay,gridSize:state.gridSize,showAntet:state.showAntet,antet:getAntet(),shapes:state.shapes,lessons});
+
+  // Dosyadan veya otomatik kayıttan gelen ayarları verilen alana uygular
+  function applyProject(target, pr, isProj) {
+    if (isProj) target.paper='PROJ';
+    else if (pr.paper!=='PROJ' && PAPERS[pr.paper]) target.paper=pr.paper;
+    if (['std','epur','iso','none'].includes(pr.overlay)) target.overlay=pr.overlay;
+    if (+pr.gridSize) target.gridSize=Math.max(1,Math.min(50,+pr.gridSize));
+    if (!isProj && typeof pr.showAntet==='boolean') target.showAntet=pr.showAntet;
+    if (Array.isArray(pr.shapes)) target.shapes=ensureIds(pr.shapes);
+    if (typeof pr.fileSnapshot==='string') target.fileSnapshot=pr.fileSnapshot;
+  }
+  function syncControls() {
+    $('gridSizeInput').value=state.gridSize; $('statGrid').textContent=state.gridSize+' mm';
+    if (activeWorkspace==='standard') { $('paperSelect').value=state.paper; $('gridOverlay').value=state.overlay; $('toggleAntetBtn').classList.toggle('active',state.showAntet); }
+  }
+
+  function autoSave() {
+    const ws = {...savedWorkspaces, [activeWorkspace]:state};
+    const pick = w => w && {paper:w.paper,overlay:w.overlay,gridSize:w.gridSize,showAntet:w.showAntet,shapes:w.shapes,fileSnapshot:w.fileSnapshot};
+    try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({active:activeWorkspace,antet:getAntet(),lessons,standard:pick(ws.standard),projection:pick(ws.projection)})); }
+    catch (err) { console.warn('Otomatik kayıt yapılamadı', err); }
+  }
+  function restoreAutoSave() {
+    let d;
+    try { d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY)); } catch { return; }
+    if (!d) return;
+    addLessons(d.lessons);
+    const today = $('antetDate').value;
+    setAntet(d.antet);
+    if (!$('antetDate').value) $('antetDate').value = today;
+    if (d.standard) { applyProject(state, d.standard, false); syncControls(); }
+    if (d.projection) {
+      const pj = savedWorkspaces.projection;
+      applyProject(pj, d.projection, true);
+      pj.history = [JSON.stringify(pj.shapes)];
+    }
+    return d.active;
+  }
+
+  function saveProject() {
+    const d=JSON.stringify(projectData(),null,2);
+    const a=document.createElement('a'); a.download='Teknik_Resim_Proje.json'; a.href=URL.createObjectURL(new Blob([d],{type:'application/json'})); a.click();
+    state.fileSnapshot=JSON.stringify(state.shapes); autoSave();
+  }
+  $('saveJsonBtn').onclick = saveProject;
+  $('loadJsonBtn').onclick = () => $('loadFileInput').click();
+  $('loadFileInput').onchange = e => {
+    const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+    rd.onload=ev=>{
+      try{
+        const pr=JSON.parse(ev.target.result);
+        if(!Array.isArray(pr.shapes)) throw new Error('shapes yok');
+        closeLesson();
+        const target = pr.workspace==='projection'||pr.paper==='PROJ' ? 'projection' : 'standard';
+        switchWorkspace(target);
+        applyProject(state, pr, target==='projection');
+        setAntet(pr.antet);
+        addLessons(pr.lessons);
+        clearSelection(); tempPoints=[];
+        state.fileSnapshot=JSON.stringify(state.shapes);
+        syncControls(); pushHistory(); autoSave(); centerPaper(); render();
+      }catch{notify('Dosya açılamadı','Geçersiz proje dosyası.');}
+    };
+    rd.readAsText(f); e.target.value='';
+  };
+  window.addEventListener('pagehide', autoSave);
+  ANTET_IDS.forEach(id=>$(id).addEventListener('change', autoSave));
+
+  const GUIDE_URL = 'https://selcukterzioglu.github.io/teknik-resim/';
+  const GUIDE_KEY = 'teknikResim.kilavuzGizle';
+  function guideLink() {
+    const a=document.createElement('a'); a.href=GUIDE_URL; a.target='_blank'; a.rel='noopener';
+    a.className='guide-link'; a.textContent='Resimli kullanma kılavuzunu aç';
+    return a;
+  }
+  // İlk açılışta kılavuz bağlantısı; "Bir daha gösterme" işaretlenene kadar her açılışta gelir
+  function showWelcome() {
+    if (localStorage.getItem(GUIDE_KEY)) return;
+    const label=document.createElement('label'); label.className='check-row';
+    const box=document.createElement('input'); box.type='checkbox';
+    label.append(box,' Bir daha gösterme');
+    showDialog({title:'Teknik Resim’e hoş geldiniz', extra:[guideLink(),label],
+      message:'Araçların nasıl kullanıldığını resimli kılavuzdan öğrenebilirsiniz (internet gerekir). Kılavuza daha sonra sağ alttaki sürüm numarasından da ulaşabilirsiniz.',
+      buttons:[{label:'Çizime başla',value:true,primary:true}]
+    }).then(()=>{ if (box.checked) localStorage.setItem(GUIDE_KEY,'1'); });
+  }
+
+  $('aboutBtn').onclick = () => {
+    const logo=document.querySelector('.author-logo').cloneNode(true);
+    // Kopyanın renk geçişi ayrı kimlik alır: sağ panel gizliyken de çizilsin
+    logo.querySelector('linearGradient').id='stTealGradAbout';
+    logo.querySelector('[fill^="url("]').setAttribute('fill','url(#stTealGradAbout)');
+    const license=document.createElement('details'); license.className='license';
+    const summary=document.createElement('summary'); summary.textContent='Lisans: MIT, © 2026 Selçuk Terzioğlu';
+    const text=document.createElement('p');
+    text.textContent=document.firstChild.nextSibling.nodeType===Node.COMMENT_NODE ? document.firstChild.nextSibling.data.trim() : '';
+    license.append(summary,text);
+    showDialog({title:'Hakkında', extra:[guideLink(),logo,license], message:[
+      'Teknik Resim',
+      'Sürüm 1.0.0, 25.12.2026',
+      '',
+      'Teknik resim derslerinde anlatım ve çizim uygulaması: 2B çizim, elektrik-elektronik sembolleri, 3B görünüş çıkarma ve ders sunumu.'
+    ].join('\n')});
+  };
+  $('infoModalBtn').onclick = () => $('infoModal').classList.add('open');
+  $('closeModalBtn').onclick = () => $('infoModal').classList.remove('open');
+
+  window.addEventListener('keydown', e => {
+    if (!dialogOpen() && e.key==='Escape' && state.tool==='compass') { e.target.blur?.(); compass.moving=false; setTool('select'); return; }
+    if (!dialogOpen() && e.key==='Escape' && state.tool==='coord') { e.target.blur?.(); setTool('select'); return; }
+    if (dialogOpen()||e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
+    const shortcut={v:'select',l:'line',b:'rect',c:'circle',a:'compass',f:'freehand',p:'point',t:'tangent',e:'axisTool',o:'coord',d:'dim',y:'text'}[e.key.toLowerCase()];
+    if (shortcut && !activeLesson && !e.ctrlKey && !e.metaKey && !e.altKey) { setTool(shortcut); return; }
+    if (activeLesson && (e.key==='ArrowLeft'||e.key==='ArrowRight')) { e.preventDefault(); goStep(e.key==='ArrowLeft'?-1:1); return; }
+    if ((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}
+    if ((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();}
+    if (e.key.toLowerCase()==='k'&&state.tool==='compass') toggleCompassLock();
+    if (e.key.toLowerCase()==='r'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!draggingShape) rotateSymbol();
+    if (!e.ctrlKey&&!e.metaKey&&!draggingShape&&(e.key==='+'||e.key==='-')) scaleSelected(e.key==='+'?1:-1);
+    if (e.key==='Delete'||e.key==='Backspace') deleteSelected();
+    if (e.key==='Escape') { tempPoints=[]; compass.phase='idle'; tangentTool.step='idle'; clearSelection(); marquee=null; render(); }
+  });
+
+  window.addEventListener('resize', () => { const centered = viewKey()===autoView; resizeCanvas(); if(centered) { centerPaper(); render(); } if(activeWorkspace==='projection') resizeSTLCanvas(); });
+  $('antetDate').value = new Date().toLocaleDateString('tr-TR');
+  renderLessonList();
+  const lastWorkspace = restoreAutoSave();
+  updateScaleCalc(); updateLineUI(); pushHistory(); resizeCanvas();
+  if (lastWorkspace==='projection') switchWorkspace('projection');
+  showWelcome();
+})();
+</script>
+</body>
+</html>
+

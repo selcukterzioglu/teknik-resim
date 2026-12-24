@@ -1,0 +1,8 @@
+dagitim/
+baslatici/web/
+screenshots/
+backup/
+tasarim/
+*.yedek.html
+*.eski-tasarim.html
+.veri/
