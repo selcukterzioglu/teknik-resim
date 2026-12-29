@@ -328,6 +328,7 @@ Exception: The logo and name are not covered by the MIT License.
         <div class="line-opt active" data-style="thick" data-default-w="0.5"><span>Kalın Sürekli</span><svg class="line-preview"><line x1="0" y1="5" x2="70" y2="5" stroke-width="3"/></svg></div>
         <div class="line-opt" data-style="thin" data-default-w="0.25"><span>İnce Sürekli</span><svg class="line-preview"><line x1="0" y1="5" x2="70" y2="5" stroke-width="1.2"/></svg></div>
         <div class="line-opt" data-style="dashed" data-default-w="0.35"><span>Orta Kesik</span><svg class="line-preview"><line x1="0" y1="5" x2="70" y2="5" stroke-width="1.8" stroke-dasharray="6,4"/></svg></div>
+        <div class="line-opt" data-style="hidden" data-default-w="0.35" data-color="#7c73c9"><span>Kesik (Görünmez)</span><svg class="line-preview" style="stroke:#7c73c9"><line x1="0" y1="5" x2="70" y2="5" stroke-width="1.6" stroke-dasharray="11,5"/></svg></div>
         <div class="line-opt" data-style="axis" data-default-w="0.25"><span>Eksen Çizgisi</span><svg class="line-preview"><line x1="0" y1="5" x2="70" y2="5" stroke-width="1.2" stroke-dasharray="10,3,2,3"/></svg></div>
       </div>
 
@@ -348,6 +349,7 @@ Exception: The logo and name are not covered by the MIT License.
 
       <div class="section-title">Katmanlar</div>
       <div id="layerList" role="group" aria-label="Katmanlar"></div>
+      <div id="usedStyleList" role="group" aria-label="Kullanılan çizgiler"></div>
 
       <div class="section-title">Yazı</div>
       <div class="prop-row"><label>Yazı Tipi:</label><select id="normTextAngle"><option value="90">Dik (90°)</option><option value="75">Eğik (75°)</option></select></div>
@@ -523,7 +525,9 @@ if (!Array.prototype.findLast) {
   const layerView = LAYERS.map(()=>({show:true, lock:false}));
   let activeLayer = 0;
   const layerOf = sh => layerView[sh.layer] || layerView[0];
-  const shown = sh => layerOf(sh).show;
+  const hiddenStyles = new Set();
+  const styleOf = sh => sh.type==='dim' ? undefined : sh.style; // ölçüler Ölçü katmanından yönetilir
+  const shown = sh => layerOf(sh).show && !hiddenStyles.has(styleOf(sh));
   const usable = sh => shown(sh) && !layerOf(sh).lock;
   const shownShapes = () => state.shapes.filter(shown);
   const clearSelection = () => { selection.clear(); scaleMode=null; };
@@ -1390,6 +1394,7 @@ if (!Array.prototype.findLast) {
     if (activeWorkspace==='projection') {
       const cx=p.w/2, cy=p.h/2;
       ed.push({x1:15,y1:cy,x2:p.w-15,y2:cy},{x1:cx,y1:15,x2:cx,y2:p.h-15},{x1:cx+4,y1:cy+4,x2:cx+88,y2:cy+88});
+      for (const d of [-4,4]) ed.push({x1:15,y1:cy+d,x2:p.w-15,y2:cy+d},{x1:cx+d,y1:15,x2:cx+d,y2:p.h-15});
     }
     if (state.tSquare.visible) ed.push({x1:2,y1:state.tSquare.y,x2:p.w-4,y2:state.tSquare.y},{x1:2,y1:state.tSquare.y+13,x2:p.w-4,y2:state.tSquare.y+13});
     [state.g45, state.g60].forEach(sq => {
@@ -1411,6 +1416,20 @@ if (!Array.prototype.findLast) {
   }
 
   function applySnapAndOrtho(pt, anchor=null) {
+    if (activeWorkspace==='projection' && state.ortho && anchor && state.tool==='line') return projOrtho(pt, anchor);
+    return snapPoint(pt, anchor);
+  }
+  function projOrtho(pt, anchor) {
+    const p=PAPERS[state.paper], cx=p.w/2, cy=p.h/2;
+    const flat = Math.abs(pt.x-anchor.x) >= Math.abs(pt.y-anchor.y);
+    // 45° eksen: x-cx = y-cy
+    const hit = flat ? {x:cx+anchor.y-cy, y:anchor.y} : {x:anchor.x, y:cy+anchor.x-cx};
+    const k=hit.x-cx, gap=flat ? Math.abs(pt.x-hit.x) : Math.abs(pt.y-hit.y);
+    if (k>=4 && k<=88 && gap<4) { hoveredEdge=null; return {...hit,snapped:true,onEdge:true}; }
+    const q=snapPoint(flat ? {x:pt.x,y:anchor.y} : {x:anchor.x,y:pt.y}, null);
+    return flat ? {...q,y:anchor.y} : {...q,x:anchor.x};
+  }
+  function snapPoint(pt, anchor) {
     let x=pt.x, y=pt.y; hoveredEdge=null;
     if (state.tool==='line') { // bağlantı çizgisi sembol ucuna, Snap ve Dik kapalı/açık fark etmeksizin oturur
       const end=terminalAt(pt);
@@ -1446,7 +1465,7 @@ if (!Array.prototype.findLast) {
 
   function pushHistory() {
     const group = newId();
-    state.shapes.forEach(sh=>{ if(!sh.g) { sh.g=group; if(sh.layer===undefined) sh.layer = sh.type==='dim' && usable({layer:DIM_LAYER}) ? DIM_LAYER : activeLayer; } });
+    state.shapes.forEach(sh=>{ if(!sh.g) { hiddenStyles.delete(styleOf(sh)); sh.g=group; if(sh.layer===undefined) sh.layer = sh.type==='dim' && usable({layer:DIM_LAYER}) ? DIM_LAYER : activeLayer; } });
     const snapshot = JSON.stringify(state.shapes);
     if (snapshot === state.history[state.historyIndex]) { recomputeIntersections(); return; }
     state.history = state.history.slice(0, state.historyIndex+1);
@@ -1568,13 +1587,15 @@ if (!Array.prototype.findLast) {
   // ==================== 2D RENDER ====================
   function applyStyle(c, st, col, s, wMm) {
     c.strokeStyle = col || '#111827'; c.setLineDash([]); c.lineCap='round'; c.lineJoin='round';
-    const w = wMm || (st==='thick'?0.5:st==='dashed'?0.35:0.25);
+    const w = wMm || (st==='thick'?0.5:st==='dashed'||st==='hidden'?0.35:0.25);
     c.lineWidth = Math.max(0.65, w*s);
     if (st==='dashed') c.setLineDash([3*s, 2*s]);
+    else if (st==='hidden') c.setLineDash([4*s, 2*s]);
     else if (st==='axis') c.setLineDash([6*s, 1.5*s, 1*s, 1.5*s]);
   }
 
   function render() {
+    listUsedStyles();
     updateSymbolPanel();
     const r = canvas.parentElement.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -2585,6 +2606,25 @@ if (!Array.prototype.findLast) {
   }
   listLayers();
 
+  // Çizimde kullanılan türler; liste yalnız değişince yeniden kurulur (odak kaybolmasın)
+  let usedKey='';
+  function listUsedStyles() {
+    const used=[...$('lineStyleList').querySelectorAll('.line-opt')].filter(o=>state.shapes.some(sh=>styleOf(sh)===o.dataset.style));
+    const key=used.map(o=>o.dataset.style+!hiddenStyles.has(o.dataset.style)).join();
+    if (key===usedKey) return;
+    usedKey=key;
+    const title=document.createElement('div'); title.textContent='Kullanılan çizgiler'; title.style.cssText='margin:8px 0 4px;color:var(--muted)';
+    $('usedStyleList').replaceChildren(...(used.length?[title]:[]), ...used.map(o=>{
+      const name=o.querySelector('span').textContent, row=document.createElement('label'), box=document.createElement('input');
+      row.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:4px';
+      box.type='checkbox'; box.checked=!hiddenStyles.has(o.dataset.style); box.setAttribute('aria-label',name+' çizgilerini göster');
+      box.onchange=()=>{ hiddenStyles[box.checked?'delete':'add'](o.dataset.style); clearSelection(); tempPoints=[]; recomputeIntersections(); render(); $('usedStyleList').querySelector(`[data-style="${o.dataset.style}"]`)?.focus(); };
+      box.dataset.style=o.dataset.style;
+      const preview=o.querySelector('svg').cloneNode(true); preview.style.width='60px'; preview.style.marginLeft='auto';
+      row.append(box,name,preview); return row;
+    }));
+  }
+
   // --- SAYISAL GİRİŞ ---  X/Y durum çubuğundaki konumla aynıdır (koordinat sistemi varsa orijine göre, Y yukarı)
   const NUM_KINDS = {
     line:['Çizgi',[['X',20],['Y',20],['Uzunluk',50],['Açı (°)',0]]],
@@ -2644,7 +2684,11 @@ if (!Array.prototype.findLast) {
     const mark=style=>{ pick.style=style; options.forEach(o=>{ o.classList.toggle('active',o.dataset.style===style); o.setAttribute('aria-pressed',o.dataset.style===style); }); };
     options.forEach(o=>{
       o.tabIndex=0; o.setAttribute('role','button');
-      o.onclick=()=>{ mark(o.dataset.style); setWidth(+o.dataset.defaultW); };
+      o.onclick=()=>{
+        mark(o.dataset.style); setWidth(+o.dataset.defaultW);
+        pick.color=inkFor(o, pick.color);
+        inks.querySelectorAll('.ink').forEach(x=>{ x.classList.toggle('active',x.dataset.color===pick.color); x.setAttribute('aria-pressed',x.dataset.color===pick.color); });
+      };
       o.onkeydown=e=>{ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); o.onclick(); } };
     });
     mark(pick.style); setWidth(pick.width);
@@ -2778,12 +2822,21 @@ if (!Array.prototype.findLast) {
   }
   document.querySelectorAll('.tool-btn[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 
+  // Kendi rengi olan tür seçilince o renk gelir; başka türe geçince önceki renge dönülür
+  let inkBefore='#111827';
+  function inkFor(o, color) {
+    const own=document.querySelector('#lineStyleList .line-opt[data-color]').dataset.color;
+    if (o.dataset.color) { if (color!==own) inkBefore=color; return o.dataset.color; }
+    return color===own ? inkBefore : color;
+  }
   document.querySelectorAll('.line-opt').forEach(o=>o.onclick=()=>{
     state.lineStyle=o.dataset.style; state.lineStyleLabel=o.querySelector('span').textContent;
+    const ink=inkFor(o, state.color), recolor=ink!==state.color;
+    if (recolor) { state.color=ink; renderInks(); }
     if(o.dataset.defaultW) state.lineWidth=+o.dataset.defaultW;
     document.querySelectorAll('.line-opt').forEach(x=>x.classList.toggle('active',x===o));
     updateLineUI();
-    if(selected().length){selected().forEach(sh=>{sh.style=state.lineStyle;sh.width=state.lineWidth;});pushHistory();render();}
+    if(selected().length){selected().forEach(sh=>{sh.style=state.lineStyle;sh.width=state.lineWidth;if(recolor)sh.color=state.color;});pushHistory();render();}
   });
 
   // ---- Çizgi rengi: standart renkler + kullanıcının eklediği renkler
@@ -2830,7 +2883,7 @@ if (!Array.prototype.findLast) {
   $('undoBtn').onclick = undo; $('redoBtn').onclick = redo;
   $('clearCanvasBtn').onclick = async () => {
     if (activeLesson) return;
-    if (await askConfirm('Çalışma alanını temizle','Aktif çalışma alanı temizlensin mi? Gizli ve kilitli katmanlar korunur.','Temizle')) { state.shapes=state.shapes.filter(sh=>!usable(sh));compass.phase='idle';tangentTool.step='idle';clearSelection();pushHistory();render(); }
+    if (await askConfirm('Çalışma alanını temizle','Aktif çalışma alanı temizlensin mi? Gizli ve kilitli çizimler korunur.','Temizle')) { state.shapes=state.shapes.filter(sh=>!usable(sh));compass.phase='idle';tangentTool.step='idle';clearSelection();pushHistory();render(); }
   };
 
   // Sağ panel: açık → kapalı → yüzer
