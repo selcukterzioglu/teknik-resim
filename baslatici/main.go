@@ -18,6 +18,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -36,6 +37,8 @@ type sunucu struct {
 	veri, anahtar, adres string
 	web                  http.Handler
 	kapat                func()
+	guncel               *guncelleyici
+	yeniden              atomic.Bool // kapanınca güncellenen program başlatılsın
 
 	kilit      sync.Mutex // veri dosyası
 	zaman      sync.Mutex // aşağıdaki iki alan
@@ -76,6 +79,10 @@ func (s *sunucu) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// sendBeacon başlık ekleyemediği için anahtar adres satırından da kabul edilir
 	if r.Header.Get("X-Anahtar") != s.anahtar && r.URL.Query().Get("k") != s.anahtar {
 		http.Error(w, "yetkisiz", http.StatusForbidden)
+		return
+	}
+	if istek := strings.TrimPrefix(r.URL.Path, "/api/guncelleme/"); istek != r.URL.Path {
+		s.guncellemeIstegi(w, r, istek)
 		return
 	}
 	dosya := filepath.Join(s.veri, "teknik-resim.json")
@@ -171,11 +178,11 @@ func calistir() error {
 	klasor := flag.String("klasor", "", "verilerin yazılacağı klasörün üstü (varsayılan: programın klasörü)")
 	tarayicisiz := flag.Bool("tarayicisiz", false, "tarayıcıyı açma")
 	flag.Parse()
+	program, err := os.Executable()
+	if err != nil {
+		return err
+	}
 	if *klasor == "" {
-		program, err := os.Executable()
-		if err != nil {
-			return err
-		}
 		*klasor = filepath.Dir(program)
 	}
 	veri, err := veriKlasoru(*klasor)
@@ -211,6 +218,8 @@ func calistir() error {
 		return err
 	}
 	s := yeniSunucu(veri, hex.EncodeToString(rastgele), dinleyici.Addr().String(), web)
+	s.guncel = yeniGuncelleyici(filepath.Dir(program))
+	s.guncel.temizle()
 	http1 := &http.Server{Handler: s, ReadHeaderTimeout: 10 * time.Second}
 	icerik, _ := json.Marshal(calisan{s.adres, s.anahtar})
 	if err := guvenliYaz(isaret, icerik); err != nil {
@@ -218,7 +227,7 @@ func calistir() error {
 	}
 	go func() {
 		for range time.Tick(time.Second) {
-			if s.bitti(15 * time.Minute) {
+			if s.yeniden.Load() || s.bitti(15*time.Minute) {
 				s.kilit.Lock() // süren yazma bitsin
 				os.Remove(isaret)
 				http1.Close()
@@ -235,6 +244,9 @@ func calistir() error {
 	}
 	if err := http1.Serve(dinleyici); !errors.Is(err, http.ErrServerClosed) {
 		return err
+	}
+	if s.yeniden.Load() {
+		return yenidenBaslat(s.guncel.klasor)
 	}
 	return nil
 }

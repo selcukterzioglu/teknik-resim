@@ -16,6 +16,8 @@ Teknik resim derslerinde anlatım ve çizim için bağımlılıksız bir program
 
 Kurulum ve internet gerekmez; klasör USB bellekten de çalışır. Veriler programın yanındaki gizli `.veri` klasöründe durur.
 
+İnternet varsa program açılışta GitHub'daki son sürümü denetler; onay verirseniz indirip kendini günceller. İnternet yoksa hiçbir şey sormadan açılır.
+
 Depoyu indirip `TeknikResim.html` dosyasını tarayıcıda açmak da yeterlidir; o zaman veriler tarayıcıda saklanır.
 
 ## Kaynaktan derlemek

@@ -38,7 +38,7 @@ const hedefler = [
 ]
 for (const [GOOS, GOARCH, ad, ek, ortam] of hedefler) {
   rmSync(`${hedef}/${ad}`, { force: true })
-  execFileSync('go', ['build', '-buildvcs=false', '-trimpath', '-ldflags', `-s -w${ek}`, '-o', `${hedef}/${ad}`, '.'],
+  execFileSync('go', ['build', '-buildvcs=false', '-trimpath', '-ldflags', `-s -w -X main.surum=${surum}${ek}`, '-o', `${hedef}/${ad}`, '.'],
     { cwd: baslatici, stdio: 'inherit', env: { ...process.env, ...ortam, GOOS, GOARCH, CGO_ENABLED: '0' } })
 }
 
@@ -57,6 +57,9 @@ kullanılır. Hiçbiri yoksa varsayılan tarayıcıda açılır. Pencereyi kapat
 
 Çiziminiz, ders sunumlarınız ve ayarlarınız bu klasördeki gizli ".veri" klasöründedir.
 Yeni sürüme geçerken o klasörü silmeyin.
+
+İnternet varsa program açılışta yeni sürümü denetler; onay verirseniz kendini günceller.
+İnternet yoksa hiçbir şey sormadan açılır.
 `.replace(/\n/g, '\r\n'))
 
 const zip = yol(`../dagitim/Teknik-Resim-${surum}.zip`)

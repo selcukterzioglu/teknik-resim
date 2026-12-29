@@ -54,7 +54,7 @@
 <p>Teknik resim derslerinde anlatım ve çizim için hazırlanmış bir program: 2B çizim, elektrik-elektronik sembolleri, 3B parçadan görünüş çıkarma ve adım adım ders sunumu. Görselleri büyütmek için üzerine tıklayın.</p>
 
 <h2 id="kurulum">İndirme ve çalıştırma</h2>
-<p><a href="https://github.com/selcukterzioglu/teknik-resim/releases/latest">Son sürümü indirin</a>, zip dosyasını açın ve sisteminize uyan dosyayı çalıştırın. Kurulum ve internet gerekmez; klasör USB bellekten de çalışır.</p>
+<p><a href="https://github.com/selcukterzioglu/teknik-resim/releases/latest">Son sürümü indirin</a>, zip dosyasını açın ve sisteminize uyan dosyayı çalıştırın. Kurulum ve internet gerekmez; klasör USB bellekten de çalışır. İnternet varsa program açılışta yeni sürümü denetler ve onayınızla kendini günceller; 1.0.0 kullananların bir kez elle indirmesi gerekir.</p>
 <table>
   <tr><th>Sistem</th><th>Dosya</th></tr>
   <tr><td>Windows 10 ve 11</td><td>Teknik Resim.exe</td></tr>
@@ -67,10 +67,10 @@
 <figure><a href="img/genel.png"><img src="img/genel.png" alt="Programın ana ekranı, altı bölümü numaralanmış"></a></figure>
 <ol class="numara">
   <li><b>Çalışma alanı:</b> <b>Standart Çizim</b> ve <b>Görünüş Çıkarma (3D)</b> ayrı çizimlerdir. Kaydedilmemiş çizim varken geçiş yaparsanız program sorar.</li>
-  <li><b>Seçenek çubuğu:</b> kâğıt boyutu, ızgara, antet ve çizim gereçleri (T cetveli, 45° ve 60° gönye, açıölçer). Gereçleri sürükleyerek yerleştirirsiniz.</li>
+  <li><b>Çizim gereçleri:</b> T cetveli, 45° ve 60° gönye ile açıölçer sol araç çubuğunun altındadır. Gereçleri sürükleyerek yerleştirirsiniz.</li>
   <li><b>Araç çubuğu:</b> çizim araçları.</li>
   <li><b>Çizim kâğıdı:</b> fare tekerleği yakınlaştırır. Kâğıdı kaydırmak için orta tuşla ya da <kbd>Shift</kbd> basılıyken sürükleyin.</li>
-  <li><b>Sağ panel:</b> Özellikler, Semboller, Ders ve Antet sekmeleri.</li>
+  <li><b>Sağ panel:</b> Özellikler, Semboller, Ders ve Ayarlar sekmeleri. Kâğıt boyutu, zemin, ızgara ve antet bilgileri Ayarlar sekmesindedir.</li>
   <li><b>Durum çubuğu:</b> <b>Yakala</b> ızgara ve nesnelere yapışmayı, <b>Dik</b> açıları sabitlemeyi, <b>Artı imleç</b> tam ekran imleç çizgilerini açar ya da kapatır.</li>
 </ol>
 <p>Ekranın altındaki <b>Komut</b> satırı, seçili araçta sıradaki adımı yazar.</p>
@@ -140,7 +140,7 @@
 
 <h2 id="antet">Antet ve kâğıt</h2>
 <figure><a href="img/antet.png"><img src="img/antet.png" alt="Antet sekmesindeki alanlar ve kâğıdın altındaki antet"></a></figure>
-<p>Kâğıt boyutunu üstteki listeden seçin. <b>Antet</b> düğmesi anteti gösterir ya da gizler; çizen, sınıf, okul, konu gibi bilgileri <b>Antet</b> sekmesinden yazın.</p>
+<p>Kâğıt boyutunu Ayarlar sekmesinden seçin. <b>Antet</b> düğmesi anteti gösterir ya da gizler; çizen, sınıf, okul, konu gibi bilgileri <b>Ayarlar</b> sekmesinden yazın.</p>
 
 <h2 id="kayit">Kaydetme ve görünüm</h2>
 <p>Çalışmanız kendiliğinden saklanır. Başka bilgisayara götürmek için <b>Kaydet</b> ile proje dosyası alın, <b>Aç</b> ile geri yükleyin. <b>PNG</b> kâğıdın resmini indirir.</p>
@@ -158,7 +158,21 @@
   <tr><td><kbd>Esc</kbd></td><td>Vazgeç, seçimi bırak</td></tr>
 </table>
 
-<footer>Teknik Resim 1.0.0 · Selçuk Terzioğlu · <a href="https://github.com/selcukterzioglu/teknik-resim">Kaynak kod</a></footer>
+<h2>1.1.0 ile gelenler</h2>
+<ul>
+  <li><b>Sağ panel:</b> üst sağdaki düğme açık, kapalı ve yüzer mod arasında geçer. Yüzer modda (başlangıç ayarı) sağdaki dikey düğmeye tıklayınca panel açılır; fare ayrılınca kapanır.</li>
+  <li><b>Sayısal giriş:</b> Çizgi, Dörtgen, Daire veya Pergel düğmesine çift tıklayın; ölçüleri, rengi, çizgi türünü ve kalınlığı girip <b>Çiz</b> deyin.</li>
+  <li><b>Yakalama:</b> <b>Yakala</b> açıkken taşınan nesne de ızgaraya ve diğer nesnelere oturur.</li>
+  <li><b>R / Ø (G):</b> daireye tıklayınca çap, yaya tıklayınca yarıçap ölçüsü koyar.</li>
+  <li><b>Silgi:</b> yalnız serbest çizimi siler.</li>
+  <li><b>Katmanlar:</b> Özellikler sekmesinde Çizim, Yardımcı ve Ölçü katmanlarını gizleyip kilitleyebilirsiniz.</li>
+  <li><b>1:1:</b> alt çubuktaki düğme kâğıdı ekranda gerçek boyutta gösterir; ilk seferde ekrandaki çizgiyi cetvelle ölçüp yazın.</li>
+  <li><b>Çıktı:</b> SVG ve DXF dışa aktarma, gerçek boyutta yazdırma (yazıcıda ölçek %100 olmalı).</li>
+  <li><b>Temrinler:</b> Görünüş Çıkarma sekmesinde 10 temrin, <b>Çözüm</b> katmanı ve <b>Parçayı bul</b> oyunu.</li>
+</ul>
+<p>Ekran görüntüleri 1.0.0 yerleşimini gösterir.</p>
+
+<footer>Teknik Resim 1.1.0 · Selçuk Terzioğlu · <a href="https://github.com/selcukterzioglu/teknik-resim">Kaynak kod</a></footer>
 </main>
 </div>
 </body>
