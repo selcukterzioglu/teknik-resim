@@ -411,7 +411,7 @@ Exception: The logo and name are not covered by the MIT License.
     </div>
     <div class="about">
       <strong class="din">Teknik Resim</strong>
-      <button id="aboutBtn" title="Hakkında">Sürüm 1.1.1, 29.12.2026</button>
+      <button id="aboutBtn" title="Hakkında">Sürüm 1.1.2, 30.12.2026</button>
       <svg class="author-logo" viewBox="0 0 340 84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Selçuk Terzioğlu — Elektronik Öğretmeni">
         <defs>
           <linearGradient id="stTealGrad" x1="12" y1="8" x2="96" y2="76" gradientUnits="userSpaceOnUse">
@@ -1157,7 +1157,7 @@ if (!Array.prototype.findLast) {
   // ==================== ÇALIŞMA ALANI GEÇİŞİ ====================
   function switchWorkspace(target) {
     if (target === activeWorkspace) return;
-    closeLesson(); tempPoints=[]; freehandPts=[]; compass.phase='idle'; compass.moving=false; tangentTool.step='idle';
+    closeLesson(); dropFloating(); tempPoints=[]; freehandPts=[]; compass.phase='idle'; compass.moving=false; tangentTool.step='idle';
     savedWorkspaces[activeWorkspace] = {
       paper:state.paper, overlay:state.overlay, gridSize:state.gridSize, showAntet:state.showAntet,
       zoom:state.zoom, panX:state.panX, panY:state.panY, shapes:JSON.parse(JSON.stringify(state.shapes)),
@@ -1952,6 +1952,7 @@ if (!Array.prototype.findLast) {
     }
     if (state.tool==='coord') { drawShape(ctx,{type:'coord',x:cur.x,y:cur.y,len:coordLen,style:state.lineStyle,width:state.lineWidth,color:'#0ea5e9'},s,false); return; }
     if (state.tool==='point') { drawShape(ctx,{type:'point',x:cur.x,y:cur.y,label:$('pointLabelInput').value.trim(),size:4.8,width:state.lineWidth,color:'#0ea5e9'},s,false); return; }
+    if (floating) { drawShape(ctx,movedTo(floating,cur),s,false); return; }
     if (state.tool==='compass') {
       if(compass.phase==='idle' && compass.locked){ctx.save();ctx.strokeStyle='rgba(14,165,233,.45)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(cur.x*s,cur.y*s,compass.lockedR*s,0,Math.PI*2);ctx.stroke();ctx.restore();}
       else if(compass.phase==='opening'){const r=Math.hypot(cur.x-compass.cx,cur.y-compass.cy);drawVirtualCompass(ctx,compass.cx,compass.cy,r,Math.atan2(cur.y-compass.cy,cur.x-compass.cx),s,false,0);$('statMeasure').textContent=`R=${r.toFixed(1)} mm`;}
@@ -2073,11 +2074,12 @@ if (!Array.prototype.findLast) {
       compass.sweepAngle=0; compass.moving=true; moveCompass(rw); return;
     }
     if (e.button===2 && state.tool==='coord') { setTool('select'); return; }
-    if (e.button===2) { tempPoints=[]; freehandPts=[]; compass.phase='idle'; tangentTool.step='idle'; if(state.tool==='symbol')setTool('select'); render(); return; }
+    if (e.button===2) { dropFloating(); tempPoints=[]; freehandPts=[]; compass.phase='idle'; tangentTool.step='idle'; if(state.tool==='symbol')setTool('select'); render(); return; }
     const ih=checkInstrumentHit(rw); if(ih){ if(ih.mode!=='clicked')activeInstrument=ih; return; }
     if (activeLesson) { isPanning=true; panStart={x:e.clientX-state.panX,y:e.clientY-state.panY}; canvas.style.cursor='grabbing'; return; }
     const anchor=state.tool==='compass'&&compass.phase==='opening'?{x:compass.cx,y:compass.cy}:(tempPoints[0]||null);
     const pt=applySnapAndOrtho(rw,anchor);
+    if (floating) { if (e.button===0) { state.shapes.push(movedTo(floating,pt)); dropFloating(); pushHistory(); render(); } return; }
 
     if (state.tool==='tangent') {
       if (tangentTool.step==='idle') {
@@ -2627,20 +2629,29 @@ if (!Array.prototype.findLast) {
 
   // --- SAYISAL GİRİŞ ---  X/Y durum çubuğundaki konumla aynıdır (koordinat sistemi varsa orijine göre, Y yukarı)
   const NUM_KINDS = {
-    line:['Çizgi',[['X',20],['Y',20],['Uzunluk',50],['Açı (°)',0]]],
-    rect:['Dikdörtgen',[['X',20],['Y',20],['Genişlik',60],['Yükseklik',40]]],
-    circle:['Daire',[['Merkez X',60],['Merkez Y',60],['Çap (Ø)',40]]],
+    line:['Çizgi',[['Uzunluk',50],['Açı (°)',0]]],
+    rect:['Dikdörtgen',[['Genişlik',60],['Yükseklik',40]]],
+    circle:['Daire',[['Çap (Ø)',40]]],
     arc:['Yay',[['Merkez X',60],['Merkez Y',60],['Yarıçap (R)',20],['Başlangıç (°)',0],['Bitiş (°)',90]]]
   };
+  // Yay verilen konuma çizilir; diğerleri (0,0) başlangıçlı kurulur ve fareyle yerleştirilir
   function numericShape(kind, values) {
-    const origin=state.shapes.findLast(sh=>sh.type==='coord'), k=1/realLength(1), [a,b,c,d,e]=values;
-    const x=origin?origin.x+a*k:a*k, y=origin?origin.y-b*k:b*k, deg=v=>-v*Math.PI/180;
-    if (!values.every(Number.isFinite) || (kind==='rect' ? !(c>0&&d>0) : !(c>0))) return null;
-    if (kind==='line') return {type:'line',x1:x,y1:y,x2:x+c*k*Math.cos(deg(d)),y2:y+c*k*Math.sin(deg(d))};
-    if (kind==='rect') return {type:'rect',x,y:origin?y-d*k:y,w:c*k,h:d*k};
-    if (kind==='circle') return {type:'circle',cx:x,cy:y,r:c*k/2};
-    return d===e ? null : {type:'arc',cx:x,cy:y,r:c*k,start:deg(d),end:deg(e),ccw:true};
+    const k=1/realLength(1), [a,b,c,d,e]=values, deg=v=>-v*Math.PI/180;
+    if (!values.every(Number.isFinite)) return null;
+    if (kind==='line') return a>0 ? {type:'line',x1:0,y1:0,x2:a*k*Math.cos(deg(b)),y2:a*k*Math.sin(deg(b))} : null;
+    if (kind==='rect') return a>0&&b>0 ? {type:'rect',x:0,y:0,w:a*k,h:b*k} : null;
+    if (kind==='circle') return a>0 ? {type:'circle',cx:0,cy:0,r:a*k/2} : null;
+    const origin=state.shapes.findLast(sh=>sh.type==='coord');
+    const x=origin?origin.x+a*k:a*k, y=origin?origin.y-b*k:b*k;
+    return !(c>0) || d===e ? null : {type:'arc',cx:x,cy:y,r:c*k,start:deg(d),end:deg(e),ccw:true};
   }
+  // Yüzen şekil: taşıma noktası çizgi/dörtgende başlangıç köşesi, dairede merkez
+  let floating=null;
+  function movedTo(sh, p) {
+    if (sh.type==='line') return {...sh,x1:sh.x1+p.x,y1:sh.y1+p.y,x2:sh.x2+p.x,y2:sh.y2+p.y};
+    return sh.type==='rect' ? {...sh,x:sh.x+p.x,y:sh.y+p.y} : {...sh,cx:sh.cx+p.x,cy:sh.cy+p.y};
+  }
+  function dropFloating() { if (floating) { floating=null; $('hintBar').textContent=HINTS[state.tool]||''; } }
   // Araç düğmesine çift tıklayınca (ya da araç seçiliyken Enter) açılır. Renk, tür ve kalınlık
   // Özellikler sekmesiyle ortaktır: burada seçilen, "Çiz" denince oraya da işlenir.
   const NUM_TOOLS = {line:'line', rect:'rect', circle:'circle', compass:'arc'};
@@ -2694,7 +2705,7 @@ if (!Array.prototype.findLast) {
     mark(pick.style); setWidth(pick.width);
 
     for (;;) {
-      const ok=await showDialog({title:name+': sayısal giriş', extra:[form], buttons:[{label:'Vazgeç',value:false},{label:'Çiz',value:true,primary:true}]});
+      const ok=await showDialog({title:name+': sayısal giriş', extra:[form], buttons:[{label:'Vazgeç',value:false},{label:kind==='arc'?'Çiz':'Tamam',value:true,primary:true}]});
       if (!ok) return;
       const values=inputs.map(i=>i.valueAsNumber), sh=numericShape(kind,values);
       if (!sh) { await notify('Sayısal giriş','Tüm değerleri girin; uzunluk ve yarıçap sıfırdan büyük, yay açıları farklı olmalı.'); continue; }
@@ -2704,8 +2715,13 @@ if (!Array.prototype.findLast) {
       Object.assign(state,{color:pick.color, lineStyle:pick.style, lineStyleLabel:chosen.querySelector('span').textContent, lineWidth:pick.width});
       lineOpts.forEach(o=>o.classList.toggle('active',o===chosen));
       renderInks(); updateLineUI();
-      state.shapes.push({...sh,style:state.lineStyle,width:state.lineWidth,color:state.color}); pushHistory(); render();
-      return;
+      const drawn={...sh,style:state.lineStyle,width:state.lineWidth,color:state.color};
+      if (kind==='arc') { state.shapes.push(drawn); pushHistory(); }
+      else {
+        floating=drawn; tempPoints=[];
+        $('hintBar').textContent='Yerleştirmek için tıklayın. R: 90° döndür, Esc veya sağ tık: vazgeç.';
+      }
+      render(); return;
     }
   }
   for (const [tool,kind] of Object.entries(NUM_TOOLS)) {
@@ -2806,6 +2822,7 @@ if (!Array.prototype.findLast) {
   let styleBeforeCoord = null;
 
   function setTool(t) {
+    floating=null; // ipucu aşağıda yenilenir
     // Koordinat sistemi varsayılan olarak eksen çizgisiyle çizilir; araçtan çıkınca önceki çizgi geri gelir
     if (t==='coord' && state.tool!=='coord') {
       styleBeforeCoord={lineStyle:state.lineStyle,lineStyleLabel:state.lineStyleLabel,lineWidth:state.lineWidth};
@@ -3000,7 +3017,7 @@ if (!Array.prototype.findLast) {
     }));
   }
   function openLesson(les) {
-    activeLesson=les; lessonStep=0; tempPoints=[]; freehandPts=[]; compass.phase='idle'; tangentTool.step='idle'; clearSelection(); hoveredEdge=null;
+    activeLesson=les; lessonStep=0; dropFloating(); tempPoints=[]; freehandPts=[]; compass.phase='idle'; tangentTool.step='idle'; clearSelection(); hoveredEdge=null;
     $('lessonPlayer').style.display='block'; $('playerTitle').textContent=les.title;
     $('hintBar').textContent='Sunum modu: ← → oklarıyla adımlar arasında gezinin. Çizime dönmek için Kapat.';
     renderLessonList(); updateLessonUI();
@@ -3362,7 +3379,7 @@ if (!Array.prototype.findLast) {
     license.append(summary,text);
     showDialog({title:'Hakkında', extra:[guideLink(),logo,license], message:[
       'Teknik Resim',
-      'Sürüm 1.1.1, 29.12.2026',
+      'Sürüm 1.1.2, 30.12.2026',
       '',
       'Teknik resim derslerinde anlatım ve çizim uygulaması: 2B çizim, elektrik-elektronik sembolleri, 3B görünüş çıkarma ve ders sunumu.'
     ].join('\n')});
@@ -3375,6 +3392,8 @@ if (!Array.prototype.findLast) {
     if (!dialogOpen() && e.key==='Escape' && state.tool==='coord') { e.target.blur?.(); setTool('select'); return; }
     if ((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p') { e.preventDefault(); if(!dialogOpen()) printSheet(); return; }
     if (dialogOpen()||e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
+    // +90° (açı alanıyla aynı yön): rotateShapes saat yönünde döndürdüğü için üç kez
+    if (floating && e.key.toLowerCase()==='r' && !e.ctrlKey && !e.metaKey && !e.altKey) { for (let i=0;i<3;i++) rotateShapes([floating],0,0); render(); return; }
     const shortcut={v:'select',l:'line',b:'rect',c:'circle',a:'compass',f:'freehand',p:'point',t:'tangent',e:'axisTool',o:'coord',d:'dim',y:'text',g:'radial'}[e.key.toLowerCase()];
     if (shortcut && !activeLesson && !e.ctrlKey && !e.metaKey && !e.altKey) { setTool(shortcut); return; }
     if (activeLesson && (e.key==='ArrowLeft'||e.key==='ArrowRight')) { e.preventDefault(); goStep(e.key==='ArrowLeft'?-1:1); return; }
@@ -3384,7 +3403,7 @@ if (!Array.prototype.findLast) {
     if (e.key.toLowerCase()==='r'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!draggingShape) rotateSymbol();
     if (!e.ctrlKey&&!e.metaKey&&!draggingShape&&(e.key==='+'||e.key==='-')) scaleSelected(e.key==='+'?1:-1);
     if (e.key==='Delete'||e.key==='Backspace') deleteSelected();
-    if (e.key==='Escape') { tempPoints=[]; compass.phase='idle'; tangentTool.step='idle'; clearSelection(); marquee=null; render(); }
+    if (e.key==='Escape') { dropFloating(); tempPoints=[]; compass.phase='idle'; tangentTool.step='idle'; clearSelection(); marquee=null; render(); }
   });
 
   window.addEventListener('resize', () => { resizeCanvas(); if(activeWorkspace==='projection') resizeSTLCanvas(); });
